@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neapel und Barcelona</title>
+<meta name="claude:search" content="Reiseführer für Neapel und Barcelona mit Fotos: über 90 Sehenswürdigkeiten zum Suchen und Filtern mit Adresse, Zeiten, Preis und Tipp, dazu Essen, Viertel, Ausflüge, Drei-Tage-Pläne und eine Merkliste mit Route. Sprache (Deutsch, Englisch, Spanisch) und Layout für Handy oder PC stellen sich automatisch ein. Also: Naples and Barcelona city travel guide, guía de viaje.">
+<meta name="description" content="Neapel und Barcelona auf einen Blick: Sehenswürdigkeiten, Essen, Viertel, Ausflüge und Pläne für drei Tage.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="cities" id="cities" role="group" aria-label="Stadt"><button id="city-neapel" data-c="neapel">Neapel</button><button id="city-barcelona" data-c="barcelona">Barcelona</button></div>
+  <nav class="main" id="nav"></nav>
+  <select id="lang" aria-label="Sprache"><option value="de">DE</option><option value="en">EN</option><option value="es">ES</option></select>
+</header>
+
+<main>
+<section class="hero" id="start">
+  <picture><source id="heroS" media="(max-width:700px)" srcset="bilder/hero-klein.jpg"><img id="heroL" src="bilder/hero.jpg" alt="" fetchpriority="high"></picture>
+  <div class="herotext">
+    <h1 data-n="title">Neapel entdecken</h1>
+    <p data-n="intro">Pizza, Paläste und ein Vulkan am Meer: die besten Orte, das beste Essen und ein fertiger Plan für drei Tage.</p>
+    <div class="cta"><a class="btn" href="#orte" data-t="ctaA">Sehenswürdigkeiten</a><a class="btn ghost" href="#plan" data-t="ctaB">Plan für 3 Tage</a></div>
+  </div>
+</section>
+<section class="facts" id="facts"></section>
+
+<section class="band topband" id="top">
+  <div class="head"><h2 data-t="hTop">Die acht wichtigsten Orte</h2><p data-t="pTop">Wenig Zeit? Fang hier an.</p></div>
+  <div class="top8" id="top8"></div>
+</section>
+
+<section class="band soft" id="quiz">
+  <div class="head"><h2 data-t="hIdeas">Was passt zu dir?</h2><p data-t="pIdeas">Fünf kurze Fragen oder einfach der Zufall: Du bekommst Orte nah beieinander, schon in der besten Reihenfolge und fertig für Google Maps.</p></div>
+  <div class="rnum mode" id="mode" role="group"></div>
+  <div id="quizbox"></div>
+  <div id="randombox" hidden>
+    <div class="rbar">
+      <label><span data-t="rWhat">Worauf hast du Lust?</span><select id="rcat"></select></label>
+      <label><span data-t="rWhere">Wo?</span><select id="rreg"></select></label>
+      <div class="rnum" id="rnum" role="group"></div>
+      <button class="btn red" id="rgo" data-t="rGo">Zufällig auswählen</button>
+    </div>
+    <div class="rres" id="rres" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" id="orte">
+  <div class="head"><h2 data-t="hPlaces">Sehenswürdigkeiten</h2><p data-t="pPlaces">Nach Gegend sortiert, damit du Orte in der Nähe verbinden kannst. Tippe auf einen Ort für Adresse, Zeiten und Tipps. Aus gemerkten Orten wird eine Route zu Fuß in Google Maps.</p></div>
+  <div class="tools"><input type="search" id="q" autocomplete="off"><label class="sort"><span data-t="sort">Sortieren</span><select id="sort"></select></label></div>
+  <div class="chips" id="chips" role="group"></div>
+  <div id="places"></div>
+</section>
+
+<section class="band yellow" id="essen">
+  <div class="head"><h2 data-t="hFood">Essen und Trinken</h2><p data-t="pFood">Das solltest du probiert haben, mit Adressen, die auch Einheimische kennen.</p></div>
+  <div class="dishes" id="food"></div>
+</section>
+
+<section class="band" id="viertel">
+  <div class="head"><h2 data-t="hAreas">Viertel</h2><p data-t="pAreas">Sechs Gegenden, sechs Stimmungen. So findest du heraus, wo du bummeln oder wohnen willst.</p></div>
+  <div class="areas" id="areas"></div>
+</section>
+
+<section class="band blue" id="ausfluege">
+  <div class="head"><h2 data-t="hTrips">Ausflüge</h2><p data-t="pTrips">Alles als Tagesausflug machbar. Die Fahrzeiten gelten ab Neapel und sind ungefähre Werte.</p></div>
+  <div class="trips" id="trips"></div>
+</section>
+
+<section class="band" id="plan">
+  <div class="head"><h2 data-n="hPlan">Drei Tage in Neapel</h2><p data-n="pPlan">Ein entspannter Ablauf mit kurzen Wegen. Viele Museen haben dienstags zu: Lege Tag 1 und 2 auf andere Wochentage.</p></div>
+  <div class="days" id="days"></div>
+</section>
+
+<section class="band soft" id="tipps">
+  <div class="head"><h2 data-t="hTips">Gut zu wissen</h2></div>
+  <div class="tips" id="tips"></div>
+  <div class="two">
+    <div><h3 data-t="hClimate">Wann ist es am schönsten?</h3><p data-n="pClimate">April bis Juni und September bis Oktober sind ideal. Ungefähre Höchsttemperaturen in °C:</p><div class="climate" id="climate"></div></div>
+    <div><h3 data-n="hWords">Ein paar Worte Italienisch</h3><dl class="words" id="words"></dl></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p data-t="note">Preise und Öffnungszeiten sind Richtwerte (Stand Dezember 2026). Bitte vor dem Besuch auf der offiziellen Website prüfen.</p>
+  <p class="links" id="links"></p>
+  <details id="creditbox"><summary data-t="credits">Bildnachweise</summary><ul id="credits"></ul></details>
+</footer>
+<div class="picked" id="picked" hidden><span id="pickedtext" role="status"></span><button id="pickedclear" data-t="clear">Leeren</button><a class="btn" id="pickedroute" target="_blank" rel="noopener" data-t="route">Route öffnen</a></div>
+<nav class="tabbar" id="tabbar"></nav>
+<dialog id="detail" aria-labelledby="dname"></dialog>
+<script src="daten.js"></script>
+<script src="neapel.js"></script>
+<script src="barcelona.js"></script>
+<script src="lage.js"></script>
+<script src="bildnachweise.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
