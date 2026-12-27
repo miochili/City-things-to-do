@@ -53,7 +53,7 @@ const Blatt = (() => {
     ansicht = null;
   }
   // Von hier auf eine andere Seite: ersetzt diesen Eintrag im Verlauf, „Zurück“ führt also zur Tour
-  function hin(h) { B?.open && B.close(); zuKarte(true); fresh = true; history.replaceState(null, "", h); go(); }
+  function hin(h) { B?.open && B.close(); zuKarte(true); Lauf.zu(true); fresh = true; history.replaceState(null, "", h); go(); }
 
   addEventListener("popstate", () => { const s = history.state || {}; if (!s.blatt && B?.open) B.close(); if (!s.karte && V?.open) zuKarte(); });
   document.addEventListener("click", e => {
@@ -65,13 +65,14 @@ const Blatt = (() => {
     const n = el.closest("[data-blatt]");
     if (n) { halt(); zeigen(n.dataset.blatt); return B.querySelector(".binhalt").focus({ preventScroll: true }); }
     const s = el.closest("[data-stopp]");
-    if (s) { halt(); return infos(s.dataset.stopp, ansicht?.stops); }
+    if (s) { halt(); return infos(s.dataset.stopp, ansicht?.stops || Lauf.stops); }
     if (el.closest("[data-voll]") || (el.closest(".minimap") && !el.closest("a, button"))) { halt(); return karte(); }
-    const l = el.closest(".stops li, .near.two a, #quizbox .near a"), o = l && !el.closest("button") && (l.matches("a") ? l : l.querySelector('a[href*="-ort-"]'));
+    const l = el.closest(".stops li, .near.two a, .near.hierauf a, #quizbox .near a"), o = l && !el.closest("button") && (l.matches("a") ? l : l.querySelector('a[href*="-ort-"]'));
     if (o) { halt(); const box = l.closest(".stops, .near") , alle = [...box.closest(".tage, .stops, .near").querySelectorAll('a[href*="-ort-"]')].map(y => full(y.getAttribute("href").split("-ort-")[1])); infos(full(o.getAttribute("href").split("-ort-")[1]), alle); }
   }, true);
   if (history.state) history.replaceState(null, ""); // nach Neuladen ist nichts offen
   return {
+    infos,
     vorSeite() { if (V?.open) zuKarte(true); },
     nachSeite() { if (history.state?.karte && $("slot") && Karte.view) karte(true); else if (B?.open && !history.state?.blatt) B.close(); }
   };

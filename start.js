@@ -118,13 +118,13 @@ async function suggest() {
 
 // ---------- persönlicher Plan ----------
 const WISH = ["kirche", "kunst", "burg", "gaudi", "blick", "natur", "platz", "unter", "kata", "familie", "geheim", "gratis"];
-let plan = { d: 2, pace: 1, wish: [], date: "", mix: 0 }, planDay = 0;
+let plan = { d: 2, pace: 1, wish: [], date: "", mix: 0, regen: [] }, planDay = 0;
 const iso = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
 const asDate = s => new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8), 12);
-const planHash = () => `#${city}-plan-${plan.d}-${plan.pace}-${plan.wish.join(".") || "alles"}-${plan.date}-${plan.mix}`;
+const planHash = () => `#${city}-plan-${plan.d}-${plan.pace}-${plan.wish.join(".") || "alles"}-${plan.date}-${plan.mix}${plan.regen.length ? "-r" + plan.regen.map(i => i + 1).join("") : ""}`;
 function readPlan(arg) {
-  const [d, pace, wish, date, mix] = arg.split("-");
-  if (/^[1-7]$/.test(d)) plan = { d: +d, pace: /^[012]$/.test(pace) ? +pace : 1, wish: (wish || "").split(".").filter(w => WISH.includes(w)), date: /^\d{8}$/.test(date) && !isNaN(asDate(date)) ? date : iso(new Date()), mix: Math.min(99, +mix || 0) };
+  const [d, pace, wish, date, mix, regen] = arg.split("-");
+  if (/^[1-7]$/.test(d)) plan = { d: +d, pace: /^[012]$/.test(pace) ? +pace : 1, wish: (wish || "").split(".").filter(w => WISH.includes(w)), date: /^\d{8}$/.test(date) && !isNaN(asDate(date)) ? date : iso(new Date()), mix: Math.min(99, +mix || 0), regen: /^r[1-7]+$/.test(regen) ? [...new Set(regen.slice(1))].map(i => i - 1).filter(i => i < +d) : [] };
   if (!plan.date) plan.date = iso(new Date());
 }
 const NASCHEN = "chaletciro carraturo mennella gambrinus mexico scaturchio professore intramoenia pintauro attanasio poppella gayodin b-viader b-opera b-marsella".split(" "); // Cafés und Konditoreien, nicht als Mittagessen
@@ -137,16 +137,16 @@ function makePlan() {
   const only = plan.wish.includes("gratis"), W = plan.wish.filter(w => w !== "gratis");
   const pool = c.places.filter(p => !lokal.includes(p[0]) && !special(p) && !NOPHOTO.includes(p[0]) && (!only || p[8] === 0));
   const worth = p => (c.top.includes(p[0]) ? 9 - c.top.indexOf(p[0]) * .5 : 0) + Math.min(3, inTours[p[0]] || 0) + (W.length ? (W.some(w => has(p, w)) ? 7 : -3) : 0) + (plan.wish.length === 0 && p[1].includes("geheim") ? -.5 : 0) + noise(p[0]);
-  for (let i = 0; i < plan.d; i++) {
+  const tag = (i, regen) => { // regen: nur Orte mit Dach, dafür kürzere Wege
     const date = asDate(plan.date); date.setDate(date.getDate() + i);
-    const wd = date.getDay() || 7, open = pool.filter(p => !used.has(p[0]) && !shut(p[0], date) && !ruht(p, date) && !(beach.includes(p[0]) && [0, 1, 2, 3, 10, 11].includes(date.getMonth()))); // Strände nur in der warmen Zeit
+    const wd = date.getDay() || 7, open = pool.filter(p => (!regen || DRINNEN.has(p[0])) && !used.has(p[0]) && !shut(p[0], date) && !ruht(p, date) && !(beach.includes(p[0]) && [0, 1, 2, 3, 10, 11].includes(date.getMonth()))); // Strände nur in der warmen Zeit
     // Tagesmitte: lohnendster Ort, weit entfernte Orte zählen etwas weniger
     const anchor = open.map(p => [worth(p) + (open.filter(x => x !== p && km(p[0], x[0]) < 1).map(worth).sort((a, b) => b - a).slice(0, 4).reduce((a, b) => a + b, 0)) * .2 - Math.min(6, km("start", p[0]) * .7), p]).sort((a, b) => b[0] - a[0])[0]?.[1];
-    if (!anchor) break;
+    if (!anchor) return null;
     const L = [anchor[0]];
     let time = hoursOf(anchor);
     while (L.length < most) {
-      const next = open.filter(p => !L.includes(p[0])).map(p => { const d = Math.min(...L.map(k => km(k, p[0]))); return [worth(p) - d * 3.5, p, d]; }).filter(x => x[2] < (L.length < 4 ? 3 : 1.7) && time + hoursOf(x[1]) + x[2] / 4.5 <= budget).sort((a, b) => b[0] - a[0])[0];
+      const next = open.filter(p => !L.includes(p[0])).map(p => { const d = Math.min(...L.map(k => km(k, p[0]))); return [worth(p) - d * (regen ? 5 : 3.5), p, d]; }).filter(x => x[2] < (regen ? 1.2 : L.length < 4 ? 3 : 1.7) && time + hoursOf(x[1]) + x[2] / 4.5 <= budget).sort((a, b) => b[0] - a[0])[0];
       if (!next || next[0] < (L.length < 4 ? -8 : -2.5)) break;
       L.push(next[1][0]); time += hoursOf(next[1]) + next[2] / 4.5;
     }
@@ -160,7 +160,12 @@ function makePlan() {
       if (!food && now >= 12.4) { const near = n ? S[n - 1] : k; const f = lokal.filter(x => !used.has(x) && !NASCHEN.includes(x) && place(x)[6] !== wd).sort((a, b) => km(near, a) - km(near, b))[0]; food = { k: f && km(near, f) < 1.2 ? f : null, at: now }; if (food.k) used.add(food.k); rows.push({ food: 1, k: food.k, at: now }); now += 1; }
       rows.push({ k, at: now }); now += hoursOf(place(k));
     });
-    days.push({ date, S, rows, end: now });
+    return { date, S, rows, end: now };
+  };
+  for (let i = 0; i < plan.d; i++) { const x = tag(i); if (!x) break; days.push(x); }
+  for (const i of plan.regen) if (days[i]) { // Regentage neu füllen, die anderen Tage bleiben, wie sie sind
+    used.clear(); days.forEach((x, n) => n !== i && x.rows.forEach(r => r.k && used.add(r.k)));
+    const x = tag(i, 1); if (x) days[i] = { ...x, regen: 1 };
   }
   return days;
 }
@@ -181,7 +186,7 @@ function fromStart(L) {
 }
 const dayUrl = L => `https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=${base().p.join(",")}&destination=${stop(L.at(-1))}${L.length > 1 ? "&waypoints=" + L.slice(0, -1).map(stop).join("%7C") : ""}`;
 const clock = h => { const m = Math.round(h * 12) * 5; return `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; };
-const toursNear = () => C().touren.map(q => { const S = q[3].split(" "), a = foot(base().p, GEO[S[0]]), b = foot(base().p, GEO[S.at(-1)]); return { q, rev: b < a - 3, m: Math.min(a, b) }; }).sort((a, b) => a.m - b.m);
+const toursNear = () => C().touren.map(q => { const S = q[3].split(" "), a = foot(base().p, GEO[S[0]]), b = foot(base().p, GEO[S.at(-1)]); return { q, rev: b < a - 3 && !q[4].includes("fest"), m: Math.min(a, b) }; }).sort((a, b) => a.m - b.m);
 
 let days_ = [];
 PAGES.plan = arg => {
@@ -197,8 +202,9 @@ PAGES.plan = arg => {
   <div class="field"><label for="pdate">${T("pDate")}</label><input type="date" id="pdate" value="${plan.date.replace(/(\d{4})(\d\d)(\d\d)/, "$1-$2-$3")}"></div>
   <div class="field wide"><span id="l-wish">${T("pWish")}</span><div class="chips wrap" role="group" aria-labelledby="l-wish">${WISH.filter(w => C().places.some(p => has(p, w))).map(w => `<button data-wish="${w}" id="w-${w}" aria-pressed="${plan.wish.includes(w)}">${t(CATS.find(x => x[0] === w)[1])}</button>`).join("")}</div></div></div></section>
   <section class="band tpage" id="planres"><div class="head"><h2>${T(h ? "hDays" : "hYour")}</h2><p>${T("fromX").replace("{}", esc(baseName()))}</p></div>${D ? `
-  <div class="chips wrap days_" role="group" aria-label="${T("pDays")}">${days_.map((x, i) => `<button data-day="${i}" id="day-${i}" aria-pressed="${i === planDay}">${T("dayN").replace("{}", i + 1)}<small>${day.format(x.date)}</small></button>`).join("")}</div>
-  <div class="tact"><p class="stat">${T("stops").replace("{}", D.S.length)}, ${T("tourStat").replace("{}", num(length(D.S).toFixed(1))).replace("{}", mins(length(D.S)))}</p>${ext(dayUrl(D.S), T("rMap"), "btn")}<button class="btn line" data-saveall="${D.S.join(" ")}">${T("rSave")}</button>${shareBtn(planHash(), T("hYour"))}<button class="btn line" id="pmix">${T("pMix")}</button></div>
+  <div class="chips wrap days_" role="group" aria-label="${T("pDays")}">${days_.map((x, i) => `<button data-day="${i}" id="day-${i}" aria-pressed="${i === planDay}">${T("dayN").replace("{}", i + 1)}<small>${day.format(x.date)}${x.regen ? ", " + T("regenW") : ""}</small></button>`).join("")}</div>
+  <p class="rschalter"><button id="pregen" class="btn line" aria-pressed="${!!D.regen}">${svg(NAV.find(n => n[0] === "regen")[2])}${T("regenTag")}</button>${D.regen ? `<span>${T("regenAn")}</span>` : ""}</p>
+  <div class="tact"><p class="stat">${T("stops").replace("{}", D.S.length)}, ${T("tourStat").replace("{}", num(length(D.S).toFixed(1))).replace("{}", mins(length(D.S)))}</p><button class="btn" data-los="" data-titel="${T("dayN").replace("{}", planDay + 1)}" data-stops="${D.S.join(" ")}">${T("losTour")}</button>${ext(dayUrl(D.S), T("rMap"))}<button class="btn line" data-saveall="${D.S.join(" ")}">${T("rSave")}</button>${shareBtn(planHash(), T("hYour"))}<button class="btn line" id="pmix">${T("pMix")}</button></div>
   <div class="tgrid"><div class="minimap tall" id="slot"></div><ol class="stops timed"><li class="legs">${T("fromX").replace("{}", esc(baseName()))}: ${wayText(D.S[0])}</li>${(() => { let i = 0; return D.rows.map(r => { const p = r.k && place(r.k); return r.food ? `<li class="eat"><i>${svg(CUTLERY)}</i>${p ? pic(r.k, "") : ""}<div><time>${clock(r.at)}</time><b>${T("lunch")}</b><span>${p ? `<a href="${url("ort", r.k)}">${esc(p[2])}</a>` : T("lunchFree")}</span></div></li>` : `${i ? `<li class="legs">${T("walk").replace("{}", mins(km(D.S[i - 1], r.k)))}</li>` : ""}<li><i>${++i}</i>${pic(r.k, "")}<div><time>${clock(r.at)}</time><a href="${url("ort", r.k)}"><b>${esc(p[2])}</b></a><span>${[dur(p[7]), price(p[8])].filter(Boolean).join(", ")}</span></div></li>`; }).join(""); })()}<li class="legs">${T("backX").replace("{}", clock(D.end))}: ${wayText(D.S.at(-1))}</li></ol></div><p class="note">${T("planNote")}</p>` : `<p class="none">${T("rNone")}</p>`}</section>
   <section class="band soft"><div class="head"><h2>${T(h ? "hToursH" : "hTours")}</h2></div><div class="tours">${tours.map(x => tourCard(x.q)).join("")}</div></section>
   ${h ? `<section class="band"><div class="head"><h2>${T("hNearH")}</h2></div><div class="near">${[...spots, ...eat].map(([m, x]) => `<a href="${url("ort", x[0])}">${pic(x[0], "", false, KLEIN)}<b>${esc(x[2])}</b><span>${T("walk").replace("{}", five(m))}</span></a>`).join("")}</div></section>` : ""}`;
@@ -222,7 +228,7 @@ document.addEventListener("click", e => {
   else if (d.quick) { const x = SCHNELL[city][d.quick]; chosen({ n: x.n, p: x.p }); }
   else if (b.id === "hme") { toast(T("locating")); locate().then(() => { if (route.page !== "plan") return; if (distance("start") > 40) return toast(T("farAway").replace("{}", t(C().name))); chosen({ n: TEXT.hMine, p: here }); }, () => toast(T("noPlace"))); }
   else if (b.id === "hdel") { setHotel(null); replan("hq"); }
-  else if (d.pl) { const [k, v] = d.pl.split(":"); plan[k] = +v; planDay = 0; replan(b.id); }
+  else if (d.pl) { const [k, v] = d.pl.split(":"); plan[k] = +v; plan.regen = plan.regen.filter(i => i < plan.d); planDay = 0; replan(b.id); }
   else if (d.wish) { plan.wish = plan.wish.includes(d.wish) ? plan.wish.filter(x => x !== d.wish) : [...plan.wish, d.wish]; planDay = 0; replan(b.id); }
   else if (d.day) { planDay = +d.day; replan(b.id); }
   else if (b.id === "pmix") { plan.mix = (plan.mix + 1) % 100; replan("pmix"); }
