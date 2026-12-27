@@ -225,6 +225,6 @@ const Karte = (() => {
     inView: k => { if (!map) return false; const b = map.getBounds(); return b.contains([GEO[k][1], GEO[k][0]]); },
     center: () => { const c = map?.getCenter(); return c ? [c.lat, c.lng] : null; },
     park() { view = null; box.remove(); }, // vor einem Seitenwechsel aus der Seite nehmen
-    get map() { return map; }
+    get map() { return map; }, get view() { return view; }
   };
 })();

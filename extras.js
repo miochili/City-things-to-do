@@ -1,7 +1,8 @@
 // Was nur eine richtige Website kann: Teilen, Standort, größere Schrift, App auf dem Startbildschirm, ohne Internet nutzen
 function toast(text) { // kurze Meldung am unteren Rand
   let el = $("toast");
-  if (!el) { el = document.createElement("p"); el.id = "toast"; el.setAttribute("role", "status"); document.body.append(el); }
+  if (!el) { el = document.createElement("p"); el.id = "toast"; el.setAttribute("role", "status"); }
+  ([...document.querySelectorAll("dialog[open]")].at(-1) || document.body).append(el); // über einem offenen Fenster
   el.textContent = text; el.className = "on";
   clearTimeout(toast.t); toast.t = setTimeout(() => { el.className = ""; }, 4000);
 }
@@ -43,8 +44,8 @@ const asApp = () => matchMedia("(display-mode:standalone)").matches || navigator
 const ios = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
 // Eine Stadt mit Bildern und Karte auf dem Gerät speichern
-const MEDIA = "reise-bilder-3"; // gleicher Name wie in sw.js
-const MB = { neapel: 35, barcelona: 26 };
+const MEDIA = "reise-bilder-4"; // gleicher Name wie in sw.js
+const MB = { neapel: 43, barcelona: 26 };
 const canOffline = "caches" in window && "serviceWorker" in navigator;
 let saving = "";
 async function saveCity(c) {
@@ -66,7 +67,7 @@ async function saveCity(c) {
     }));
   } catch { bad = files.length; }
   saving = "";
-  if (!bad) save("reise-offline-" + c, "1");
+  if (!bad) save("reise-offline-" + c, MEDIA);
   if (route.page === "mehr") page(true);
   toast(T(bad ? "offBad" : "offDone"));
 }
@@ -85,7 +86,7 @@ const extrasHtml = () => `<section class="band soft"><div class="head"><h2>${T("
   <article><h3>${T("bigText")}</h3><p>${T("bigTextP")}</p><button class="btn line" data-gross aria-pressed="${gross}">${T("bigTextB")}</button></article>
   <article><h3>${T("look")}</h3><p>${T("lookP")}</p><button class="btn line" data-hell>${T(hell ? "darkB" : "lightB")}</button></article>
   ${asApp() ? "" : `<article><h3>${T("app")}</h3><p>${T(ios() ? "appIos" : "appP")}</p><button class="btn" id="install"${installer ? "" : " hidden"}>${T("appB")}</button></article>`}
-  ${canOffline ? `<article><h3>${T("off")}</h3><p id="offstate" role="status">${load("reise-offline-" + city) === "1" ? T("offReady").replace("{}", t(C().name)) : T("offP").replace("{}", t(C().name)).replace("{}", MB[city])}</p><button class="btn line" id="offsave"${load("reise-offline-" + city) === "1" ? " hidden" : ""}>${T("offB")}</button></article>` : ""}
+  ${canOffline ? `<article><h3>${T("off")}</h3><p id="offstate" role="status">${load("reise-offline-" + city) === MEDIA ? T("offReady").replace("{}", t(C().name)) : T("offP").replace("{}", t(C().name)).replace("{}", MB[city])}</p><button class="btn line" id="offsave"${load("reise-offline-" + city) === MEDIA ? " hidden" : ""}>${T("offB")}</button></article>` : ""}
   <article><h3>${T("tell")}</h3><p>${T("tellP")}</p>${shareBtn("", t(C().title))}</article></div></section>`;
 
 document.addEventListener("click", e => {
