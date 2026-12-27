@@ -223,7 +223,7 @@ function setPicked(list) {
   pickbar();
 }
 document.addEventListener("click", e => {
-  const b = e.target.closest("[data-pick]"), o = e.target.closest("[data-open]");
+  const b = e.target.closest("[data-pick]"), o = e.target.closest("[data-open]") || !b && e.target.closest(".card")?.querySelector("[data-open]");
   if (o) detail(o.dataset.open);
   if (!b) return;
   const k = b.dataset.pick, id = b.id;

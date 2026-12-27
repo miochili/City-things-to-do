@@ -187,3 +187,4 @@ button.btn{border:0;font-weight:600;font-size:16px;font-family:inherit;cursor:po
 .big .nopic{position:absolute;inset:0}.rcard .nopic,.near .nopic{aspect-ratio:4/3;height:auto}.near .nopic{border-radius:9px;margin-bottom:6px}.near .nopic svg{width:26px;height:26px}
 @media(max-width:600px){.rcard .nopic{width:112px;flex:none;aspect-ratio:auto}}
 .dpic .sym{position:absolute;left:12px;bottom:12px;background:#000a;color:#fff;padding:3px 9px;border-radius:6px;font-size:12px}
+.card{cursor:pointer}
