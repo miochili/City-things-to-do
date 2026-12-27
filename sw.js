@@ -1,8 +1,8 @@
 // Damit die Website auch ohne Internet funktioniert.
 // Seite und Texte: immer zuerst aus dem Netz, sonst die gespeicherte Fassung. Bilder und Karte: zuerst aus dem Speicher.
 // Wenn sich ein vorhandenes Bild oder ein Kartenteil ändert, MEDIA hier und in extras.js hochzählen.
-const SHELL = "reise-seite-1", MEDIA = "reise-bilder-1";
-const FILES = ["./", "style.css", "schrift/schrift.css", "manifest.webmanifest", ...["daten", "neapel", "barcelona", "lage", "wege", "alben", "ausfluege", "bildnachweise", "karte", "quiz", "app", "extras"].map(f => f + ".js"),
+const SHELL = "reise-seite-2", MEDIA = "reise-bilder-1";
+const FILES = ["./", "style.css", "schrift/schrift.css", "manifest.webmanifest", ...["daten", "neapel", "barcelona", "lage", "wege", "alben", "ausfluege", "ideen", "bildnachweise", "karte", "quiz", "app", "extras"].map(f => f + ".js"),
   "schrift/figtree-latin.woff2", "schrift/figtree-latin-ext.woff2", "schrift/youngserif-latin.woff2", "schrift/youngserif-latin-ext.woff2"];
 
 self.addEventListener("install", e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "no-cache" })))).then(() => self.skipWaiting())));

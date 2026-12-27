@@ -44,7 +44,7 @@ const ios = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.pla
 
 // Eine Stadt mit Bildern und Karte auf dem Gerät speichern
 const MEDIA = "reise-bilder-1"; // gleicher Name wie in sw.js
-const MB = { neapel: 29, barcelona: 21 };
+const MB = { neapel: 35, barcelona: 22 };
 const canOffline = "caches" in window && "serviceWorker" in navigator;
 let saving = "";
 async function saveCity(c) {

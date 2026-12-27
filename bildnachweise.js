@@ -115,6 +115,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:12_Parco_della_Reggia_di_Caserta.PNG"
 },
 {
+"title": "12.13.07BaiaByLuigiNovi4",
+"author": "Nightscream",
+"license": "CC BY-3.0",
+"url": "https://commons.wikimedia.org/wiki/File:12.13.07BaiaByLuigiNovi4.jpg"
+},
+{
 "title": "140-Parc Cap de Creus-La foca",
 "author": "Grey Geezer",
 "license": "CC BY-3.0",
@@ -241,6 +247,18 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Allosauro_-_Museo_di_paleontologia_-_Napoli_-_%2820040607841%29.jpg"
 },
 {
+"title": "Altare Caterina",
+"author": "Baku",
+"license": "CC BY-SA 4.0-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Altare_Caterina.jpg"
+},
+{
+"title": "Altare maggiore chiesa Santa Brigida, Napoli",
+"author": "Daniela Matarazzo",
+"license": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Altare_maggiore_chiesa_Santa_Brigida%2C_Napoli.jpeg"
+},
+{
 "title": "Ambiente Corigliano",
 "author": "Baku",
 "license": "CC BY-SA-3.0",
@@ -257,6 +275,24 @@ const CREDITS = [
 "author": "Miguel Hermoso Cuesta",
 "license": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Anfiteatro_Pozzuoli_07.JPG"
+},
+{
+"title": "Angeli Facciata",
+"author": "Baku",
+"license": "CC BY-SA-3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Angeli_Facciata.jpg"
+},
+{
+"title": "Antignano San Gennaro 02",
+"author": "Miguel Hermoso Cuesta",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Antignano_San_Gennaro_02.JPG"
+},
+{
+"title": "Antignano San Gennaro 03",
+"author": "Miguel Hermoso Cuesta",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Antignano_San_Gennaro_03.JPG"
 },
 {
 "title": "Aperitivo",
@@ -283,6 +319,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Arc_de_Trionf_-_panoramio.jpg"
 },
 {
+"title": "Arc2",
+"author": "Baku",
+"license": "CC BY-SA-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Arc2.JPG"
+},
+{
 "title": "Arènes Barcelone 7",
 "author": "Chabe01",
 "license": "CC BY-SA 4.0",
@@ -293,6 +335,12 @@ const CREDITS = [
 "author": "Miguel Hermoso Cuesta",
 "license": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Ascensione_a_Chiaia_c%C3%BApula.JPG"
+},
+{
+"title": "Aspreno2",
+"author": "Baku",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Aspreno2.jpg"
 },
 {
 "title": "Atenea Paestum 05",
@@ -679,6 +727,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Basilica_di_Sant%27Antonino_1.JPG"
 },
 {
+"title": "Basilica di Santa Lucia a Mare. 0039",
+"author": "Peppe GuidaSull'altare tavola del Rosario di Teodoro d'Errico",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Basilica_di_Santa_Lucia_a_Mare._0039.JPG"
+},
+{
 "title": "Basilica Reale San Francesco di Paola - panoramio",
 "author": "Mister No",
 "license": "CC BY 3.0",
@@ -817,6 +871,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Cabo_de_Creus_Turol_Jones.jpg"
 },
 {
+"title": "Cabo Miseno 10",
+"author": "Miguel Hermoso Cuesta",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Cabo_Miseno_10.JPG"
+},
+{
 "title": "CaixaForum Barcelona - escales mecàniques",
 "author": "Kippelboy",
 "license": "CC BY-SA-3.0",
@@ -833,6 +893,18 @@ const CREDITS = [
 "author": "gennaro fusco",
 "license": "CC BY-SA 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Cala_trentaremi_e_Gaiola.jpg"
+},
+{
+"title": "Calabritto Nápoles 01",
+"author": "Miguel Hermoso Cuesta",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Calabritto_N%C3%A1poles_01.JPG"
+},
+{
+"title": "Calabritto Nápoles 02",
+"author": "Miguel Hermoso Cuesta",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Calabritto_N%C3%A1poles_02.JPG"
 },
 {
 "title": "Camp nou-barcelona - panoramio (5)",
@@ -875,6 +947,18 @@ const CREDITS = [
 "author": "Giuseppe Guida",
 "license": "CC BY-SA 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Cappelle_di_destra-chiesa_dei_Santi_Apostoli_Napoli.jpg"
+},
+{
+"title": "Carafa della Spina 04",
+"author": "Miguel Hermoso Cuesta",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Carafa_della_Spina_04.JPG"
+},
+{
+"title": "CarafaMaddaloniNaples",
+"author": "IlSistemone",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:CarafaMaddaloniNaples.jpg"
 },
 {
 "title": "Cardona E PM 016285",
@@ -923,6 +1007,18 @@ const CREDITS = [
 "author": "Hotcreation",
 "license": "CC BY-SA 3.0 es",
 "url": "https://commons.wikimedia.org/wiki/File:Cascada_del_Parque_de_la_Ciudadela%2C_Barcelona_2_DSC05831.jpg"
+},
+{
+"title": "Casina Vanvitelliana Fusaro",
+"author": "Anila amataj",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Casina_Vanvitelliana_Fusaro.jpg"
+},
+{
+"title": "Casina Vanvitelliana3",
+"author": "Armando Mancini",
+"license": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Casina_Vanvitelliana3.jpg"
 },
 {
 "title": "Castel Capuano - panoramio",
@@ -1153,6 +1249,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Chiesa_di_San_Domenico_Maggiore_%28Napoli%29.JPG"
 },
 {
+"title": "Chiesa di San Domenico Soriano - panoramio",
+"author": "Mister No",
+"license": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Chiesa_di_San_Domenico_Soriano_-_panoramio.jpg"
+},
+{
 "title": "Chiesa di San Giorgio Maggiore-affresco Aniello Falcone",
 "author": "Giuseppe Guida",
 "license": "CC BY-SA 2.0",
@@ -1193,6 +1295,24 @@ const CREDITS = [
 "author": "Peppe Guida",
 "license": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Chiesa_Santa_Maria_Regina_Coeli._052.jpg"
+},
+{
+"title": "ChiesaPietroPaoloGreciNaples2",
+"author": "IlSistemone",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:ChiesaPietroPaoloGreciNaples2.jpg"
+},
+{
+"title": "ChiesaPietroPaoloGreciNaples3",
+"author": "IlSistemone",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:ChiesaPietroPaoloGreciNaples3.jpg"
+},
+{
+"title": "ChiesaPietroPaoloGreciNaples6",
+"author": "IlSistemone",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:ChiesaPietroPaoloGreciNaples6.jpg"
 },
 {
 "title": "ChiostriNovaNaples",
@@ -1243,10 +1363,22 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Cloister_of_the_Clarisses%2C_Santa_Chiara_%28Naples%29_01.jpg"
 },
 {
+"title": "Colonna3",
+"author": "Wikimedia Commons",
+"license": "CC BY-SA 4.0-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Colonna3.JPG"
+},
+{
 "title": "ComplessoIncurabiliNaples4",
 "author": "IlSistemone",
 "license": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:ComplessoIncurabiliNaples4.jpg"
+},
+{
+"title": "Convento Siena",
+"author": "Baku",
+"license": "CC BY-SA 4.0-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Convento_Siena.JPG"
 },
 {
 "title": "Corporea",
@@ -1261,6 +1393,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Corricella-blue-hour-msu--1652.jpg"
 },
 {
+"title": "Cortile interno Palazzo Marigliano",
+"author": "PaoloMC85",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Cortile_interno_Palazzo_Marigliano.jpg"
+},
+{
 "title": "Crema catalana",
 "author": "demi",
 "license": "CC BY 2.0",
@@ -1273,10 +1411,28 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Cripta_de_la_Col%C3%B2nia_G%C3%BCell_%28Santa_Coloma_de_Cervell%C3%B3%29_-_22.jpg"
 },
 {
+"title": "CroceLuccaNapoli",
+"author": "E. della Morte",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:CroceLuccaNapoli.jpg"
+},
+{
+"title": "CroceLuccaNapoli2",
+"author": "E. della Morte",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:CroceLuccaNapoli2.jpg"
+},
+{
 "title": "croquetas de manitas a la Bizkaina",
 "author": "Joselu Blanco",
 "license": "CC BY 2.0",
 "url": "https://www.flickr.com/photos/silverman68/4714784558"
+},
+{
+"title": "Cruise ship in Naples (8097207647)",
+"author": "Angelo DeSantis from Berkeley, US",
+"license": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Cruise_ship_in_Naples_%288097207647%29.jpg"
 },
 {
 "title": "Cuoppo",
@@ -1295,6 +1451,12 @@ const CREDITS = [
 "author": "Baku",
 "license": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Cupola_Vecchio.JPG"
+},
+{
+"title": "CupolaArcangelo",
+"author": "Baku",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:CupolaArcangelo.jpg"
 },
 {
 "title": "CupolaSchilizzi",
@@ -1343,6 +1505,12 @@ const CREDITS = [
 "author": "Miguel Hermoso Cuesta",
 "license": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Diomede_Carafa_N%C3%A1poles_08.JPG"
+},
+{
+"title": "DomenicoSorianoNapoli3",
+"author": "IlSistemone",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:DomenicoSorianoNapoli3.jpg"
 },
 {
 "title": "Donnaregina9",
@@ -1471,6 +1639,12 @@ const CREDITS = [
 "url": "https://www.flickr.com/photos/gail_thepinkpeppercorn/4125706268"
 },
 {
+"title": "Ex Ospedale di Santa Maria della Pace. Sala del Lazzaretto. (7521)",
+"author": "Peppe Guida",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Ex_Ospedale_di_Santa_Maria_della_Pace._Sala_del_Lazzaretto._%287521%29.jpg"
+},
+{
 "title": "Exterior i entrada a la Cripta de la Colònia Güell 06",
 "author": "Jordiferrer",
 "license": "CC BY-SA 4.0",
@@ -1481,6 +1655,24 @@ const CREDITS = [
 "author": "Miguel Hermoso Cuesta",
 "license": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Exterior_Villa_Pignatelli._05.jpg"
+},
+{
+"title": "Facciata Antignano",
+"author": "Baku",
+"license": "CC BY-SA-3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Facciata_Antignano.jpg"
+},
+{
+"title": "Facciata CaterinaSiena",
+"author": "Baku",
+"license": "CC BY-SA-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Facciata_CaterinaSiena.jpg"
+},
+{
+"title": "Facciata Colonna2",
+"author": "Baku",
+"license": "CC BY-SA-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Facciata_Colonna2.jpg"
 },
 {
 "title": "Facciata Turchini",
@@ -1561,10 +1753,34 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Fontana_del_Gigante_at_sunset%2C_Naples%2C_Italy_%28PPL3-Altered%29_julesvernex2.jpg"
 },
 {
+"title": "Fontana della Tazza di Porfido 01",
+"author": "Miguel Hermoso Cuesta",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Fontana_della_Tazza_di_Porfido_01.JPG"
+},
+{
+"title": "Fontana della Tazza di Porfido 02",
+"author": "Miguel Hermoso Cuesta",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Fontana_della_Tazza_di_Porfido_02.JPG"
+},
+{
+"title": "Fontana della Tazza di Porfido 03",
+"author": "Miguel Hermoso Cuesta",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Fontana_della_Tazza_di_Porfido_03.JPG"
+},
+{
 "title": "Fontana Sebeto5",
 "author": "Baku",
 "license": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Fontana_Sebeto5.jpg"
+},
+{
+"title": "FontanaParthenope",
+"author": "Baku",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:FontanaParthenope.jpg"
 },
 {
 "title": "Fortress on Montjuic",
@@ -1639,6 +1855,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Galleria_borbonica_-_War_refuge_and_cars_%28Naples%29.jpg"
 },
 {
+"title": "Galleria Principe di Napoli 1",
+"author": "Sergio Parrella",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Galleria_Principe_di_Napoli_1.jpg"
+},
+{
 "title": "Galleria Umberto I Napoli dettaglio con angeli",
 "author": "Wolfgang Moroder. Feel",
 "license": "CC BY-SA 3.0",
@@ -1687,6 +1909,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Gravina_N%C3%A1poles_01.JPG"
 },
 {
+"title": "GrottaLourdesTolentino",
+"author": "Baku",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:GrottaLourdesTolentino.jpg"
+},
+{
 "title": "Hera temple II - Paestum - Poseidonia - July 13th 2013 - 05",
 "author": "Norbert Nagel",
 "license": "CC BY-SA 3.0",
@@ -1711,6 +1939,18 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Hospital_de_la_Santa_Creu_i_Sant_Pau_12.jpg"
 },
 {
+"title": "Immacolatella Pal",
+"author": "Baku",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Immacolatella_Pal.jpg"
+},
+{
+"title": "Ingresso Mare",
+"author": "Baku",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Ingresso_Mare.jpg"
+},
+{
 "title": "Insalata Caprese",
 "author": "Michał Bażak",
 "license": "CC BY 2.0",
@@ -1729,10 +1969,64 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Interno_Eligio_2.jpg"
 },
 {
+"title": "Interno Mare",
+"author": "Baku",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Interno_Mare.jpg"
+},
+{
+"title": "Interno Mare 2",
+"author": "Baku",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Interno_Mare_2.jpg"
+},
+{
+"title": "Interno Montesanto",
+"author": "Baku",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Interno_Montesanto.jpg"
+},
+{
+"title": "Interno Tolentino",
+"author": "Baku",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Interno_Tolentino.jpg"
+},
+{
+"title": "InternoArcangelo",
+"author": "Baku",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:InternoArcangelo.jpg"
+},
+{
+"title": "InternoSoriano",
+"author": "Baku",
+"license": "CC BY-SA-3.0",
+"url": "https://commons.wikimedia.org/wiki/File:InternoSoriano.JPG"
+},
+{
 "title": "InternoTurchini",
 "author": "Baku",
 "license": "CC BY-SA-3.0",
 "url": "https://commons.wikimedia.org/wiki/File:InternoTurchini.JPG"
+},
+{
+"title": "InternoVergini",
+"author": "Baku",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:InternoVergini.jpg"
+},
+{
+"title": "Ipogeo dei Cristallini (1)",
+"author": "MentNFG",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Ipogeo_dei_Cristallini_%281%29.jpg"
+},
+{
+"title": "Isola di Nisida 2",
+"author": "Mentnafunangann",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Isola_di_Nisida_2.JPG"
 },
 {
 "title": "Isoletta della Gaiola (Napoli) 01",
@@ -1783,6 +2077,18 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:L%27antico_decumano_sepolto.jpg"
 },
 {
+"title": "La pasta e fagioli di Viviana Varese con polipo e cozze",
+"author": "Paola Sucato",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/ci_polla/9919406255"
+},
+{
+"title": "Lago all'interno del cratere",
+"author": "Carla sini",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Lago_all%27interno_del_cratere.jpg"
+},
+{
 "title": "Lago d'Averno 1",
 "author": "Mentnafunangann",
 "license": "CC BY-SA-3.0",
@@ -1799,6 +2105,12 @@ const CREDITS = [
 "author": "Mover el Bigote",
 "license": "CC BY 2.0",
 "url": "https://www.flickr.com/photos/moverelbigote/17818618782"
+},
+{
+"title": "Le Isole del Golfo ed il faro di Miseno",
+"author": "SignorDeFazio",
+"license": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Le_Isole_del_Golfo_ed_il_faro_di_Miseno.jpg"
 },
 {
 "title": "Les Arenes (Barcelona) 2012-09-21 14-06-37",
@@ -1823,6 +2135,30 @@ const CREDITS = [
 "author": "Mark B. Schlemmer",
 "license": "CC BY 2.0",
 "url": "https://www.flickr.com/photos/mbschlemmer/3122120865"
+},
+{
+"title": "Macellum de Pozzuoli 02",
+"author": "Miguel Hermoso Cuesta",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Macellum_de_Pozzuoli_02.JPG"
+},
+{
+"title": "Macellum Pozzuoli 01",
+"author": "Miguel Hermoso Cuesta",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Macellum_Pozzuoli_01.JPG"
+},
+{
+"title": "Macellum Pozzuoli 05",
+"author": "Miguel Hermoso Cuesta",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Macellum_Pozzuoli_05.JPG"
+},
+{
+"title": "MaiolicheEsedra",
+"author": "Spalluzza",
+"license": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:MaiolicheEsedra.jpg"
 },
 {
 "title": "Maravilloso Besalú 5931416306 o",
@@ -1861,6 +2197,24 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Maria_Angeli.jpg"
 },
 {
+"title": "Maria Maggiore",
+"author": "I, Baku",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Maria_Maggiore.jpg"
+},
+{
+"title": "Maria Vergini",
+"author": "Baku",
+"license": "CC BY-SA-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Maria_Vergini.jpg"
+},
+{
+"title": "Maria Vergini1",
+"author": "Baku",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Maria_Vergini1.jpg"
+},
+{
 "title": "Marina del Cantone",
 "author": "Mattia Luigi Nappi",
 "license": "CC BY-SA 3.0",
@@ -1877,6 +2231,12 @@ const CREDITS = [
 "author": "Joy",
 "license": "CC BY 2.0",
 "url": "https://www.flickr.com/photos/joyosity/9368122212"
+},
+{
+"title": "Materdei Station - Innocente 01",
+"author": "Mint0ri",
+"license": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:Materdei_Station_-_Innocente_01.jpg"
 },
 {
 "title": "Mausoleo Schilizzi Napoli",
@@ -1951,10 +2311,22 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Monestir_de_Pedralbes_P1440856.jpg"
 },
 {
+"title": "Montesanto",
+"author": "Baku",
+"license": "CC BY-SA-3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Montesanto.jpg"
+},
+{
 "title": "Mozzarella di bufala",
 "author": "Popo le Chien",
 "license": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Mozzarella_di_bufala.jpg"
+},
+{
+"title": "Museo archeologico dei Campi Flegrei 70372 02",
+"author": "Daniel Ventura",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Museo_archeologico_dei_Campi_Flegrei_70372_02.JPG"
 },
 {
 "title": "Museo Archeologico Nazionale di Napoli 23",
@@ -2089,6 +2461,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Napoli_-_Chiesa_di_San_Pietro_a_Maiella.jpg"
 },
 {
+"title": "Napoli - Chiesa di santa Maria di Montesanto",
+"author": "Luca Aless",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Napoli_-_Chiesa_di_santa_Maria_di_Montesanto.JPG"
+},
+{
 "title": "Napoli - CortilePalazzo Gravina2",
 "author": "Armando Mancini",
 "license": "CC BY-SA 2.0",
@@ -2215,10 +2593,28 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Napoli_-FontanaMonteoliveto.jpg"
 },
 {
+"title": "Napoli -Partenope TTTLines- 2012 by-RaBoe 129",
+"author": "© Ra Boe / Wikipedia",
+"license": "CC BY-SA 3.0 de",
+"url": "https://commons.wikimedia.org/wiki/File:Napoli_-Partenope_TTTLines-_2012_by-RaBoe_129.jpg"
+},
+{
 "title": "Napoli 2010-by-RaBoe-31",
 "author": "Ra Boe",
 "license": "CC BY-SA 3.0 de",
 "url": "https://commons.wikimedia.org/wiki/File:Napoli_2010-by-RaBoe-31.jpg"
+},
+{
+"title": "Napoli 2010-by-RaBoe-38",
+"author": "Ra Boe",
+"license": "CC BY-SA 3.0 de",
+"url": "https://commons.wikimedia.org/wiki/File:Napoli_2010-by-RaBoe-38.jpg"
+},
+{
+"title": "Napoli 3722",
+"author": "General Cucombre from New York, USA",
+"license": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Napoli_3722.jpg"
 },
 {
 "title": "Napoli Chiesa di San Filippo e Giacomo",
@@ -2237,6 +2633,12 @@ const CREDITS = [
 "author": "ErwinMeier",
 "license": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Napoli_Dom_09.jpg"
+},
+{
+"title": "Napoli s Lucia 1050252",
+"author": "Lalupa",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Napoli_s_Lucia_1050252.JPG"
 },
 {
 "title": "Napoli s Martino QDP 1050019",
@@ -2263,6 +2665,18 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Napoli_sotterranea_26_-_teatro.jpg"
 },
 {
+"title": "Napoli street (8179292267)",
+"author": "Angelo DeSantis from Berkeley, US",
+"license": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Napoli_street_%288179292267%29.jpg"
+},
+{
+"title": "Napoli, 15 maggio 2011",
+"author": "Armando Mancini",
+"license": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Napoli%2C_15_maggio_2011.jpg"
+},
+{
 "title": "Napoli, Funicolare di Mergellina",
 "author": "MOs810",
 "license": "CC BY-SA 4.0",
@@ -2285,6 +2699,12 @@ const CREDITS = [
 "author": "Palickap",
 "license": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Napoli%2C_Santa_Maria_degli_Angeli_a_Pizzofalcone.jpg"
+},
+{
+"title": "Napoli-Sicht von der Fähre",
+"author": "Franzfoto",
+"license": "CC BY-SA-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Napoli-Sicht_von_der_F%C3%A4hre.jpg"
 },
 {
 "title": "Napoli014",
@@ -2311,10 +2731,22 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:NapoliPalSanFelice-Esterno1.jpg"
 },
 {
+"title": "Napoly Nilus",
+"author": "hu:user:Istvánka",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Napoly_Nilus.JPG"
+},
+{
 "title": "Navata Carmine Maggiore",
 "author": "Baku",
 "license": "CC BY-SA-3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Navata_Carmine_Maggiore.jpg"
+},
+{
+"title": "NavataCroci",
+"author": "Baku",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:NavataCroci.jpg"
 },
 {
 "title": "Neapol - panoramio (13)",
@@ -2341,6 +2773,12 @@ const CREDITS = [
 "url": "https://www.flickr.com/photos/nikonvscanon/3563610751"
 },
 {
+"title": "Nisida (2)",
+"author": "gennaro fusco",
+"license": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Nisida_%282%29.jpg"
+},
+{
 "title": "NOCTURNA BCN - panoramio",
 "author": "Manuel pino",
 "license": "CC BY-SA 3.0",
@@ -2363,6 +2801,12 @@ const CREDITS = [
 "author": "Miguel Hermoso Cuesta",
 "license": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:N%C3%A1poles_Penne_01.JPG"
+},
+{
+"title": "Nápoles Pignatelli di Monteleone 01",
+"author": "Miguel Hermoso Cuesta",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:N%C3%A1poles_Pignatelli_di_Monteleone_01.JPG"
 },
 {
 "title": "Obelisco de Santo Domingo, Nápoles, Italia, 2023-03-25, DD 100",
@@ -2417,6 +2861,18 @@ const CREDITS = [
 "author": "Cymbella",
 "license": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Orto_botanico_Napoli.JPG"
+},
+{
+"title": "Ospedale delle Bambole (45725868844)",
+"author": "Sonse",
+"license": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Ospedale_delle_Bambole_%2845725868844%29.jpg"
+},
+{
+"title": "Ospedale Pace",
+"author": "Baku",
+"license": "CC BY-SA-3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Ospedale_Pace.JPG"
 },
 {
 "title": "p.e.i. mussels - chorizo, beer, pickled red onion #nocilantro",
@@ -2485,6 +2941,30 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Palau_Robert_P1400326.JPG"
 },
 {
+"title": "Palazzo Carafa della Spina (facciata)",
+"author": "Giuseppe Guida",
+"license": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Palazzo_Carafa_della_Spina_%28facciata%29.jpg"
+},
+{
+"title": "Palazzo Carafa di Maddaloni (facciata su via Maddaloni)",
+"author": "Giuseppe Guida",
+"license": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Palazzo_Carafa_di_Maddaloni_%28facciata_su_via_Maddaloni%29.jpg"
+},
+{
+"title": "Palazzo Casacalenda (Napoli)",
+"author": "IlSistemone",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Palazzo_Casacalenda_%28Napoli%29.JPG"
+},
+{
+"title": "Palazzo Casacalenda (Napoli)2",
+"author": "IlSistemone",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Palazzo_Casacalenda_%28Napoli%292.JPG"
+},
+{
 "title": "Palazzo Cellammare",
 "author": "Baku",
 "license": "CC BY-SA 4.0-3.0-2.5-2.0-1.0",
@@ -2533,6 +3013,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Palazzo_Doria.jpg"
 },
 {
+"title": "Palazzo Filomarino (portale)",
+"author": "Giuseppe Guida",
+"license": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Palazzo_Filomarino_%28portale%29.jpg"
+},
+{
 "title": "Palazzo Mannajuolo da via dei Mille",
 "author": "Pinotto992",
 "license": "CC BY-SA 3.0 it",
@@ -2543,6 +3029,18 @@ const CREDITS = [
 "author": "Sergioizzo",
 "license": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Palazzo_Penne_-_Napoli.jpg"
+},
+{
+"title": "Palazzo Spaccanapoli",
+"author": "Baku",
+"license": "CC BY-SA-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Palazzo_Spaccanapoli.JPG"
+},
+{
+"title": "Palazzo Trinità",
+"author": "Baku",
+"license": "CC BY-SA-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Palazzo_Trinit%C3%A0.jpg"
 },
 {
 "title": "Palazzo Zevallos Stigliano, Via Toledo, Naples 20230622 02",
@@ -2557,6 +3055,18 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Palazzo-Doria-D%27Angri-Facciata-14.jpg"
 },
 {
+"title": "Palazzo5",
+"author": "Baku",
+"license": "CC BY-SA-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Palazzo5.JPG"
+},
+{
+"title": "PalazzoCarafaSpina",
+"author": "IlSistemone",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:PalazzoCarafaSpina.JPG"
+},
+{
 "title": "Palazzocoriglianonapoli",
 "author": "Rckks",
 "license": "CC BY-SA 4.0",
@@ -2569,6 +3079,18 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:PalazzoDiomedeCarafa2.jpg"
 },
 {
+"title": "PalazzoFilomarino2",
+"author": "E. della Morte",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:PalazzoFilomarino2.jpg"
+},
+{
+"title": "PalazzoFilomarino3",
+"author": "E. della Morte",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:PalazzoFilomarino3.jpg"
+},
+{
 "title": "PalazzoMontePietàNaples",
 "author": "IlSistemone",
 "license": "CC BY-SA 3.0",
@@ -2579,6 +3101,12 @@ const CREDITS = [
 "author": "IlSistemone",
 "license": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:PalazzoPenneNaples.jpg"
+},
+{
+"title": "Panorama lago grande",
+"author": "Diosenzanome",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Panorama_lago_grande.JPG"
 },
 {
 "title": "PappaCoda",
@@ -2731,6 +3259,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Pesca_Salada_al_Mercat_de_Santa_Caterina.jpg"
 },
 {
+"title": "Petraio stairway Napoli Naples",
+"author": "Rémy Lee",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Petraio_stairway_Napoli_Naples.jpg"
+},
+{
 "title": "Piazza Bellini, Naples 20230622 01",
 "author": "Argo Navis",
 "license": "CC BY-SA 4.0",
@@ -2767,6 +3301,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Piazza_del_Plebiscito_-_panoramio.jpg"
 },
 {
+"title": "Piazza della Carità - panoramio",
+"author": "Mister No",
+"license": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Piazza_della_Carit%C3%A0_-_panoramio.jpg"
+},
+{
 "title": "Piazza Giovanni Bovio (Napoli)",
 "author": "IlSistemone",
 "license": "CC BY-SA 3.0",
@@ -2795,6 +3335,18 @@ const CREDITS = [
 "author": "Mister No",
 "license": "CC BY 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Piazza_Giuseppe_Garibaldi_-_panoramio_%283%29.jpg"
+},
+{
+"title": "Piazza Vittoria - panoramio (3)",
+"author": "Mister No",
+"license": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Piazza_Vittoria_-_panoramio_%283%29.jpg"
+},
+{
+"title": "Piazza Vittoria - panoramio (5)",
+"author": "Mister No",
+"license": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Piazza_Vittoria_-_panoramio_%285%29.jpg"
 },
 {
 "title": "PiC-Casarramona-0294",
@@ -2831,6 +3383,12 @@ const CREDITS = [
 "author": "Ra Boe",
 "license": "CC BY-SA 3.0 de",
 "url": "https://commons.wikimedia.org/wiki/File:Piscina_Mirabilis_2010-by-RaBoe-13.jpg"
+},
+{
+"title": "Pizza ai frutti di mare",
+"author": "Luigi Barone",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/luigi-barone/7664361098"
 },
 {
 "title": "Pizza Fritta",
@@ -2923,6 +3481,12 @@ const CREDITS = [
 "url": "https://www.flickr.com/photos/nh53/5150892081"
 },
 {
+"title": "Port of Naples and the Vesuvius seen from Castel Nuovo - Italy 2015",
+"author": "José Luiz Alternative namesJbribeiro1",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Port_of_Naples_and_the_Vesuvius_seen_from_Castel_Nuovo_-_Italy_2015.JPG"
+},
+{
 "title": "Port of Salerno-Castle view",
 "author": "Giaros",
 "license": "CC BY-SA-3.0",
@@ -2951,6 +3515,18 @@ const CREDITS = [
 "author": "Enrico Viceconte",
 "license": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Portico_della_Sto%C3%A0%2C_Villa_Campolieto.jpg"
+},
+{
+"title": "PortonePignatelliNaples",
+"author": "IlSistemone",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:PortonePignatelliNaples.JPG"
+},
+{
+"title": "Portosalvo2",
+"author": "Baku",
+"license": "CC BY-SA 4.0-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Portosalvo2.jpg"
 },
 {
 "title": "Posillipo da via Orazio",
@@ -3151,6 +3727,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:S_Ana_9-6-13.jpg"
 },
 {
+"title": "Sala del Lazzaretto. (7516)",
+"author": "Peppe Guida",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Sala_del_Lazzaretto._%287516%29.jpg"
+},
+{
 "title": "Salerno the baia beach",
 "author": "SOLOXSALERNO at it.wikipedia",
 "license": "CC BY-SA-3.0",
@@ -3217,6 +3799,18 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Santa_Maria_Donnaregina-Napoli.JPG"
 },
 {
+"title": "SantaBrigidaNapoli",
+"author": "IlSistemone",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:SantaBrigidaNapoli.jpg"
+},
+{
+"title": "SantaBrigidaNapoli2",
+"author": "IlSistemone",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:SantaBrigidaNapoli2.jpg"
+},
+{
 "title": "SantaMariaEgiziacaForcella3Naples",
 "author": "IlSistemone",
 "license": "CC BY-SA 3.0",
@@ -3241,6 +3835,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:SantiSeverinoSossioFacciata.jpg"
 },
 {
+"title": "Scala a doppia rampa",
+"author": "PaoloMC85",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Scala_a_doppia_rampa.jpg"
+},
+{
 "title": "Scavi di Ercolano",
 "author": "Dommaria",
 "license": "CC BY-SA 3.0",
@@ -3253,6 +3853,12 @@ const CREDITS = [
 "url": "https://www.flickr.com/photos/vialbost/10166275764"
 },
 {
+"title": "Scorcio Interno",
+"author": "Baku",
+"license": "CC BY-SA-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Scorcio_Interno.jpg"
+},
+{
 "title": "Sebeto giorno",
 "author": "Baku",
 "license": "CC BY-SA-3.0-2.5-2.0-1.0",
@@ -3263,6 +3869,12 @@ const CREDITS = [
 "author": "Rjdeadly",
 "license": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Seiano_tunnel_1.jpg"
+},
+{
+"title": "Sentiero Borbonico",
+"author": "Kasbandy",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Sentiero_Borbonico.JPG"
 },
 {
 "title": "Serra de Collserola - 5",
@@ -3299,6 +3911,12 @@ const CREDITS = [
 "author": "José Luis Filpo Cabana",
 "license": "CC BY-3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Sinagoga_Shlomo_ben_Adret.jpg"
+},
+{
+"title": "Sirena Napoli2",
+"author": "Baku",
+"license": "CC BY-SA 4.0-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Sirena_Napoli2.JPG"
 },
 {
 "title": "Smarangeli",
@@ -3343,6 +3961,12 @@ const CREDITS = [
 "url": "https://www.flickr.com/photos/slapers/4583655666"
 },
 {
+"title": "Spaghetti puttanesca",
+"author": "Diego cosmo",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/15411709@N00/754339936"
+},
+{
 "title": "Spain Barcelona La Sagrada Familia inside 2",
 "author": "nekotricolor",
 "license": "CC BY 2.0",
@@ -3361,10 +3985,22 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Stadio_San_Paolo_Panoramica_Champions_League.jpg"
 },
 {
+"title": "Stazione Duomo (Metropolitana di Napoli). 5660",
+"author": "Giuseppe Guida",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Stazione_Duomo_%28Metropolitana_di_Napoli%29._5660.jpg"
+},
+{
 "title": "Stazione Toledo, Napoli",
 "author": "Vitomirib",
 "license": "CC BY 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Stazione_Toledo%2C_Napoli.jpg"
+},
+{
+"title": "Stazione Università L1 Napoli",
+"author": "Yeagvr",
+"license": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:Stazione_Universit%C3%A0_L1_Napoli.jpg"
 },
 {
 "title": "Sunset at Via Partenope, Naples, Italy (PPL1-Corrected) julesvernex2",
@@ -3383,6 +4019,12 @@ const CREDITS = [
 "author": "SignorDeFazio from Napoli, Napoli",
 "license": "CC BY-SA 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Sveglia_Italia_%2823975639854%29.jpg"
+},
+{
+"title": "Synagogue (Naples) 14",
+"author": "Daniel Ventura",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Synagogue_%28Naples%29_14.jpg"
 },
 {
 "title": "Tapas variety",
@@ -3481,6 +4123,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Torre_de_Collserola_2013.jpg"
 },
 {
+"title": "Torre del Greco (NA), 2008, Villa delle Ginestre. (8218377209)",
+"author": "Fiore Silvestro Barbato from Napoli (NA), Italy",
+"license": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Torre_del_Greco_%28NA%29%2C_2008%2C_Villa_delle_Ginestre._%288218377209%29.jpg"
+},
+{
 "title": "Torre telefónica (7488651616)",
 "author": "Martin Abegglen from Bern, Switzerland",
 "license": "CC BY-SA 2.0",
@@ -3535,6 +4183,12 @@ const CREDITS = [
 "url": "https://www.flickr.com/photos/bjvs/298149093"
 },
 {
+"title": "VestiboloCroci",
+"author": "Baku",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:VestiboloCroci.jpg"
+},
+{
 "title": "Vesuvio - panoramio - renato agostini",
 "author": "renato agostini",
 "license": "CC BY-SA 3.0",
@@ -3553,10 +4207,22 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Via_San_Gregorio_Armeno.jpg"
 },
 {
+"title": "Via Toledo - panoramio (2)",
+"author": "Mister No",
+"license": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Via_Toledo_-_panoramio_%282%29.jpg"
+},
+{
 "title": "Via Toledo - panoramio (3)",
 "author": "Mister No",
 "license": "CC BY 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Via_Toledo_-_panoramio_%283%29.jpg"
+},
+{
+"title": "ViaChiaiaNapoli",
+"author": "IlSistemone",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:ViaChiaiaNapoli.jpg"
 },
 {
 "title": "View of Naples with Vesuvio",
@@ -3571,10 +4237,28 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Villa_Campol.jpg"
 },
 {
+"title": "Villa delle Ginestre - Torre del Greco (NA), 2008",
+"author": "Fiore Silvestro Barbato",
+"license": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Villa_delle_Ginestre_-_Torre_del_Greco_%28NA%29%2C_2008.jpg"
+},
+{
+"title": "Villa delle Ginestre - Torre del Greco (NA), 2008 (8218376165)",
+"author": "Fiore Silvestro Barbato",
+"license": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Villa_delle_Ginestre_-_Torre_del_Greco_%28NA%29%2C_2008_%288218376165%29.jpg"
+},
+{
 "title": "Villa di Poppea - Parete affrescata 6",
 "author": "Domenicomarconi",
 "license": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Villa_di_Poppea_-_Parete_affrescata_6.jpg"
+},
+{
+"title": "Villa Ebe-1",
+"author": "Villa_Ebe.jpg: CityClass derivative work: Hic et nunc",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Villa_Ebe-1.jpg"
 },
 {
 "title": "Villa Floridiana as seen from the fountain, Naples, 2010",
@@ -3599,6 +4283,12 @@ const CREDITS = [
 "author": "Miguel Hermoso Cuesta",
 "license": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Vista_desde_San_Michele_12.JPG"
+},
+{
+"title": "Volta Tolentino",
+"author": "Baku",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Volta_Tolentino.jpg"
 },
 {
 "title": "W Barcelona 2015",
@@ -3685,6 +4375,6 @@ const CREDITS = [
 "url": "https://unsplash.com/license"
 }
 ];
-const PHOTOS = {"mann": 3, "spaccanapoli": 2, "santachiara": 3, "gesu": 3, "duomo": 3, "domenico": 2, "sotterranea": 3, "catacombe": 3, "borbonica": 3, "santelmo": 2, "sanmartino": 2, "nuovo": 2, "ovo": 3, "plebiscito": 2, "reale": 2, "sancarlo": 2, "umberto": 3, "bosco": 2, "botanico": 2, "spagnolo": 2, "gaiola": 3, "angelonilo": 2, "donnaregina": 2, "anticaglia": 2, "filangieri": 3, "scienzenat": 3, "carmine": 2, "eligio": 2, "sanfelice": 2, "borgomarinari": 2, "pignatelli": 2, "mergellina": 2, "donnanna": 2, "pausilypon": 3, "zoo": 2, "incurabili": 2, "girolamini": 2, "palvenezia": 2, "trentaremi": 2, "filippogiacomo": 3, "giorgiomaggiore": 3, "apostoli": 3, "reginacoeli": 2, "pappacoda": 2, "gesuvecchio": 3, "spiritosanto": 3, "fonte": 2, "diomede": 3, "gravina": 3, "doria": 3, "penne": 3, "corigliano": 3, "monteoliveto": 2, "teatrobellini": 2, "annunziata": 2, "egiziaca": 2, "garibaldi": 3, "castelcapuano": 2, "incoronata": 3, "giacomo": 2, "turchini": 3, "carciofo": 2, "bovio": 3, "poste": 2, "biblioteca": 2, "molosiglio": 2, "vanvitelli": 2, "buonconsiglio": 3, "poggio": 2, "cellammare": 2, "serra": 3, "pizzofalcone": 3, "ascensione": 3, "sebeto": 2, "schilizzi": 2, "rosebery": 2, "portici": 3, "campolieto": 3, "flavio": 3, "rioneterra": 3, "mirabilis": 2, "polpo": 2, "gelato": 2, "v-quartieri": 2, "pompeji": 3, "herculaneum": 3, "capri": 3, "procida": 3, "ischia": 3, "sorrent": 2, "amalfi": 2, "caserta": 3, "paestum": 3, "pozzuoli": 2, "baia": 2, "cuma": 2, "averno": 2, "oplontis": 3, "positano": 2, "ravello": 3, "salerno": 2, "anacapri": 3, "minori": 3, "ieranto": 3, "benevento": 3, "b-sagrada": 3, "b-guell": 3, "b-batllo": 3, "b-mila": 3, "b-vicens": 2, "b-palauguell": 2, "b-musica": 2, "b-santpau": 2, "b-catedral": 2, "b-bisbe": 2, "b-rei": 2, "b-reial": 2, "b-rambla": 2, "b-boqueria": 2, "b-caterina": 2, "b-born": 2, "b-macba": 2, "b-mnac": 2, "b-font": 2, "b-miro": 2, "b-mies": 2, "b-castell": 2, "b-teleferic": 2, "b-costa": 2, "b-poble": 2, "b-olimpic": 2, "b-refugi": 2, "b-ciutadella": 2, "b-triomf": 2, "b-barceloneta": 2, "b-colom": 2, "b-maritim": 2, "b-aquarium": 2, "b-glories": 2, "b-bunkers": 2, "b-tibidabo": 3, "b-laberint": 2, "b-pedralbes": 2, "b-campnou": 2, "b-pi": 3, "b-santanna": 2, "b-palaumoja": 2, "b-ajuntament": 3, "b-muralla": 3, "b-biblioteca": 3, "b-cccb": 3, "b-sinagoga": 3, "b-raval": 3, "b-novap": 3, "b-passeig": 3, "b-palaurobert": 3, "b-punxes": 2, "b-disseny": 3, "b-musicam": 2, "b-vila": 3, "b-espanya": 3, "b-arenas": 3, "b-caixaforum": 3, "b-botanic": 3, "b-cementiri": 3, "b-ramblamar": 3, "b-cara": 3, "b-santsebastia": 3, "b-zoo": 2, "b-portolimpic": 3, "b-ramblapoblenou": 3, "b-peto": 3, "b-centrepoblenou": 3, "b-forum": 3, "b-diagonalmar": 3, "b-bellesguard": 3, "b-pavellons": 3, "b-jardins": 3, "b-turopark": 3, "b-collserola": 3, "b-mistos": 3, "b-bravas": 2, "b-jamon": 2, "b-bacalla": 2, "b-montserrat": 2, "b-girona": 2, "b-figueres": 2, "b-sitges": 2, "b-tarragona": 2, "b-colonia": 2, "b-penedes": 2, "b-tossa": 2, "b-cadaques": 2, "b-besalu": 2, "b-begur": 2, "b-pals": 3, "b-peratallada": 3, "b-capcreus": 3, "b-cardona": 3, "b-miniatura": 3};
-const NOPHOTO = ["pietrasanta", "bambole", "nilo", "jorit", "stduomo", "universita", "pontechiaia", "petraio", "cristallini", "jago", "principe", "materdei", "albergo", "osservatorio", "pontirossi", "acquario", "gambrinus", "luciella", "figliovelato", "pontano", "aniello", "viviani", "moiariello", "fenestrella", "genovese", "frittatina", "casatiello", "struffoli", "delizia", "b-calcots", "b-cava"];
+const PHOTOS = {"mann": 3, "spaccanapoli": 2, "santachiara": 3, "gesu": 3, "duomo": 3, "domenico": 2, "sotterranea": 3, "catacombe": 3, "borbonica": 3, "santelmo": 2, "sanmartino": 2, "nuovo": 2, "ovo": 3, "plebiscito": 2, "reale": 2, "sancarlo": 2, "umberto": 3, "bosco": 2, "botanico": 2, "spagnolo": 2, "gaiola": 3, "angelonilo": 2, "donnaregina": 2, "anticaglia": 2, "filangieri": 3, "scienzenat": 3, "carmine": 2, "eligio": 2, "sanfelice": 2, "borgomarinari": 2, "pignatelli": 2, "mergellina": 2, "donnanna": 2, "pausilypon": 3, "zoo": 2, "incurabili": 2, "girolamini": 2, "palvenezia": 2, "trentaremi": 2, "filippogiacomo": 3, "giorgiomaggiore": 3, "apostoli": 3, "reginacoeli": 2, "pappacoda": 2, "gesuvecchio": 3, "spiritosanto": 3, "fonte": 2, "diomede": 3, "gravina": 3, "doria": 3, "penne": 3, "corigliano": 3, "monteoliveto": 2, "teatrobellini": 2, "annunziata": 2, "egiziaca": 2, "garibaldi": 3, "castelcapuano": 2, "incoronata": 3, "giacomo": 2, "turchini": 3, "carciofo": 2, "bovio": 3, "poste": 2, "biblioteca": 2, "molosiglio": 2, "vanvitelli": 2, "buonconsiglio": 3, "poggio": 2, "cellammare": 2, "serra": 3, "pizzofalcone": 3, "ascensione": 3, "sebeto": 2, "schilizzi": 2, "rosebery": 2, "portici": 3, "campolieto": 3, "flavio": 3, "rioneterra": 3, "mirabilis": 2, "polpo": 2, "gelato": 2, "v-quartieri": 2, "pompeji": 3, "herculaneum": 3, "capri": 3, "procida": 3, "ischia": 3, "sorrent": 2, "amalfi": 2, "caserta": 3, "paestum": 3, "pozzuoli": 2, "baia": 2, "cuma": 2, "averno": 2, "oplontis": 3, "positano": 2, "ravello": 3, "salerno": 2, "anacapri": 3, "minori": 3, "ieranto": 3, "benevento": 3, "b-sagrada": 3, "b-guell": 3, "b-batllo": 3, "b-mila": 3, "b-vicens": 2, "b-palauguell": 2, "b-musica": 2, "b-santpau": 2, "b-catedral": 2, "b-bisbe": 2, "b-rei": 2, "b-reial": 2, "b-rambla": 2, "b-boqueria": 2, "b-caterina": 2, "b-born": 2, "b-macba": 2, "b-mnac": 2, "b-font": 2, "b-miro": 2, "b-mies": 2, "b-castell": 2, "b-teleferic": 2, "b-costa": 2, "b-poble": 2, "b-olimpic": 2, "b-refugi": 2, "b-ciutadella": 2, "b-triomf": 2, "b-barceloneta": 2, "b-colom": 2, "b-maritim": 2, "b-aquarium": 2, "b-glories": 2, "b-bunkers": 2, "b-tibidabo": 3, "b-laberint": 2, "b-pedralbes": 2, "b-campnou": 2, "b-pi": 3, "b-santanna": 2, "b-palaumoja": 2, "b-ajuntament": 3, "b-muralla": 3, "b-biblioteca": 3, "b-cccb": 3, "b-sinagoga": 3, "b-raval": 3, "b-novap": 3, "b-passeig": 3, "b-palaurobert": 3, "b-punxes": 2, "b-disseny": 3, "b-musicam": 2, "b-vila": 3, "b-espanya": 3, "b-arenas": 3, "b-caixaforum": 3, "b-botanic": 3, "b-cementiri": 3, "b-ramblamar": 3, "b-cara": 3, "b-santsebastia": 3, "b-zoo": 2, "b-portolimpic": 3, "b-ramblapoblenou": 3, "b-peto": 3, "b-centrepoblenou": 3, "b-forum": 3, "b-diagonalmar": 3, "b-bellesguard": 3, "b-pavellons": 3, "b-jardins": 3, "b-turopark": 3, "b-collserola": 3, "b-mistos": 3, "b-bravas": 2, "b-jamon": 2, "b-bacalla": 2, "b-montserrat": 2, "b-girona": 2, "b-figueres": 2, "b-sitges": 2, "b-tarragona": 2, "b-colonia": 2, "b-penedes": 2, "b-tossa": 2, "b-cadaques": 2, "b-besalu": 2, "b-begur": 2, "b-pals": 3, "b-peratallada": 3, "b-capcreus": 3, "b-cardona": 3, "b-miniatura": 3, "viatoledo": 3, "hafen": 3, "greci": 3, "brigida": 3, "montesanto": 3, "maddaloni": 2, "pace": 3, "spina": 3, "micheledante": 3, "colonna": 2, "crocelucca": 2, "soriano": 3, "casacalenda": 2, "filomarino": 3, "monteleone": 3, "marigliano": 3, "giovannimare": 3, "antignano": 3, "tolentino": 3, "croci": 3, "vergini": 3, "vittoria": 3, "calabritto": 3, "tazza": 3, "lucia": 3, "siena": 3, "sirena": 2, "nisida": 3, "casina": 3, "capomiseno": 3, "astroni": 3, "esedra": 3, "ginestre": 3, "burgbaia": 3, "serapis": 3};
+const NOPHOTO = ["jorit", "albergo", "osservatorio", "pontirossi", "acquario", "gambrinus", "luciella", "figliovelato", "pontano", "aniello", "viviani", "moiariello", "fenestrella", "genovese", "frittatina", "casatiello", "struffoli", "delizia", "b-calcots", "b-cava"];
 const SYMBOL = ["attilio", "kalo", "nennella", "poppella", "professore", "mimi", "intramoenia", "b-4gats", "b-culleretes", "b-xampanyet", "b-calpep", "b-viader", "b-quimet", "b-covafumada", "b-marsella", "b-paixano", "b-opera", "brandi", "mexico", "b-moco", "cartastorie", "pintauro", "starita", "scaturchio", "concettina", "b-aigues", "dimatteo", "michele", "gayodin", "attanasio", "b-fideua", "b-vermut", "vigna", "spiriti", "fosse", "maradona", "municipio", "nitsch", "terracina", "b-bomba"];
