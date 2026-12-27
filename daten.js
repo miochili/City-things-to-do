@@ -35,6 +35,7 @@ const TEXT = {
   symbol: ["Symbolbild","Illustrative photo","Imagen ilustrativa"],
   credits: ["Bildnachweise","Photo credits","Créditos de las fotos"],
   free: ["Gratis","Free","Gratis"], about: ["ca. {} €","approx. €{}","aprox. {} €"], varies: ["Preis je nach Termin","Price varies by date","Precio según fecha"], hours: ["{} Std.","{} h","{} h"],
+  way: ["Anreise","Getting there","Cómo llegar"], best: ["Highlights","Highlights","Lo mejor"], moreTrips: ["Weitere Ausflüge in der Nähe","More day trips nearby","Más excursiones cerca"], prevT: ["Vorheriger Ausflug","Previous trip","Excursión anterior"], nextT: ["Nächster Ausflug","Next trip","Excursión siguiente"],
   address: ["Adresse","Address","Dirección"], stop: ["Haltestelle","Nearest stop","Parada"], open: ["Zeiten","Opening times","Horario"], time: ["Dauer","Time needed","Duración"], price: ["Eintritt","Entry","Entrada"], tip: ["Tipp","Tip","Consejo"],
   always: ["Jederzeit zugänglich","Always open","Siempre abierto"], see: ["Aktuelle Zeiten vor dem Besuch prüfen","Check current times before you go","Consulta el horario antes de ir"], closed: ["{} geschlossen","Closed {}","Cierra {}"],
   map: ["Karte","Map","Mapa"], site: ["Website","Website","Sitio web"], details: ["Details","Details","Detalles"], close: ["Schließen","Close","Cerrar"],
