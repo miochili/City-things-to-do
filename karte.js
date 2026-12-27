@@ -37,6 +37,14 @@ const Karte = (() => {
     return g.getImageData(0, 0, s, s);
   }
 
+  function house() { // Unterkunft
+    const s = 80, c = document.createElement("canvas"), g = c.getContext("2d");
+    c.width = c.height = s;
+    g.beginPath(); g.arc(40, 40, 34, 0, 7); g.fillStyle = "#fff"; g.shadowColor = "rgba(0,0,0,.4)"; g.shadowBlur = 7; g.fill(); g.shadowColor = "transparent";
+    g.beginPath(); g.arc(40, 40, 30, 0, 7); g.fillStyle = "#14252c"; g.fill();
+    g.translate(20, 19); g.scale(1.68, 1.68); g.strokeStyle = "#ffd94a"; g.lineWidth = 2.2; g.lineCap = g.lineJoin = "round"; g.stroke(new Path2D("M4 11l8-7 8 7M6 10v10h12V10M10 20v-5h4v5"));
+    return g.getImageData(0, 0, s, s);
+  }
   function metro() {
     const s = 64, c = document.createElement("canvas"), g = c.getContext("2d");
     c.width = c.height = s;
@@ -77,7 +85,7 @@ const Karte = (() => {
       sources: {
         r: { ...src, minzoom: 5, maxzoom: 10, bounds: REG[c], attribution: '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>, <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a>' },
         s: { ...src, minzoom: 11, maxzoom: 14, bounds: BOX[c] },
-        orte: { ...leer, cluster: true, clusterRadius: 38, clusterMaxZoom: 14 }, weg: leer, stopps: leer, wahl: leer
+        orte: { ...leer, cluster: true, clusterRadius: 38, clusterMaxZoom: 14 }, weg: leer, stopps: leer, wahl: leer, haus: leer
       },
       layers: [
         { id: "bg", type: "background", paint: { "background-color": P.land } },
@@ -103,6 +111,7 @@ const Karte = (() => {
         { id: "gruppez", type: "symbol", source: "orte", filter: ["has", "point_count"], layout: { "text-field": ["get", "point_count"], "text-font": B, "text-size": 15, "text-allow-overlap": true, "icon-allow-overlap": true }, paint: { "text-color": D ? "#14242b" : "#fff" } },
         { id: "punkt", type: "symbol", source: "orte", filter: ["!", ["has", "point_count"]], layout: { "icon-image": ["get", "i"], "icon-size": z(11, .4, 16, .56), "icon-allow-overlap": true, "text-field": ["step", ["zoom"], ["case", ["has", "t"], ["get", "n"], ""], 15, ["get", "n"]], "text-font": B, "text-size": 13, "text-anchor": "top", "text-offset": [0, 1.35], "text-optional": true, "text-max-width": 9 }, paint: { "text-color": P.text, "text-halo-color": P.halo, "text-halo-width": 1.8 } },
         { id: "stopp", type: "symbol", source: "stopps", layout: { "icon-image": ["get", "i"], "icon-size": z(11, .4, 16, .56), "icon-allow-overlap": true, "text-field": ["step", ["zoom"], "", 14.500, ["get", "n"]], "text-font": B, "text-size": 13, "text-anchor": "top", "text-offset": [0, 1.35], "text-optional": true, "text-max-width": 9 }, paint: { "text-color": P.text, "text-halo-color": P.halo, "text-halo-width": 1.8 } },
+        { id: "haus1", type: "symbol", source: "haus", layout: { "icon-image": "haus", "icon-size": .5, "icon-allow-overlap": true, "icon-ignore-placement": true } },
         { id: "wahl0", type: "circle", source: "wahl", paint: { "circle-radius": 27, "circle-color": "#d8301f", "circle-opacity": .22, "circle-stroke-width": 2.500, "circle-stroke-color": "#d8301f" } },
         { id: "wahl1", type: "symbol", source: "wahl", layout: { "icon-image": ["get", "i"], "icon-size": .68, "icon-allow-overlap": true, "text-field": ["get", "n"], "text-font": B, "text-size": 14, "text-anchor": "top", "text-offset": [0, 2.100], "text-optional": true, "text-max-width": 9 }, paint: { "text-color": P.text, "text-halo-color": P.halo, "text-halo-width": 2 } }
       ]
@@ -125,6 +134,8 @@ const Karte = (() => {
     const f = view.sel && feature(view.sel), nr = view.sel && (view.stops || []).indexOf(view.sel);
     if (f && nr >= 0) f.properties.i = "nr" + (nr + 1);
     map.getSource("wahl").setData(fc(f ? [f] : []));
+    const h = hotel(); // die eingetragene Unterkunft
+    map.getSource("haus").setData(fc(h ? [{ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: [h.p[1], h.p[0]] } }] : []));
   }
   function fit(instant) {
     if (view.center) { map.easeTo({ center: [GEO[view.center][1], GEO[view.center][0]], zoom: view.zoom || 15.500, offset: view.offset || [0, 0], duration: 0 }); return; }
@@ -133,6 +144,7 @@ const Karte = (() => {
     const b = new maplibregl.LngLatBounds();
     for (const k of L) b.extend([GEO[k][1], GEO[k][0]]);
     for (const p of view.line || []) b.extend(p);
+    if (view.home && hotel() && L.some(k => km("start", k) < 5)) b.extend([GEO.start[1], GEO.start[0]]);
     map.fitBounds(b, { padding: view.pad || { top: 50, bottom: 60, left: 46, right: 46 }, maxZoom: 16, animate: !instant, duration: 700 });
   }
   const setup = () => { map.setStyle(style(), { diff: false }); };
@@ -169,14 +181,16 @@ const Karte = (() => {
         const image = id => {
           if (map.hasImage(id)) return;
           if (id === "metro") map.addImage(id, metro());
+          else if (id === "haus") map.addImage(id, house());
           else if (id.startsWith("nr")) map.addImage(id, number(id.slice(2)));
           else if (KIND[id.replace("+", "")]) map.addImage(id, icon(id.replace("+", ""), id.endsWith("+")));
         };
         map.on("styleimagemissing", e => image(e.id));
-        map.on("style.load", () => { for (const id of ["metro", ...Object.keys(KIND), ...Object.keys(KIND).map(k => k + "+"), ...[...Array(20)].map((_, i) => "nr" + (i + 1))]) image(id); draw(); });
+        map.on("style.load", () => { for (const id of ["metro", "haus", ...Object.keys(KIND), ...Object.keys(KIND).map(k => k + "+"), ...[...Array(20)].map((_, i) => "nr" + (i + 1))]) image(id); draw(); });
         map.on("click", async e => {
           if (!view?.live) return;
-          const r = 10, hit = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ["wahl1", "stopp", "punkt", "gruppe"] })[0];
+          const r = 10, layers = ["wahl1", "stopp", "punkt", "gruppe"]; // erst genau getroffen, sonst knapp daneben
+          const hit = map.queryRenderedFeatures(e.point, { layers })[0] || map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers })[0];
           if (hit?.layer.id === "gruppe") {
             const zoom = await map.getSource("orte").getClusterExpansionZoom(hit.properties.cluster_id);
             map.easeTo({ center: hit.geometry.coordinates, zoom: Math.min(zoom + .4, 17) });

@@ -43,8 +43,8 @@ const asApp = () => matchMedia("(display-mode:standalone)").matches || navigator
 const ios = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
 // Eine Stadt mit Bildern und Karte auf dem Gerät speichern
-const MEDIA = "reise-bilder-1"; // gleicher Name wie in sw.js
-const MB = { neapel: 35, barcelona: 22 };
+const MEDIA = "reise-bilder-2"; // gleicher Name wie in sw.js
+const MB = { neapel: 35, barcelona: 26 };
 const canOffline = "caches" in window && "serviceWorker" in navigator;
 let saving = "";
 async function saveCity(c) {
@@ -52,7 +52,7 @@ async function saveCity(c) {
   saving = c;
   const S = CITIES[c], k = c === "neapel" ? "n" : "b", hero = c === "neapel" ? "hero" : "b-hero";
   const files = [...[...S.places, ...S.food, ...S.trips, ...S.areas].map(x => x[0]).filter(x => !NOPHOTO.includes(x)), hero, hero + "-klein"].map(x => `bilder/${x}.jpg`)
-    .concat(KARTENTEILE[k].split(" ").map(x => `karte/${k}-${x}.json`), "maplibre/maplibre-gl.js", "maplibre/maplibre-gl.css");
+    .concat(KARTENTEILE[k].split(" ").map(x => `karte/${k}-${x}.json`), "maplibre/maplibre-gl.js", "maplibre/maplibre-gl.css", `start/${c}.json`);
   const show = text => { const el = $("offstate"); if (el) el.textContent = text; };
   let done = 0, bad = 0;
   try {

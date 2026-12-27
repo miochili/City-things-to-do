@@ -1,8 +1,8 @@
 // Damit die Website auch ohne Internet funktioniert.
 // Seite und Texte: immer zuerst aus dem Netz, sonst die gespeicherte Fassung. Bilder und Karte: zuerst aus dem Speicher.
 // Wenn sich ein vorhandenes Bild oder ein Kartenteil ändert, MEDIA hier und in extras.js hochzählen.
-const SHELL = "reise-seite-2", MEDIA = "reise-bilder-1";
-const FILES = ["./", "style.css", "schrift/schrift.css", "manifest.webmanifest", ...["daten", "neapel", "barcelona", "lage", "wege", "alben", "ausfluege", "ideen", "bildnachweise", "karte", "quiz", "app", "extras"].map(f => f + ".js"),
+const SHELL = "reise-seite-3", MEDIA = "reise-bilder-2";
+const FILES = ["./", "style.css", "schrift/schrift.css", "manifest.webmanifest", ...["daten", "neapel", "barcelona", "lage", "wege", "alben", "ausfluege", "ideen", "wissen", "bahn", "bildnachweise", "karte", "quiz", "app", "start", "extras"].map(f => f + ".js"),
   "schrift/figtree-latin.woff2", "schrift/figtree-latin-ext.woff2", "schrift/youngserif-latin.woff2", "schrift/youngserif-latin-ext.woff2"];
 
 self.addEventListener("install", e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "no-cache" })))).then(() => self.skipWaiting())));
@@ -27,5 +27,5 @@ self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin || !u.href.startsWith(self.registration.scope) || e.request.headers.has("range")) return;
   if (/\/album-\d+\.json$/.test(u.pathname)) return; // große Fotoalben nicht dauerhaft speichern
-  e.respondWith(/\/(bilder|karte|maplibre)\//.test(u.pathname) ? fromStore(e.request) : fromNet(e.request));
+  e.respondWith(/\/(bilder|karte|maplibre|start)\//.test(u.pathname) ? fromStore(e.request) : fromNet(e.request));
 });

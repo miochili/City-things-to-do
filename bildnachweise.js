@@ -1,6 +1,12 @@
 // Automatisch erstellt: Bildnachweise, Anzahl der Bilder je Ort (wenn mehr als eines), Einträge noch ohne Foto
 const CREDITS = [
 {
+"title": "004 Casa Bruno Cuadros, a la Rambla",
+"author": "Enfo",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:004_Casa_Bruno_Cuadros%2C_a_la_Rambla.jpg"
+},
+{
 "title": "006 Cementiri del Poblenou, tomba Sellarès i nínxols",
 "author": "Enfo",
 "license": "CC BY-SA-3.0",
@@ -41,6 +47,18 @@ const CREDITS = [
 "author": "Enric",
 "license": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:047_Els_Ocellets_i_placa_fotovoltaica%2C_Esplanada_del_parc_del_F%C3%B2rum_%28Barcelona%29.jpg"
+},
+{
+"title": "050529 Barcelona 031",
+"author": "Sergi Larripa (User:SergiL)",
+"license": "CC BY-SA-3.0",
+"url": "https://commons.wikimedia.org/wiki/File:050529_Barcelona_031.jpg"
+},
+{
+"title": "051 Sant Pere de les Puel·les, portal neoromànic",
+"author": "Enfo",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:051_Sant_Pere_de_les_Puel%C2%B7les%2C_portal_neorom%C3%A0nic.jpg"
 },
 {
 "title": "062 Cementiri del Poblenou",
@@ -109,6 +127,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:108_Amfiteatre_rom%C3%A0%2C_graderia_sud_i_ru%C3%AFnes_de_Santa_Maria_del_Miracle.jpg"
 },
 {
+"title": "12 Can Bonavista, parc de l'Oreneta",
+"author": "Enfo",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:12_Can_Bonavista%2C_parc_de_l%27Oreneta.jpg"
+},
+{
 "title": "12 Parco della Reggia di Caserta",
 "author": "Ragusaibla",
 "license": "CC BY-SA 4.0",
@@ -119,6 +143,24 @@ const CREDITS = [
 "author": "Nightscream",
 "license": "CC BY-3.0",
 "url": "https://commons.wikimedia.org/wiki/File:12.13.07BaiaByLuigiNovi4.jpg"
+},
+{
+"title": "122 Cases Miquel Riera, c. Tamarit 89 - c. Entença 2 (Barcelona), esgrafiats",
+"author": "Enric",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:122_Cases_Miquel_Riera%2C_c._Tamarit_89_-_c._Enten%C3%A7a_2_%28Barcelona%29%2C_esgrafiats.jpg"
+},
+{
+"title": "123 Cases Miquel Riera, c. Tamarit 89 - c. Entença 2 (Barcelona), decoració escultòrica",
+"author": "Enric",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:123_Cases_Miquel_Riera%2C_c._Tamarit_89_-_c._Enten%C3%A7a_2_%28Barcelona%29%2C_decoraci%C3%B3_escult%C3%B2rica.jpg"
+},
+{
+"title": "124 Cases Miquel Riera, c. Tamarit 89 - c. Entença 2 (Barcelona), balcons cantoners",
+"author": "Enric",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:124_Cases_Miquel_Riera%2C_c._Tamarit_89_-_c._Enten%C3%A7a_2_%28Barcelona%29%2C_balcons_cantoners.jpg"
 },
 {
 "title": "140-Parc Cap de Creus-La foca",
@@ -175,6 +217,18 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:21-5wfrancesc_casalse.jpg"
 },
 {
+"title": "228 Mercat de la Llibertat, façana sud",
+"author": "Enfo",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:228_Mercat_de_la_Llibertat%2C_fa%C3%A7ana_sud.jpg"
+},
+{
+"title": "229 Mercat de la Llibertat, façana nord",
+"author": "Enfo",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:229_Mercat_de_la_Llibertat%2C_fa%C3%A7ana_nord.jpg"
+},
+{
 "title": "298 tigre",
 "author": "Palmieri.1",
 "license": "CC BY-SA 4.0",
@@ -193,10 +247,28 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:312_mm.jpg"
 },
 {
+"title": "348 Plaça de toros Monumental, c. Marina",
+"author": "Enfo",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:348_Pla%C3%A7a_de_toros_Monumental%2C_c._Marina.JPG"
+},
+{
+"title": "374 La Mulassa de Manresa, al palau de la Virreina (Barcelona)",
+"author": "Enric",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:374_La_Mulassa_de_Manresa%2C_al_palau_de_la_Virreina_%28Barcelona%29.JPG"
+},
+{
 "title": "38 Muralla i torre romana, des de la baixada de Viladecols (Barcelona)",
 "author": "Enric",
 "license": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:38_Muralla_i_torre_romana%2C_des_de_la_baixada_de_Viladecols_%28Barcelona%29.jpg"
+},
+{
+"title": "383 Els Gegants Nous de Manresa, al palau de la Virreina (Barcelona)",
+"author": "Enric",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:383_Els_Gegants_Nous_de_Manresa%2C_al_palau_de_la_Virreina_%28Barcelona%29.JPG"
 },
 {
 "title": "40 Muralla i torre romana a la plaça dels Traginers (Barcelona)",
@@ -217,16 +289,46 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:4d9f_19990924.jpg"
 },
 {
+"title": "51 Sant Pere de les Puel·les, campanar",
+"author": "Enfo",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:51_Sant_Pere_de_les_Puel%C2%B7les%2C_campanar.jpg"
+},
+{
+"title": "70 Font de Canaletes, a la Rambla",
+"author": "Enfo",
+"license": "CC BY-SA 3.0 es",
+"url": "https://commons.wikimedia.org/wiki/File:70_Font_de_Canaletes%2C_a_la_Rambla.jpg"
+},
+{
 "title": "70 Mercat davant Santa Maria del Pi",
 "author": "Enfo",
 "license": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:70_Mercat_davant_Santa_Maria_del_Pi.jpg"
 },
 {
+"title": "71 Font de Canaletes, a la Rambla",
+"author": "Enfo",
+"license": "CC BY-SA 3.0 es",
+"url": "https://commons.wikimedia.org/wiki/File:71_Font_de_Canaletes%2C_a_la_Rambla.jpg"
+},
+{
+"title": "73 Font de Canaletes, a la Rambla",
+"author": "Enfo",
+"license": "CC BY-SA 3.0 es",
+"url": "https://commons.wikimedia.org/wiki/File:73_Font_de_Canaletes%2C_a_la_Rambla.jpg"
+},
+{
 "title": "Affresco parietale 3",
 "author": "Roberto.imposti",
 "license": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Affresco_parietale_3.jpg"
+},
+{
+"title": "Afternoon sun in the district of El Borne, Barcelona (4480743655)",
+"author": "Oh-Barcelona.com from Barcelona, Spain",
+"license": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Afternoon_sun_in_the_district_of_El_Borne%2C_Barcelona_%284480743655%29.jpg"
 },
 {
 "title": "Agli eroi della Marina - panoramio",
@@ -349,6 +451,18 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Atenea_Paestum_05.jpg"
 },
 {
+"title": "Auditori Barcelona 3565",
+"author": "Amadalvarez",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Auditori_Barcelona_3565.JPG"
+},
+{
+"title": "Auditori BCN. Vista panoramica-3532",
+"author": "Amadalvarez",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Auditori_BCN._Vista_panoramica-3532.jpg"
+},
+{
 "title": "Baba au Rhum du Grand Colbert",
 "author": "Le Grand Colbert",
 "license": "CC BY 2.0",
@@ -433,6 +547,24 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Casa_Batll%C3%B3_%282%29.jpg"
 },
 {
+"title": "Barcelona - Casa Lleó i Morera (1)",
+"author": "Fred Romero",
+"license": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Casa_Lle%C3%B3_i_Morera_%281%29.jpg"
+},
+{
+"title": "Barcelona - Casa Lleó i Morera (11)",
+"author": "Fred Romero",
+"license": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Casa_Lle%C3%B3_i_Morera_%2811%29.jpg"
+},
+{
+"title": "Barcelona - Casa Lleó i Morera (2)",
+"author": "Fred Romero",
+"license": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Casa_Lle%C3%B3_i_Morera_%282%29.jpg"
+},
+{
 "title": "Barcelona - Casa Milà",
 "author": "Fred Romero",
 "license": "CC BY 2.0",
@@ -475,6 +607,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Barcelona_-_CCCB_%282%29.jpg"
 },
 {
+"title": "Barcelona - Església de Sant Pere de Puelles",
+"author": "Carquinyol from Badalona, Catalunya",
+"license": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Esgl%C3%A9sia_de_Sant_Pere_de_Puelles.jpg"
+},
+{
 "title": "Barcelona - Hospital de la Santa Creu i Sant Pau (44)",
 "author": "Fred Romero",
 "license": "CC BY 2.0",
@@ -485,6 +623,18 @@ const CREDITS = [
 "author": "Fred Romero",
 "license": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Mercat_Fira_de_Bellcaire_%282%29.jpg"
+},
+{
+"title": "Barcelona - Museu Can Framis (1)",
+"author": "Fred Romero",
+"license": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Museu_Can_Framis_%281%29.jpg"
+},
+{
+"title": "Barcelona - Museu Can Framis (3)",
+"author": "Fred Romero",
+"license": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Museu_Can_Framis_%283%29.jpg"
 },
 {
 "title": "Barcelona - Museu del Disseny de Barcelona",
@@ -511,16 +661,34 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Barcelona_-_panoramio_%2870%29.jpg"
 },
 {
+"title": "Barcelona - panoramio (712)",
+"author": "krysi@",
+"license": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Barcelona_-_panoramio_%28712%29.jpg"
+},
+{
 "title": "Barcelona - Park Güell (2)",
 "author": "Fred Romero",
 "license": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Park_G%C3%BCell_%282%29.jpg"
 },
 {
+"title": "Barcelona - Parròquia de la Mare de Déu de Betlem (1)",
+"author": "Fred Romero",
+"license": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Parr%C3%B2quia_de_la_Mare_de_D%C3%A9u_de_Betlem_%281%29.jpg"
+},
+{
 "title": "Barcelona - Passeig de Gràcia - View NW on Illa de la Discòrdia II",
 "author": "Txllxt TxllxT",
 "license": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Passeig_de_Gr%C3%A0cia_-_View_NW_on_Illa_de_la_Disc%C3%B2rdia_II.jpg"
+},
+{
+"title": "Barcelona - Plaça de Braus de la Monumental (3)",
+"author": "Fred Romero",
+"license": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Pla%C3%A7a_de_Braus_de_la_Monumental_%283%29.jpg"
 },
 {
 "title": "Barcelona - Rambla del Mar (2)",
@@ -547,6 +715,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Barcelona_2015_10_10_3352_%2823128834402%29.jpg"
 },
 {
+"title": "Barcelona 3505",
+"author": "Freepenguin",
+"license": "CC BY-SA-3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Barcelona_3505.JPG"
+},
+{
 "title": "Barcelona 3758",
 "author": "Freepenguin",
 "license": "CC BY-SA-3.0",
@@ -563,6 +737,12 @@ const CREDITS = [
 "author": "Freepenguin",
 "license": "CC BY-SA-3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Barcelona_3818.JPG"
+},
+{
+"title": "Barcelona 4331",
+"author": "Freepenguin",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Barcelona_4331.JPG"
 },
 {
 "title": "Barcelona 4513",
@@ -595,6 +775,12 @@ const CREDITS = [
 "url": "https://www.flickr.com/photos/frans16611/2392173660"
 },
 {
+"title": "Barcelona Gràcia 081 (8276895795)",
+"author": "Alain Rouiller",
+"license": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Barcelona_Gr%C3%A0cia_081_%288276895795%29.jpg"
+},
+{
 "title": "Barcelona Gràcia 090 (8276893437)",
 "author": "Alain Rouiller",
 "license": "CC BY-SA 2.0",
@@ -611,6 +797,18 @@ const CREDITS = [
 "author": "Alain Rouiller",
 "license": "CC BY-SA 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Barcelona_Gr%C3%A0cia_097_%288337672113%29.jpg"
+},
+{
+"title": "Barcelona la Ribera 14 (8310554977)",
+"author": "Alain Rouiller",
+"license": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Barcelona_la_Ribera_14_%288310554977%29.jpg"
+},
+{
+"title": "Barcelona Metropolitan Area, Barcelona, Spain - panoramio",
+"author": "Pere O.",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Barcelona_Metropolitan_Area%2C_Barcelona%2C_Spain_-_panoramio.jpg"
 },
 {
 "title": "Barcelona Parc San Marti 23 (8251438107)",
@@ -655,6 +853,18 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Barcelona%2C_casa_Vicens_%28Antoni_Gaud%C3%AD%29_balc%C3%B3n.jpg"
 },
 {
+"title": "Barcelona, España - panoramio - Nelson Pérez",
+"author": "Nelson Pérez",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Barcelona%2C_Espa%C3%B1a_-_panoramio_-_Nelson_P%C3%A9rez.jpg"
+},
+{
+"title": "Barcelona, former market hall - panoramio",
+"author": "Patroc",
+"license": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Barcelona%2C_former_market_hall_-_panoramio.jpg"
+},
+{
 "title": "Barcelona, Spain (8138347982)",
 "author": "Rick Ligthelm from Rotterdam, The Netherlands",
 "license": "CC BY 2.0",
@@ -683,6 +893,12 @@ const CREDITS = [
 "author": "Wikimedia Commons",
 "license": "CC BY-SA-3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Barcelona.Museu.de.la.Ciencia.Cartel.jpg"
+},
+{
+"title": "BARRI DE LA BARCELONETA 1",
+"author": "Acountries",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:BARRI_DE_LA_BARCELONETA_1.jpg"
 },
 {
 "title": "Barri del Poble Sec i les xemeneies",
@@ -797,6 +1013,24 @@ const CREDITS = [
 "author": "FotOscar",
 "license": "CC BY-SA 3.0 es",
 "url": "https://commons.wikimedia.org/wiki/File:Bell_Esguard_%288%29.jpg"
+},
+{
+"title": "Belvedere Capodimonte 01",
+"author": "Miguel Hermoso Cuesta",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Belvedere_Capodimonte_01.JPG"
+},
+{
+"title": "Belvedere Capodimonte 02",
+"author": "Miguel Hermoso Cuesta",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Belvedere_Capodimonte_02.JPG"
+},
+{
+"title": "Belvedere Capodimonte 07",
+"author": "Miguel Hermoso Cuesta",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Belvedere_Capodimonte_07.JPG"
 },
 {
 "title": "Benevento-Arco di Traiano",
@@ -949,6 +1183,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Cappelle_di_destra-chiesa_dei_Santi_Apostoli_Napoli.jpg"
 },
 {
+"title": "Cappelle2 AnnaPalazzo",
+"author": "Baku",
+"license": "CC BY-SA-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Cappelle2_AnnaPalazzo.jpg"
+},
+{
 "title": "Carafa della Spina 04",
 "author": "Miguel Hermoso Cuesta",
 "license": "CC BY-SA 4.0",
@@ -991,10 +1231,58 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:CASA_BATLL%C3%93_-_panoramio.jpg"
 },
 {
+"title": "Casa Bruno Cuadros des de l'autobús P1370921",
+"author": "pere prlpz",
+"license": "CC BY-SA-3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Casa_Bruno_Cuadros_des_de_l%27autob%C3%BAs_P1370921.jpg"
+},
+{
+"title": "Casa Calvet",
+"author": "Wikimedia Commons",
+"license": "CC BY-SA-3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Casa_Calvet.JPG"
+},
+{
+"title": "Casa Calvet, Casp 48",
+"author": "Enfo",
+"license": "CC BY-SA-3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Casa_Calvet%2C_Casp_48.jpg"
+},
+{
+"title": "Casa Sayrach",
+"author": "Amontero",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Casa_Sayrach.jpg"
+},
+{
+"title": "Casa Sayrach front door",
+"author": "Amontero",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Casa_Sayrach_front_door.jpg"
+},
+{
 "title": "Casa Terrades - \"Casa les Punxes\".",
 "author": "Jordi Armengol",
 "license": "CC BY 2.0",
 "url": "https://www.flickr.com/photos/xip/10527034"
+},
+{
+"title": "Casa Thomas 06",
+"author": "Stefanrevollo",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Casa_Thomas_06.jpg"
+},
+{
+"title": "Casa Thomas 13",
+"author": "Stefanrevollo",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Casa_Thomas_13.JPG"
+},
+{
+"title": "Casa Thomas 13-05-2009 19-18-26",
+"author": "Paul Hermans",
+"license": "CC BY-SA-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Casa_Thomas_13-05-2009_19-18-26.JPG"
 },
 {
 "title": "Casa Vicens 2014 ext 001",
@@ -1007,6 +1295,12 @@ const CREDITS = [
 "author": "Hotcreation",
 "license": "CC BY-SA 3.0 es",
 "url": "https://commons.wikimedia.org/wiki/File:Cascada_del_Parque_de_la_Ciudadela%2C_Barcelona_2_DSC05831.jpg"
+},
+{
+"title": "Cases Sayrach",
+"author": "Pere López",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Cases_Sayrach.jpg"
 },
 {
 "title": "Casina Vanvitelliana Fusaro",
@@ -1231,6 +1525,12 @@ const CREDITS = [
 "url": "https://www.flickr.com/photos/sterlic/2939413610"
 },
 {
+"title": "Chiesa Cimitero di Poggioreale",
+"author": "Baku",
+"license": "CC BY-SA-3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Chiesa_Cimitero_di_Poggioreale.jpg"
+},
+{
 "title": "Chiesa del Gesù Nuovo, Napoli",
 "author": "Chiesa_del_Gesù_Nuovo_Napoli.jpg: mweav31 from Ireland derivative work: Quatar",
 "license": "CC BY-SA 2.0",
@@ -1313,6 +1613,12 @@ const CREDITS = [
 "author": "IlSistemone",
 "license": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:ChiesaPietroPaoloGreciNaples6.jpg"
+},
+{
+"title": "ChiesaSantaTeresaChiaia",
+"author": "IlSistemone",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:ChiesaSantaTeresaChiaia.JPG"
 },
 {
 "title": "ChiostriNovaNaples",
@@ -1441,10 +1747,22 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Cuoppo.jpg"
 },
 {
+"title": "Cupola centrale",
+"author": "Baku",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Cupola_centrale.jpg"
+},
+{
 "title": "Cupola Marcellino3",
 "author": "Baku",
 "license": "CC BY-SA 4.0-3.0-2.5-2.0-1.0",
 "url": "https://commons.wikimedia.org/wiki/File:Cupola_Marcellino3.JPG"
+},
+{
+"title": "Cupola Teresa",
+"author": "Baku",
+"license": "CC BY-SA-3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Cupola_Teresa.jpg"
 },
 {
 "title": "Cupola Vecchio",
@@ -1469,6 +1787,12 @@ const CREDITS = [
 "author": "Bazarovi",
 "license": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Cupolassapostolinapoli.jpg"
+},
+{
+"title": "Cúpula Santa Maria in Portico",
+"author": "Miguel Hermoso Cuesta",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:C%C3%BApula_Santa_Maria_in_Portico.jpg"
 },
 {
 "title": "D.O.C. Margherita Pizza at Punch",
@@ -1603,6 +1927,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:ES_-_Poble_Espanyol_1.jpg"
 },
 {
+"title": "ES-BCN-hafen-02",
+"author": "Balou46",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:ES-BCN-hafen-02.jpg"
+},
+{
 "title": "Escalivada #santjoan #vegan #veganfoodlove #vegansofig #veganfoodshare #whatvega",
 "author": "Lablascovegmenu",
 "license": "CC BY 2.0",
@@ -1637,6 +1967,12 @@ const CREDITS = [
 "author": "Gail",
 "license": "CC BY 2.0",
 "url": "https://www.flickr.com/photos/gail_thepinkpeppercorn/4125706268"
+},
+{
+"title": "Estadi Olímpic Lluís Companys - panoramio (5)",
+"author": "E v Schoonhoven",
+"license": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Estadi_Ol%C3%ADmpic_Llu%C3%ADs_Companys_-_panoramio_%285%29.jpg"
 },
 {
 "title": "Ex Ospedale di Santa Maria della Pace. Sala del Lazzaretto. (7521)",
@@ -1675,6 +2011,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Facciata_Colonna2.jpg"
 },
 {
+"title": "Facciata Portico",
+"author": "Baku",
+"license": "CC BY-SA-3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Facciata_Portico.jpg"
+},
+{
 "title": "Facciata Turchini",
 "author": "Baku",
 "license": "CC BY-SA-3.0",
@@ -1685,6 +2027,12 @@ const CREDITS = [
 "author": "Baku",
 "license": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:FacciataFormiello.jpg"
+},
+{
+"title": "Fanals passeig Lluís Companys P1140160",
+"author": "Pere López",
+"license": "CC BY-SA-3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Fanals_passeig_Llu%C3%ADs_Companys_P1140160.JPG"
 },
 {
 "title": "Faraglioni, Capri, Italy",
@@ -1873,6 +2221,18 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Garibaldi_Perrault.jpg"
 },
 {
+"title": "Gaudis Sagrada Familia, reflection",
+"author": "Jesus Solana from Madrid, Spain",
+"license": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Gaudis_Sagrada_Familia%2C_reflection.jpg"
+},
+{
+"title": "Gaudí Calvet",
+"author": "Canaan",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Gaud%C3%AD_Calvet.jpg"
+},
+{
 "title": "Gelato mountains",
 "author": "Jessica Spengler",
 "license": "CC BY 2.0",
@@ -1903,6 +2263,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:GiardiniCertosa.jpg"
 },
 {
+"title": "Gran Teatre del Liceu, detall de la façana",
+"author": "Enfo",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Gran_Teatre_del_Liceu%2C_detall_de_la_fa%C3%A7ana.jpg"
+},
+{
 "title": "Gravina Nápoles 01",
 "author": "Miguel Hermoso Cuesta",
 "license": "CC BY-SA 4.0",
@@ -1913,6 +2279,12 @@ const CREDITS = [
 "author": "Baku",
 "license": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:GrottaLourdesTolentino.jpg"
+},
+{
+"title": "Hafenseilbahn (7442018640)",
+"author": "Martin Abegglen from Bern, Switzerland",
+"license": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Hafenseilbahn_%287442018640%29.jpg"
 },
 {
 "title": "Hera temple II - Paestum - Poseidonia - July 13th 2013 - 05",
@@ -1985,6 +2357,18 @@ const CREDITS = [
 "author": "Baku",
 "license": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Interno_Montesanto.jpg"
+},
+{
+"title": "Interno Orsola",
+"author": "Baku",
+"license": "CC BY-SA-3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Interno_Orsola.JPG"
+},
+{
+"title": "Interno Teresa",
+"author": "Baku",
+"license": "CC BY-SA-3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Interno_Teresa.jpg"
 },
 {
 "title": "Interno Tolentino",
@@ -2065,10 +2449,52 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Jardinbotanique25.JPG"
 },
 {
+"title": "Jardines de Mossèn Cinto Verdaguer",
+"author": "Canaan",
+"license": "CC BY-SA 4.0-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Jardines_de_Moss%C3%A8n_Cinto_Verdaguer.jpg"
+},
+{
 "title": "Jardines de Mossèn Costa i Llobera",
 "author": "Creichmann",
 "license": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Jardines_de_Moss%C3%A8n_Costa_i_Llobera.jpg"
+},
+{
+"title": "Jardins de Laribal - panoramio (1)",
+"author": "Jorge Franganillo",
+"license": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Jardins_de_Laribal_-_panoramio_%281%29.jpg"
+},
+{
+"title": "Jardins de Laribal - panoramio (3)",
+"author": "Jorge Franganillo",
+"license": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Jardins_de_Laribal_-_panoramio_%283%29.jpg"
+},
+{
+"title": "Jardins de Mossèn Cinto Verdaguer",
+"author": "Canaan",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Jardins_de_Moss%C3%A8n_Cinto_Verdaguer.jpg"
+},
+{
+"title": "Jardins de Mossèn Cinto Verdaguer 17",
+"author": "Jordiferrer",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Jardins_de_Moss%C3%A8n_Cinto_Verdaguer_17.JPG"
+},
+{
+"title": "Jardins del Mirador - panoramio",
+"author": "Jorge Franganillo",
+"license": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Jardins_del_Mirador_-_panoramio.jpg"
+},
+{
+"title": "Jardins del Mirador de l'Alcalde (Montjuïc - Barcelona) 12",
+"author": "Jordiferrer",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Jardins_del_Mirador_de_l%27Alcalde_%28Montju%C3%AFc_-_Barcelona%29_12.JPG"
 },
 {
 "title": "L'antico decumano sepolto",
@@ -2081,6 +2507,12 @@ const CREDITS = [
 "author": "Paola Sucato",
 "license": "CC BY 2.0",
 "url": "https://www.flickr.com/photos/ci_polla/9919406255"
+},
+{
+"title": "La Rambla - Liceu - panoramio",
+"author": "trolvag",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:La_Rambla_-_Liceu_-_panoramio.jpg"
 },
 {
 "title": "Lago all'interno del cratere",
@@ -2257,6 +2689,18 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Mercat.jpg"
 },
 {
+"title": "Mercat Concepció (5)",
+"author": "Gerhidt",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Mercat_Concepci%C3%B3_%285%29.jpg"
+},
+{
+"title": "Mercat Concepció (7)",
+"author": "Gerhidt",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Mercat_Concepci%C3%B3_%287%29.jpg"
+},
+{
 "title": "Mercat de la Boqueria 22",
 "author": "Nicholas Gemini",
 "license": "CC BY-SA 4.0",
@@ -2267,6 +2711,24 @@ const CREDITS = [
 "author": "ferran pestaña",
 "license": "CC BY-SA 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Mercat_del_Born_%28Barcelona%29_-_1.jpg"
+},
+{
+"title": "Mercat Galvany P1130282",
+"author": "pere prlpz",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Mercat_Galvany_P1130282.jpg"
+},
+{
+"title": "Mercat Galvany P1130305",
+"author": "pere prlpz",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Mercat_Galvany_P1130305.jpg"
+},
+{
+"title": "Mercat Galvany P1130358",
+"author": "pere prlpz",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Mercat_Galvany_P1130358.jpg"
 },
 {
 "title": "Mergellina",
@@ -2317,6 +2779,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Montesanto.jpg"
 },
 {
+"title": "Montjuic - la font del gat pérgole 1140622",
+"author": "Lalupa",
+"license": "CC BY-SA 4.0-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Montjuic_-_la_font_del_gat_p%C3%A9rgole_1140622.JPG"
+},
+{
 "title": "Mozzarella di bufala",
 "author": "Popo le Chien",
 "license": "CC BY-SA 3.0",
@@ -2347,6 +2815,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Museo_de_Ceramica_._Palacio_de_Pedralbes._Barcelona.JPG"
 },
 {
+"title": "Museo de Historia de Cataluña (1)",
+"author": "Alberto-g-rovi",
+"license": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Museo_de_Historia_de_Catalu%C3%B1a_%281%29.jpg"
+},
+{
 "title": "Museo di Pietrarsa, Napoli, Locomotiva Bayard",
 "author": "Sergioizzo",
 "license": "CC BY-SA 4.0",
@@ -2363,6 +2837,12 @@ const CREDITS = [
 "author": "Paolo Orlando",
 "license": "CC BY 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Museo_zoologia_Naples5.jpg"
+},
+{
+"title": "Museu da Historia - panoramio",
+"author": "Rodrigo Pereira da S…",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Museu_da_Historia_-_panoramio.jpg"
 },
 {
 "title": "Museu Musica Vista exterior des de la finestra del museu",
@@ -2411,6 +2891,12 @@ const CREDITS = [
 "author": "Fiore Silvestro Barbato",
 "license": "CC BY-SA 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Napoli_%28NA%29%2C_2012%2C_Complesso_degli_Incurabili_la_farmacia..jpg"
+},
+{
+"title": "Napoli (NA), 2013, Chiesa di Sant'Anna di Palazzo- prese di aria e luce per gli ipogei funerari. (8869950775)",
+"author": "Fiore Silvestro Barbato from Napoli (NA), Italy",
+"license": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Napoli_%28NA%29%2C_2013%2C_Chiesa_di_Sant%27Anna_di_Palazzo-_prese_di_aria_e_luce_per_gli_ipogei_funerari._%288869950775%29.jpg"
 },
 {
 "title": "Napoli - Ascensione a Chiaia 1060607",
@@ -2549,6 +3035,18 @@ const CREDITS = [
 "author": "Armando Mancini",
 "license": "CC BY-SA 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Napoli_-_Piazza_Vanvitelli3.jpg"
+},
+{
+"title": "Napoli - s Anna di Palazzo interno 1060634",
+"author": "Lalupa",
+"license": "CC BY-SA 4.0-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Napoli_-_s_Anna_di_Palazzo_interno_1060634.JPG"
+},
+{
+"title": "Napoli - s M in portico interno 1060621",
+"author": "Lalupa",
+"license": "CC BY-SA 4.0-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Napoli_-_s_M_in_portico_interno_1060621.JPG"
 },
 {
 "title": "Napoli - Semplicemente Napoli",
@@ -2851,6 +3349,18 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Oplonti1P.jpg"
 },
 {
+"title": "Oreneta2",
+"author": "Canaan",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Oreneta2.JPG"
+},
+{
+"title": "Oreneta5",
+"author": "Canaan",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Oreneta5.JPG"
+},
+{
 "title": "Orto botanico di Napoli 216",
 "author": "Daniel Ventura",
 "license": "CC BY-SA 3.0",
@@ -2899,6 +3409,24 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Paestum%2C_Italia%2C_2023-03-26%2C_DD_44.jpg"
 },
 {
+"title": "Palau de la Virreina - Pati interior",
+"author": "Josep Renalias",
+"license": "CC BY-SA-3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Palau_de_la_Virreina_-_Pati_interior.JPG"
+},
+{
+"title": "Palau del Baró de Quadras (Barcelona) - 17",
+"author": "MARIA ROSA FERRE ✿",
+"license": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Palau_del_Bar%C3%B3_de_Quadras_%28Barcelona%29_-_17.jpg"
+},
+{
+"title": "Palau del Baró de Quadras (Barcelona) - 2",
+"author": "Jaume Meneses",
+"license": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Palau_del_Bar%C3%B3_de_Quadras_%28Barcelona%29_-_2.jpg"
+},
+{
 "title": "Palau Güell façana posterior RI-51-0003821 6050",
 "author": "Amadalvarez",
 "license": "CC BY-SA 4.0",
@@ -2917,10 +3445,28 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Palau_Moja_de_nit_P1160643.JPG"
 },
 {
+"title": "Palau Montaner BCN",
+"author": "Canaan",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Palau_Montaner_BCN.JPG"
+},
+{
+"title": "Palau Montaner P1370298",
+"author": "Pere López",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Palau_Montaner_P1370298.JPG"
+},
+{
 "title": "Palau Nacional Barcelona Pano 2013",
 "author": "Felix König",
 "license": "CC BY-3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Palau_Nacional_Barcelona_Pano_2013.jpg"
+},
+{
+"title": "Palau Ramon Montaner - detall façana Llúria",
+"author": "Pere López (Wiki Takes Barcelona)",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Palau_Ramon_Montaner_-_detall_fa%C3%A7ana_Ll%C3%BAria.jpg"
 },
 {
 "title": "Palau Robert P1330809",
@@ -2939,6 +3485,30 @@ const CREDITS = [
 "author": "Pere López",
 "license": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Palau_Robert_P1400326.JPG"
+},
+{
+"title": "Palau Sant Jordi, Barcelona - panoramio",
+"author": "Carlos Cunha",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Palau_Sant_Jordi%2C_Barcelona_-_panoramio.jpg"
+},
+{
+"title": "Palauet albeniz1",
+"author": "Pallares",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Palauet_albeniz1.JPG"
+},
+{
+"title": "Palauet Albéniz",
+"author": "Victoriano Javier Tornel García from Barcelona, España",
+"license": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Palauet_Alb%C3%A9niz.jpg"
+},
+{
+"title": "Palauet Albéniz2013 02",
+"author": "Javierito92",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Palauet_Alb%C3%A9niz2013_02.jpg"
 },
 {
 "title": "Palazzo Carafa della Spina (facciata)",
@@ -3109,6 +3679,18 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Panorama_lago_grande.JPG"
 },
 {
+"title": "Pantà de Vallvidrera P1160744",
+"author": "pere prlpz",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Pant%C3%A0_de_Vallvidrera_P1160744.jpg"
+},
+{
+"title": "Pantà de Vallvidrera P1160848",
+"author": "pere prlpz",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Pant%C3%A0_de_Vallvidrera_P1160848.jpg"
+},
+{
 "title": "PappaCoda",
 "author": "Baku",
 "license": "CC BY-SA 3.0",
@@ -3119,6 +3701,54 @@ const CREDITS = [
 "author": "Canaan",
 "license": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Parc_Centre_Poblenou09.JPG"
+},
+{
+"title": "Parc de l'Espanya Industrial (april 2013) (7)",
+"author": "Nostrix",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Parc_de_l%27Espanya_Industrial_%28april_2013%29_%287%29.JPG"
+},
+{
+"title": "Parc de l'Espanya Industrial (april 2013) (8)",
+"author": "Nostrix",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Parc_de_l%27Espanya_Industrial_%28april_2013%29_%288%29.JPG"
+},
+{
+"title": "Parc de les Aigües 04 Casa",
+"author": "Jordiferrer",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Parc_de_les_Aig%C3%BCes_04_Casa.JPG"
+},
+{
+"title": "Parc de les Aigües 06",
+"author": "Jordiferrer",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Parc_de_les_Aig%C3%BCes_06.JPG"
+},
+{
+"title": "Parc de les Tres Xemeneies (1)",
+"author": "Enfo",
+"license": "CC BY-SA-3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Parc_de_les_Tres_Xemeneies_%281%29.jpg"
+},
+{
+"title": "Parc de les Tres Xemeneies (2)",
+"author": "Enfo",
+"license": "CC BY-SA-3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Parc_de_les_Tres_Xemeneies_%282%29.jpg"
+},
+{
+"title": "Parc del Guinardó 04",
+"author": "Jordiferrer",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Parc_del_Guinard%C3%B3_04.JPG"
+},
+{
+"title": "Parc del Guinardó 16",
+"author": "Jordiferrer",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Parc_del_Guinard%C3%B3_16.JPG"
 },
 {
 "title": "Parc Diagonal Mar1",
@@ -3181,16 +3811,40 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Parmigiana_di_melanzane.jpg"
 },
 {
+"title": "Parque Cervantes",
+"author": "Canaan",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Parque_Cervantes.JPG"
+},
+{
 "title": "Parque del Laberinto de Horta, Barcelona, Cataluña.",
 "author": "Tassilirosmar",
 "license": "CC BY-SA 3.0 es",
 "url": "https://commons.wikimedia.org/wiki/File:Parque_del_Laberinto_de_Horta%2C_Barcelona%2C_Catalu%C3%B1a..JPG"
 },
 {
+"title": "Partic Belved",
+"author": "Baku",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Partic_Belved.jpg"
+},
+{
 "title": "Passeig de Gràcia Barcelona",
 "author": "Castellbo",
 "license": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Passeig_de_Gr%C3%A0cia_Barcelona.jpg"
+},
+{
+"title": "Passeig de Lluis Companys, Barcelona, Espanha - panoramio",
+"author": "Carlos Cunha",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Passeig_de_Lluis_Companys%2C_Barcelona%2C_Espanha_-_panoramio.jpg"
+},
+{
+"title": "Passeig del Born Barcelona Catalonia",
+"author": "1997",
+"license": "CC BY-SA-3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Passeig_del_Born_Barcelona_Catalonia.JPG"
 },
 {
 "title": "Pastiera napoletana",
@@ -3349,6 +4003,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Piazza_Vittoria_-_panoramio_%285%29.jpg"
 },
 {
+"title": "PiC Baro Quadras façana 6417",
+"author": "Amadalvarez",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:PiC_Baro_Quadras_fa%C3%A7ana_6417.jpg"
+},
+{
 "title": "PiC-Casarramona-0294",
 "author": "ca:User:amadalvarez",
 "license": "CC BY 3.0",
@@ -3409,6 +4069,12 @@ const CREDITS = [
 "url": "https://www.flickr.com/photos/naotakem/4339262095"
 },
 {
+"title": "Placa de Gaudi - panoramio",
+"author": "Mister No",
+"license": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Placa_de_Gaudi_-_panoramio.jpg"
+},
+{
 "title": "Placa del Rei 1149641517",
 "author": "Ricardo Gómez, upload by Herrick",
 "license": "CC BY 2.0",
@@ -3433,6 +4099,18 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Platja_de_la_Barceloneta_2018_21.jpg"
 },
 {
+"title": "Platja de Llevant - Barcelona 01",
+"author": "Jordiferrer",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Platja_de_Llevant_-_Barcelona_01.JPG"
+},
+{
+"title": "Platja de Llevant - Barcelona 02",
+"author": "Jordiferrer",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Platja_de_Llevant_-_Barcelona_02.JPG"
+},
+{
 "title": "Playa de Barcelona , España. - panoramio",
 "author": "McBodes",
 "license": "CC BY 3.0",
@@ -3449,6 +4127,12 @@ const CREDITS = [
 "author": "Viktar Palstsiuk",
 "license": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Pla%C3%A7a_d%27Espanya_in_Barcelona_-_panoramio.jpg"
+},
+{
+"title": "Plaça de la Barceloneta amb Sant Miquel del Port",
+"author": "jordi domènech",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Pla%C3%A7a_de_la_Barceloneta_amb_Sant_Miquel_del_Port.jpg"
 },
 {
 "title": "Pompeii - Forum (4786639042)",
@@ -3491,6 +4175,12 @@ const CREDITS = [
 "author": "Giaros",
 "license": "CC BY-SA-3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Port_of_Salerno-Castle_view.jpg"
+},
+{
+"title": "Port Vell Rambla de Mar 13",
+"author": "böhringer friedrich",
+"license": "CC BY-SA-2.5",
+"url": "https://commons.wikimedia.org/wiki/File:Port_Vell_Rambla_de_Mar_13.JPG"
 },
 {
 "title": "Port'Alba, Naples 01",
@@ -3589,6 +4279,18 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Procida-Palazzo_Mignano739.jpg"
 },
 {
+"title": "Pérgola Cervantes",
+"author": "Canaan",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:P%C3%A9rgola_Cervantes.jpg"
+},
+{
+"title": "Quadrato degli uomini illustri. 0001",
+"author": "Peppe Guida",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Quadrato_degli_uomini_illustri._0001.jpg"
+},
+{
 "title": "Quartieri Corso",
 "author": "Baku",
 "license": "CC BY-SA 3.0",
@@ -3635,6 +4337,12 @@ const CREDITS = [
 "author": "Christine Zenino",
 "license": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Rear_facade_of_Santa_Caterina_market.jpg"
+},
+{
+"title": "Rectoria de Sant Pau",
+"author": "Enfo",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Rectoria_de_Sant_Pau.jpg"
 },
 {
 "title": "Regale, Teatro Bellini Napoli",
@@ -3697,6 +4405,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Roman_villa_%28Minori%29_%286%29.jpg"
 },
 {
+"title": "Roses in Cervantes",
+"author": "Lizel",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Roses_in_Cervantes.jpg"
+},
+{
 "title": "rossejat de fideus",
 "author": "Núria Farregut",
 "license": "CC BY 2.0",
@@ -3721,10 +4435,28 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Rutes_Hist%C3%B2riques_a_Horta-Guinard%C3%B3-mistos_03.jpg"
 },
 {
+"title": "Rutes Històriques a Horta-Guinardó-parc aigues 05",
+"author": "Districte d'Horta Guinardó",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Rutes_Hist%C3%B2riques_a_Horta-Guinard%C3%B3-parc_aigues_05.jpg"
+},
+{
+"title": "Rutes Històriques a Horta-Guinardó-parc forestal 02",
+"author": "Districte d'Horta Guinardó",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Rutes_Hist%C3%B2riques_a_Horta-Guinard%C3%B3-parc_forestal_02.jpg"
+},
+{
 "title": "S Ana 9-6-13",
 "author": "Canaan",
 "license": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:S_Ana_9-6-13.jpg"
+},
+{
+"title": "Sagrada Família, Plaça de Gaudí, Barcelona - panoramio (2)",
+"author": "Nikolai Karaneschev",
+"license": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Sagrada_Fam%C3%ADlia%2C_Pla%C3%A7a_de_Gaud%C3%AD%2C_Barcelona_-_panoramio_%282%29.jpg"
 },
 {
 "title": "Sala del Lazzaretto. (7516)",
@@ -3781,6 +4513,24 @@ const CREDITS = [
 "url": "https://www.flickr.com/photos/dpruth/6145568111"
 },
 {
+"title": "Sant'Angelo-in-Formis-basilika-apsides",
+"author": "Sten Porse",
+"license": "CC BY-SA-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Sant%27Angelo-in-Formis-basilika-apsides.jpg"
+},
+{
+"title": "Sant'Angelo-in-Formis-basilika-portal",
+"author": "Sten Porse",
+"license": "CC BY-SA-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Sant%27Angelo-in-Formis-basilika-portal.jpg"
+},
+{
+"title": "Sant'Angelo-in-Formis-front",
+"author": "Sten Porse",
+"license": "CC BY-SA-3.0-2.5-2.0-1.0",
+"url": "https://commons.wikimedia.org/wiki/File:Sant%27Angelo-in-Formis-front.jpg"
+},
+{
 "title": "Sant'Anna dei Lombardi, Naples 20230622",
 "author": "Argo Navis",
 "license": "CC BY-SA 4.0",
@@ -3833,6 +4583,12 @@ const CREDITS = [
 "author": "IlSistemone",
 "license": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:SantiSeverinoSossioFacciata.jpg"
+},
+{
+"title": "Sants-barcelona - panoramio (1)",
+"author": "Gerardo nuñez",
+"license": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Sants-barcelona_-_panoramio_%281%29.jpg"
 },
 {
 "title": "Scala a doppia rampa",
@@ -4051,6 +4807,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Tarragona_-_Amfiteatre_06_2016-08-31.jpg"
 },
 {
+"title": "TeatreDelLiceu",
+"author": "Airin",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:TeatreDelLiceu.jpg"
+},
+{
 "title": "Teatro romano pastellato",
 "author": "Ilsorridente",
 "license": "CC BY-SA 4.0",
@@ -4069,10 +4831,34 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:TeatroBelliniNaples2.jpg"
 },
 {
+"title": "Telefèric del Port (torre de Sant Sebastià) P1200361 (03)",
+"author": "pere prlpz",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Telef%C3%A8ric_del_Port_%28torre_de_Sant_Sebasti%C3%A0%29_P1200361_%2803%29.jpg"
+},
+{
+"title": "Telefèric del Port (torre de Sant Sebastià) P1200861 (02)",
+"author": "pere prlpz",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Telef%C3%A8ric_del_Port_%28torre_de_Sant_Sebasti%C3%A0%29_P1200861_%2802%29.jpg"
+},
+{
 "title": "Temple d'August (Temple Romà) (Barcelona, Catalunya)",
 "author": "Arnaucc",
 "license": "CC BY-SA 3.0 es",
 "url": "https://commons.wikimedia.org/wiki/File:Temple_d%27August_%28Temple_Rom%C3%A0%29_%28Barcelona%2C_Catalunya%29.jpg"
+},
+{
+"title": "Templo del Sagrat Cor - panoramio",
+"author": "Mister No",
+"license": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Templo_del_Sagrat_Cor_-_panoramio.jpg"
+},
+{
+"title": "Templo del Sagrat Cor - panoramio (1)",
+"author": "Mister No",
+"license": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Templo_del_Sagrat_Cor_-_panoramio_%281%29.jpg"
 },
 {
 "title": "Temps de Flors 2015 (2015-05-15 17.50.22 by Francesc Genove)",
@@ -4097,6 +4883,12 @@ const CREDITS = [
 "author": "Peter1936F",
 "license": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Toro_Farnese_Collezione_Farnese_Napoli.jpg"
+},
+{
+"title": "Torre Agbar - panoramio (20)",
+"author": "trolvag",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Torre_Agbar_-_panoramio_%2820%29.jpg"
 },
 {
 "title": "Torre Agbar BCN",
@@ -4129,6 +4921,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Torre_del_Greco_%28NA%29%2C_2008%2C_Villa_delle_Ginestre._%288218377209%29.jpg"
 },
 {
+"title": "Torre del Rellotge. Barceloneta. Barcelona .",
+"author": "Tassilirosmar",
+"license": "CC BY-SA 3.0 es",
+"url": "https://commons.wikimedia.org/wiki/File:Torre_del_Rellotge._Barceloneta._Barcelona_..JPG"
+},
+{
 "title": "Torre telefónica (7488651616)",
 "author": "Martin Abegglen from Bern, Switzerland",
 "license": "CC BY-SA 2.0",
@@ -4153,6 +4951,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Tour_des_heures_Pals_emporda.JPG"
 },
 {
+"title": "Tres Xemeneies1",
+"author": "Canaan",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Tres_Xemeneies1.JPG"
+},
+{
 "title": "Turó Parc - Barcelona",
 "author": "Francesc_2000",
 "license": "CC BY 2.0",
@@ -4169,6 +4973,30 @@ const CREDITS = [
 "author": "José Luiz Alternative namesJbribeiro1",
 "license": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Unidentified_ruins_bellow_San_Lorenzo_Maggiore_-_Naples_-_Italy_2015_%282%29.jpg"
+},
+{
+"title": "Valle dei Mulini 15",
+"author": "Mentnafunangann",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Valle_dei_Mulini_15.JPG"
+},
+{
+"title": "Valle dei Mulini 17",
+"author": "Mentnafunangann",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Valle_dei_Mulini_17.JPG"
+},
+{
+"title": "Valle dei Mulini 2",
+"author": "Mentnafunangann",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Valle_dei_Mulini_2.JPG"
+},
+{
+"title": "Valle dei Mulini 5",
+"author": "Mentnafunangann",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Valle_dei_Mulini_5.JPG"
 },
 {
 "title": "Vecchio2",
@@ -4285,6 +5113,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Vista_desde_San_Michele_12.JPG"
 },
 {
+"title": "Volta Mercede",
+"author": "Baku",
+"license": "CC BY-SA-3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Volta_Mercede.jpg"
+},
+{
 "title": "Volta Tolentino",
 "author": "Baku",
 "license": "CC BY-SA 3.0",
@@ -4375,6 +5209,6 @@ const CREDITS = [
 "url": "https://unsplash.com/license"
 }
 ];
-const PHOTOS = {"mann": 3, "spaccanapoli": 2, "santachiara": 3, "gesu": 3, "duomo": 3, "domenico": 2, "sotterranea": 3, "catacombe": 3, "borbonica": 3, "santelmo": 2, "sanmartino": 2, "nuovo": 2, "ovo": 3, "plebiscito": 2, "reale": 2, "sancarlo": 2, "umberto": 3, "bosco": 2, "botanico": 2, "spagnolo": 2, "gaiola": 3, "angelonilo": 2, "donnaregina": 2, "anticaglia": 2, "filangieri": 3, "scienzenat": 3, "carmine": 2, "eligio": 2, "sanfelice": 2, "borgomarinari": 2, "pignatelli": 2, "mergellina": 2, "donnanna": 2, "pausilypon": 3, "zoo": 2, "incurabili": 2, "girolamini": 2, "palvenezia": 2, "trentaremi": 2, "filippogiacomo": 3, "giorgiomaggiore": 3, "apostoli": 3, "reginacoeli": 2, "pappacoda": 2, "gesuvecchio": 3, "spiritosanto": 3, "fonte": 2, "diomede": 3, "gravina": 3, "doria": 3, "penne": 3, "corigliano": 3, "monteoliveto": 2, "teatrobellini": 2, "annunziata": 2, "egiziaca": 2, "garibaldi": 3, "castelcapuano": 2, "incoronata": 3, "giacomo": 2, "turchini": 3, "carciofo": 2, "bovio": 3, "poste": 2, "biblioteca": 2, "molosiglio": 2, "vanvitelli": 2, "buonconsiglio": 3, "poggio": 2, "cellammare": 2, "serra": 3, "pizzofalcone": 3, "ascensione": 3, "sebeto": 2, "schilizzi": 2, "rosebery": 2, "portici": 3, "campolieto": 3, "flavio": 3, "rioneterra": 3, "mirabilis": 2, "polpo": 2, "gelato": 2, "v-quartieri": 2, "pompeji": 3, "herculaneum": 3, "capri": 3, "procida": 3, "ischia": 3, "sorrent": 2, "amalfi": 2, "caserta": 3, "paestum": 3, "pozzuoli": 2, "baia": 2, "cuma": 2, "averno": 2, "oplontis": 3, "positano": 2, "ravello": 3, "salerno": 2, "anacapri": 3, "minori": 3, "ieranto": 3, "benevento": 3, "b-sagrada": 3, "b-guell": 3, "b-batllo": 3, "b-mila": 3, "b-vicens": 2, "b-palauguell": 2, "b-musica": 2, "b-santpau": 2, "b-catedral": 2, "b-bisbe": 2, "b-rei": 2, "b-reial": 2, "b-rambla": 2, "b-boqueria": 2, "b-caterina": 2, "b-born": 2, "b-macba": 2, "b-mnac": 2, "b-font": 2, "b-miro": 2, "b-mies": 2, "b-castell": 2, "b-teleferic": 2, "b-costa": 2, "b-poble": 2, "b-olimpic": 2, "b-refugi": 2, "b-ciutadella": 2, "b-triomf": 2, "b-barceloneta": 2, "b-colom": 2, "b-maritim": 2, "b-aquarium": 2, "b-glories": 2, "b-bunkers": 2, "b-tibidabo": 3, "b-laberint": 2, "b-pedralbes": 2, "b-campnou": 2, "b-pi": 3, "b-santanna": 2, "b-palaumoja": 2, "b-ajuntament": 3, "b-muralla": 3, "b-biblioteca": 3, "b-cccb": 3, "b-sinagoga": 3, "b-raval": 3, "b-novap": 3, "b-passeig": 3, "b-palaurobert": 3, "b-punxes": 2, "b-disseny": 3, "b-musicam": 2, "b-vila": 3, "b-espanya": 3, "b-arenas": 3, "b-caixaforum": 3, "b-botanic": 3, "b-cementiri": 3, "b-ramblamar": 3, "b-cara": 3, "b-santsebastia": 3, "b-zoo": 2, "b-portolimpic": 3, "b-ramblapoblenou": 3, "b-peto": 3, "b-centrepoblenou": 3, "b-forum": 3, "b-diagonalmar": 3, "b-bellesguard": 3, "b-pavellons": 3, "b-jardins": 3, "b-turopark": 3, "b-collserola": 3, "b-mistos": 3, "b-bravas": 2, "b-jamon": 2, "b-bacalla": 2, "b-montserrat": 2, "b-girona": 2, "b-figueres": 2, "b-sitges": 2, "b-tarragona": 2, "b-colonia": 2, "b-penedes": 2, "b-tossa": 2, "b-cadaques": 2, "b-besalu": 2, "b-begur": 2, "b-pals": 3, "b-peratallada": 3, "b-capcreus": 3, "b-cardona": 3, "b-miniatura": 3, "viatoledo": 3, "hafen": 3, "greci": 3, "brigida": 3, "montesanto": 3, "maddaloni": 2, "pace": 3, "spina": 3, "micheledante": 3, "colonna": 2, "crocelucca": 2, "soriano": 3, "casacalenda": 2, "filomarino": 3, "monteleone": 3, "marigliano": 3, "giovannimare": 3, "antignano": 3, "tolentino": 3, "croci": 3, "vergini": 3, "vittoria": 3, "calabritto": 3, "tazza": 3, "lucia": 3, "siena": 3, "sirena": 2, "nisida": 3, "casina": 3, "capomiseno": 3, "astroni": 3, "esedra": 3, "ginestre": 3, "burgbaia": 3, "serapis": 3};
+const PHOTOS = {"mann": 3, "spaccanapoli": 2, "santachiara": 3, "gesu": 3, "duomo": 3, "domenico": 2, "sotterranea": 3, "catacombe": 3, "borbonica": 3, "santelmo": 2, "sanmartino": 2, "nuovo": 2, "ovo": 3, "plebiscito": 2, "reale": 2, "sancarlo": 2, "umberto": 3, "bosco": 2, "botanico": 2, "spagnolo": 2, "gaiola": 3, "angelonilo": 2, "donnaregina": 2, "anticaglia": 2, "filangieri": 3, "scienzenat": 3, "carmine": 2, "eligio": 2, "sanfelice": 2, "borgomarinari": 2, "pignatelli": 2, "mergellina": 2, "donnanna": 2, "pausilypon": 3, "zoo": 2, "incurabili": 3, "girolamini": 2, "palvenezia": 2, "trentaremi": 2, "filippogiacomo": 3, "giorgiomaggiore": 3, "apostoli": 3, "reginacoeli": 2, "pappacoda": 2, "gesuvecchio": 3, "spiritosanto": 3, "fonte": 2, "diomede": 3, "gravina": 3, "doria": 3, "penne": 3, "corigliano": 3, "monteoliveto": 2, "teatrobellini": 2, "annunziata": 2, "egiziaca": 2, "garibaldi": 3, "castelcapuano": 2, "incoronata": 3, "giacomo": 2, "turchini": 3, "carciofo": 2, "bovio": 3, "poste": 2, "biblioteca": 2, "molosiglio": 2, "vanvitelli": 2, "buonconsiglio": 3, "poggio": 2, "cellammare": 2, "serra": 3, "pizzofalcone": 3, "ascensione": 3, "sebeto": 2, "schilizzi": 2, "rosebery": 2, "portici": 3, "campolieto": 3, "flavio": 3, "rioneterra": 3, "mirabilis": 2, "polpo": 2, "gelato": 2, "v-quartieri": 2, "pompeji": 3, "herculaneum": 3, "capri": 3, "procida": 3, "ischia": 3, "sorrent": 2, "amalfi": 2, "caserta": 3, "paestum": 3, "pozzuoli": 2, "baia": 2, "cuma": 2, "averno": 2, "oplontis": 3, "positano": 2, "ravello": 3, "salerno": 2, "anacapri": 3, "minori": 3, "ieranto": 3, "benevento": 3, "b-sagrada": 3, "b-guell": 3, "b-batllo": 3, "b-mila": 3, "b-vicens": 2, "b-palauguell": 2, "b-musica": 2, "b-santpau": 2, "b-catedral": 2, "b-bisbe": 2, "b-rei": 2, "b-reial": 2, "b-rambla": 2, "b-boqueria": 2, "b-caterina": 2, "b-born": 2, "b-macba": 2, "b-mnac": 2, "b-font": 2, "b-miro": 2, "b-mies": 2, "b-castell": 2, "b-teleferic": 2, "b-costa": 2, "b-poble": 2, "b-olimpic": 2, "b-refugi": 2, "b-ciutadella": 2, "b-triomf": 2, "b-barceloneta": 2, "b-colom": 2, "b-maritim": 2, "b-aquarium": 2, "b-glories": 2, "b-bunkers": 2, "b-tibidabo": 3, "b-laberint": 2, "b-pedralbes": 2, "b-campnou": 2, "b-pi": 3, "b-santanna": 2, "b-palaumoja": 2, "b-ajuntament": 3, "b-muralla": 3, "b-biblioteca": 3, "b-cccb": 3, "b-sinagoga": 3, "b-raval": 3, "b-novap": 3, "b-passeig": 3, "b-palaurobert": 3, "b-punxes": 2, "b-disseny": 3, "b-musicam": 2, "b-vila": 3, "b-espanya": 3, "b-arenas": 3, "b-caixaforum": 3, "b-botanic": 3, "b-cementiri": 3, "b-ramblamar": 3, "b-cara": 3, "b-santsebastia": 3, "b-zoo": 2, "b-portolimpic": 3, "b-ramblapoblenou": 3, "b-peto": 3, "b-centrepoblenou": 3, "b-forum": 3, "b-diagonalmar": 3, "b-bellesguard": 3, "b-pavellons": 3, "b-jardins": 3, "b-turopark": 3, "b-collserola": 3, "b-mistos": 3, "b-bravas": 2, "b-jamon": 2, "b-bacalla": 2, "b-montserrat": 2, "b-girona": 2, "b-figueres": 2, "b-sitges": 2, "b-tarragona": 2, "b-colonia": 2, "b-penedes": 2, "b-tossa": 2, "b-cadaques": 2, "b-besalu": 2, "b-begur": 2, "b-pals": 3, "b-peratallada": 3, "b-capcreus": 3, "b-cardona": 3, "b-miniatura": 3, "viatoledo": 3, "hafen": 3, "greci": 3, "brigida": 3, "montesanto": 3, "maddaloni": 2, "pace": 3, "spina": 3, "micheledante": 3, "colonna": 2, "crocelucca": 2, "soriano": 3, "casacalenda": 2, "filomarino": 3, "monteleone": 3, "marigliano": 3, "giovannimare": 3, "antignano": 3, "tolentino": 3, "croci": 3, "vergini": 3, "vittoria": 3, "calabritto": 3, "tazza": 3, "lucia": 3, "siena": 3, "sirena": 2, "nisida": 3, "casina": 3, "capomiseno": 3, "astroni": 3, "esedra": 3, "ginestre": 3, "burgbaia": 3, "serapis": 3, "b-virreina": 3, "b-liceu": 3, "b-passeigborn": 3, "b-puelles": 3, "b-quadros": 3, "b-canaletes": 3, "b-lleomorera": 3, "b-quadras": 3, "b-montaner": 3, "b-calvet": 3, "b-thomas": 3, "b-sayrach": 3, "b-concepcio": 3, "b-llibertat": 3, "b-placagaudi": 3, "b-monumental": 3, "b-cargols": 3, "b-auditori": 3, "b-tresxem": 3, "b-laribal": 3, "b-verdaguer": 3, "b-alcalde": 3, "b-santjordi": 2, "b-albeniz": 3, "b-espanyaind": 3, "b-companys": 3, "b-telefport": 3, "b-rellotge": 3, "b-framis": 2, "b-historia": 2, "b-miquelport": 3, "b-llevant": 3, "b-galvany": 3, "b-guinardo": 3, "b-parcaigues": 3, "b-vallvidrera": 2, "b-oreneta": 3, "b-cervantes": 3, "b-sagratcor": 2, "belvedere": 3, "teresa": 3, "portico": 3, "annapal": 3, "orsola": 3, "poggioreale": 3, "mulini": 3, "formis": 3};
 const NOPHOTO = ["jorit", "albergo", "osservatorio", "pontirossi", "acquario", "gambrinus", "luciella", "figliovelato", "pontano", "aniello", "viviani", "moiariello", "fenestrella", "genovese", "frittatina", "casatiello", "struffoli", "delizia", "b-calcots", "b-cava"];
 const SYMBOL = ["attilio", "kalo", "nennella", "poppella", "professore", "mimi", "intramoenia", "b-4gats", "b-culleretes", "b-xampanyet", "b-calpep", "b-viader", "b-quimet", "b-covafumada", "b-marsella", "b-paixano", "b-opera", "brandi", "mexico", "b-moco", "cartastorie", "pintauro", "starita", "scaturchio", "concettina", "b-aigues", "dimatteo", "michele", "gayodin", "attanasio", "b-fideua", "b-vermut", "vigna", "spiriti", "fosse", "maradona", "municipio", "nitsch", "terracina", "b-bomba"];

@@ -69,6 +69,7 @@ function bestOrder(L) {
   }
   return best;
 }
+const myOrder = () => hotel() ? fromStart(picked[city]) : bestOrder(picked[city]); // Merkliste, wenn möglich ab der Unterkunft
 // Ohne Startpunkt nimmt Google Maps automatisch den eigenen Standort
 const stop = k => { const p = place(k); return encodeURIComponent(p[2] + ", " + p[3] + ", " + C().map); };
 const routeUrl = L => L.length ? "https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=" + stop(L.at(-1)) + (L.length > 1 ? "&waypoints=" + L.slice(0, -1).map(stop).join("%7C") : "") : "#";
@@ -76,7 +77,7 @@ const routeUrl = L => L.length ? "https://www.google.com/maps/dir/?api=1&travelm
 // Bausteine
 const ext = (href, text, cls = "btn line") => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${text}</a>`;
 const head = (h, p, id = "") => `<div class="head"><h1 ${id}>${h}</h1>${p ? `<p>${p}</p>` : ""}</div>`;
-const card = p => `<article class="card"><figure>${pic(p[0], p[2])}</figure><div class="body"><h3><a href="${url("ort", p[0])}">${esc(p[2])}</a></h3><p>${esc(t(p[10]))}</p><div class="meta">${sort === 5 && here ? `<span><b>${distText(p[0])}</b></span>` : ""}<span>${dur(p[7])}</span><span>${closedToday(p) ? `<em class="zu">${T("today")}</em>` : price(p[8])}</span>${pickBtn(p[0], p[2])}</div></div></article>`;
+const card = p => `<article class="card"><figure>${pic(p[0], p[2])}${p[1].includes("streng") ? `<small class="secret">${T("secret")}</small>` : ""}</figure><div class="body"><h3><a href="${url("ort", p[0])}">${esc(p[2])}</a></h3><p>${esc(t(p[10]))}</p><div class="meta">${sort === 5 && here ? `<span><b>${distText(p[0])}</b></span>` : ""}<span>${dur(p[7])}</span><span>${closedToday(p) ? `<em class="zu">${T("today")}</em>` : price(p[8])}</span>${pickBtn(p[0], p[2])}</div></div></article>`;
 const tourKm = k => WEGE[k].m.reduce((a, b) => a + b, 0) / 1000;
 const tourStat = k => T("tourStat").replace("{}", num(tourKm(k).toFixed(1))).replace("{}", mins(tourKm(k)));
 const tourCard = ([k, n, x, L]) => { const S = L.split(" "), F = S.filter(s => !NOPHOTO.includes(s)); return `<article class="tour"><figure>${F.slice(0, 3).map(s => pic(s, "")).join("")}</figure><h3><a href="#${city}-tour-${k}">${t(n)}</a></h3><p class="stat">${T("stops").replace("{}", S.length)}, ${tourStat(k)}</p><p>${t(x)}</p></article>`; };
@@ -92,6 +93,7 @@ const PAGES = {
     <div class="herotext"><h1>${t(c.title)}</h1><p>${t(c.intro)}</p><div class="cta"><a class="btn" href="${url("sehen")}">${T("ctaA")}</a><a class="btn ghost" href="${url("karte")}">${T("ctaB")}</a></div></div></section>
     <form class="find" id="find" role="search"><input type="search" id="findq" autocomplete="off" placeholder="${T("findAll")}" aria-label="${T("search")}"><button class="btn">${T("find")}</button></form>
     <section class="facts">${c.facts.map(([a, b]) => `<div><b>${t(a)}</b><span>${t(b)}</span></div>`).join("")}</section>
+    <section class="teaser"><div><h2>${hotel() ? T("fromX").replace("{}", esc(baseName())) : T("hStartTeaser")}</h2><p>${T(hotel() ? "pStartSet" : "pStartTeaser")}</p></div><a class="btn" href="${url("plan")}">${T(hotel() ? "bPlanGo" : "bStart")}</a></section>
     <section class="band"><div class="head"><h2>${T("hTop")}</h2><p>${T("pTop")}</p></div><div class="top8">${c.top.map(place).map(p => `<a class="big" href="${url("ort", p[0])}">${pic(p[0], "")}<span><b>${esc(p[2])}</b>${[dur(p[7]), price(p[8])].filter(Boolean).join(", ")}</span></a>`).join("")}</div></section>
     <section class="band mood"><div class="head"><h2>${T("hMood")}</h2><p>${T("pIdeen")}</p></div><p class="pills">${IDEEN[city].map(([k, n]) => `<a href="#${city}-idee-${k}">${t(n)}</a>`).join("")}</p></section>
     <section class="band soft"><div class="head"><h2>${T("hMore")}</h2></div><div class="tiles">${NAV.filter(n => n[3] && n[0] !== "ideen").map(tile).join("")}</div></section>
@@ -122,7 +124,8 @@ const PAGES = {
     <div class="otext"><h1>${esc(p[2])}</h1><p class="tags">${p[1].split(" ").map(x => CATS.find(c => c[0] === x)).filter(Boolean).map(c => `<a href="${url("sehen")}-${c[0]}">${t(c[1])}</a>`).join("")}</p><p class="lead">${esc(t(p[10]))}</p>${closedToday(p) ? `<p class="zu">${T("today")}</p>` : ""}
     <div class="dact"><a class="btn" href="${routeUrl([k])}" target="_blank" rel="noopener">${T("goThere")}</a>${pickBtn(k, p[2])}${shareBtn(url("ort", k), p[2])}${p[9] ? ext(p[9], T("site")) : ""}</div>
     <dl>${rows.filter(r => r[1]).map(([a, b]) => `<div><dt>${T(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
-    <div class="tipbox"><b>${T("tip")}</b><p>${esc(t(p[11]))}</p></div></div></div>
+    <div class="tipbox"><b>${T("tip")}</b><p>${esc(t(p[11]))}</p></div>${WISSEN[k] ? `<div class="know"><b>${T("know")}</b><p>${esc(t(WISSEN[k]))}</p></div>` : ""}</div></div>
+    ${wayHtml(k, stop(k))}
     <section class="omap"><div class="minimap" id="slot"></div><a class="btn line" href="${url("karte", k)}">${svg(ICON.map)}${T("bigMap")}</a></section>
     ${tours.length ? `<section class="osec"><h2>${T("inTour")}</h2><div class="tours">${tours.map(tourCard).join("")}</div></section>` : ""}
     <section class="osec"><h2>${T("near")}</h2><div class="near">${near.map(x => `<a href="${url("ort", x[0])}">${pic(x[0], "")}<b>${esc(x[2])}</b><span>${T("walk").replace("{}", mins(km(k, x[0])))}</span></a>`).join("")}</div></section>
@@ -151,13 +154,13 @@ const PAGES = {
     <section class="band"><div class="head"><h2>${T("hEat")}</h2><p>${t(C().regions.find(r => r[0] === "lokal")[2])}</p></div><div class="cards">${L.map(card).join("")}</div></section>`;
   },
   touren() {
-    return `<section class="band">${head(T("hTours"), T("pTours"))}<div class="tours">${C().touren.map(tourCard).join("")}</div></section>
+    return `<section class="band">${head(T("hTours"), T("pTours"))}<div class="tours">${(hotel() ? toursNear().map(x => x.q) : C().touren).map(tourCard).join("")}</div></section>
     <section class="band soft"><div class="head"><h2>${t(C().hPlan)}</h2><p>${t(C().pPlan)}</p></div><div class="days">${C().plan.map(([d, l]) => `<article class="day"><h3>${t(d)}</h3><ol>${l.map(([h, a, b]) => `<li><time>${h}</time><div><b>${t(a)}</b><span>${t(b)}</span></div></li>`).join("")}</ol></article>`).join("")}</div></section>`;
   },
   tour(k) {
-    const [, n, x, L] = C().touren.find(q => q[0] === k), S = L.split(" "), m = WEGE[k].m;
+    const { q: [, n, x, L], rev } = toursNear().find(z => z.q[0] === k), S = L.split(" "), m = [...WEGE[k].m]; if (rev) { S.reverse(); m.reverse(); } // am näheren Ende beginnen
     return `<section class="band tpage"><nav class="crumb"><button id="back">${svg(ICON.back)}${T("back")}</button><a href="${url("touren")}">${T("hTours")}</a></nav>${head(t(n), t(x))}
-    <div class="tact"><p class="stat">${T("stops").replace("{}", S.length)}, ${tourStat(k)}</p><a class="btn" href="${routeUrl(S)}" target="_blank" rel="noopener">${T("route")}</a><button class="btn line" data-saveall="${S.join(" ")}">${T("rSave")}</button><a class="btn line" href="#${city}-karte-tour-${k}">${T("bigMap")}</a>${shareBtn(`#${city}-tour-${k}`, t(n))}</div>
+    <div class="tact"><p class="stat">${T("stops").replace("{}", S.length)}, ${tourStat(k)}</p><a class="btn" href="${routeUrl(S)}" target="_blank" rel="noopener">${T("route")}</a><button class="btn line" data-saveall="${S.join(" ")}">${T("rSave")}</button><a class="btn line" href="#${city}-karte-tour-${k}">${T("bigMap")}</a>${shareBtn(`#${city}-tour-${k}`, t(n))}</div><p class="tstart">${T("tStart").replace("{}", esc(baseName())).replace("{}", wayText(S[0]))} <a href="${url("plan")}">${T(hotel() ? "wChange" : "wSet")}</a></p>
     <div class="tgrid"><div class="minimap tall" id="slot"></div><div><h2 class="h3">${T("hStops")}</h2><ol class="stops">${S.map((s, i) => { const p = place(s); return `${i ? `<li class="legs">${T("walk").replace("{}", mins(m[i - 1] / 1000))}</li>` : ""}<li><i>${i + 1}</i>${pic(s, "")}<div><a href="${url("ort", s)}"><b>${esc(p[2])}</b></a><span>${[dur(p[7]), price(p[8])].filter(Boolean).join(", ")}</span></div></li>`; }).join("")}</ol></div></div></section>`;
   },
   ausfluege() {
@@ -176,7 +179,7 @@ const PAGES = {
     <div><h2 class="h3">${t(c.hWords)}</h2><dl class="words">${c.words.map(([a, b]) => `<div><dt lang="${c.wordLang}">${a}</dt><dd>${t(b)}</dd></div>`).join("")}</dl></div></div></section>`;
   },
   merkliste() {
-    const L = bestOrder(picked[city]), parts = [];
+    const L = myOrder(), parts = [];
     for (let i = 0; i < L.length; i += 10) parts.push(L.slice(i, i + 10));
     if (!L.length) return `<section class="band">${head(T("hSaved"), T("savedNone"))}<a class="btn" href="${url("sehen")}">${T("ctaA")}</a></section>`;
     const way = length(L);
@@ -212,9 +215,9 @@ const AFTER = {
     gallery(k);
     Karte.show($("slot"), { city, points: C().places.map(p => p[0]), sel: k, center: k, zoom: 15.6 });
   },
-  tour(k) { const S = C().touren.find(q => q[0] === k)[3].split(" "); Karte.show($("slot"), { city, stops: S, line: WEGE[k].l }); },
+  tour(k) { const { q, rev } = toursNear().find(z => z.q[0] === k), S = q[3].split(" "); if (rev) S.reverse(); Karte.show($("slot"), { city, stops: S, line: WEGE[k].l, home: true }); },
   ausfluege() { Karte.show($("slot"), { city, points: C().trips.map(x => x[0]), live: false }); },
-  merkliste() { if (picked[city].length) Karte.show($("slot"), { city, stops: bestOrder(picked[city]) }); },
+  merkliste() { if (picked[city].length) Karte.show($("slot"), { city, stops: myOrder(), home: true }); },
   liste(arg) { const S = sharedList(arg); if (S.length) Karte.show($("slot"), { city, stops: S }); else AFTER.merkliste(); },
   quiz: () => quizView(),
   karte: mapPage
@@ -261,7 +264,7 @@ function mapData() {
   if (M === 0) return { points: C().places.filter(p => has(p, km_.cat)).map(p => p[0]), stops: null, line: null, fit: km_.cat === "alle" ? C().top : null };
   if (M === 1) return tour ? { points: null, stops: tour[3].split(" "), line: WEGE[tour[0]].l, fit: null } : { points: C().touren.map(q => q[3].split(" ")[0]), stops: null, line: null, fit: null };
   if (M === 2) return { points: C().trips.map(x => x[0]), stops: null, line: null, fit: null };
-  return { points: null, stops: bestOrder(picked[city]), line: null, fit: picked[city].length ? null : C().top };
+  return { points: null, stops: myOrder(), line: null, fit: picked[city].length ? null : C().top };
 }
 function mapView(first) {
   const chip = (k, n, on, z) => `<button data-kc="${k}" id="kc-${k}" aria-pressed="${on}">${n}${z ? `<small>${z}</small>` : ""}</button>`;
@@ -289,7 +292,7 @@ function listView() { // Liste neben der Karte (PC)
     L = L.slice(0, 40);
   } else if (M === 1) { const q = C().touren.find(q => q[0] === km_.tour); L = q[3].split(" "); text = tourStat(q[0]); }
   else if (M === 2) { L = C().trips.map(x => x[0]); text = T("pTrips"); }
-  else { L = bestOrder(picked[city]); text = L.length ? (L.length === 1 ? T("one") : T("many").replace("{}", L.length)) : T("savedNone"); }
+  else { L = myOrder(); text = L.length ? (L.length === 1 ? T("one") : T("many").replace("{}", L.length)) : T("savedNone"); }
   $("kcount").textContent = text;
   $("klist").innerHTML = L.map((k, i) => row(k, M === 1 || M === 3 ? i + 1 : 0)).join("") + (M === 1 ? `<a class="btn" href="#${city}-tour-${km_.tour}">${T("openTour")}</a>` : M === 3 && L.length ? `<a class="btn" href="${url("merkliste")}">${T("hSaved")}</a>` : M === 0 ? `<p class="note">${T("moreIn")}</p>` : "");
 }
@@ -351,7 +354,7 @@ function page(stay) {
 function go() {
   const r = parse(), key = location.hash || "#";
   if (current !== null) scrolls.set(current, lastY);
-  if (r.city !== city) { city = r.city; save("reise-stadt", city); cat = "alle"; query = ""; open_ = new Set(); rand = { cat: "alle", reg: "", n: rand.n, list: [] }; quiz = { mode: quiz.mode, ans: [], list: null, match: null }; km_ = { mode: 0, cat: "alle", tour: "", sel: null }; }
+  if (r.city !== city) { city = r.city; save("reise-stadt", city); cat = "alle"; query = ""; open_ = new Set(); rand = { cat: "alle", reg: "", n: rand.n, list: [] }; quiz = quiz && newQuiz(quiz.mode); setBase(); planDay = 0; km_ = { mode: 0, cat: "alle", tour: "", sel: null }; }
   if (r.page === "sehen" && r.arg && CATS.some(c => c[0] === r.arg)) { cat = r.arg; query = ""; }
   route = r;
   page();
