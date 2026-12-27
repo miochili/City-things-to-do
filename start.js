@@ -183,7 +183,7 @@ PAGES.plan = arg => {
   <div class="tact"><p class="stat">${T("stops").replace("{}", D.S.length)}, ${T("tourStat").replace("{}", num(length(D.S).toFixed(1))).replace("{}", mins(length(D.S)))}</p>${ext(dayUrl(D.S), T("rMap"), "btn")}<button class="btn line" data-saveall="${D.S.join(" ")}">${T("rSave")}</button>${shareBtn(planHash(), T("hYour"))}<button class="btn line" id="pmix">${T("pMix")}</button></div>
   <div class="tgrid"><div class="minimap tall" id="slot"></div><ol class="stops timed"><li class="legs">${T("fromX").replace("{}", esc(baseName()))}: ${wayText(D.S[0])}</li>${(() => { let i = 0; return D.rows.map(r => { const p = r.k && place(r.k); return r.food ? `<li class="eat"><i>${svg(CUTLERY)}</i>${p ? pic(r.k, "") : ""}<div><time>${clock(r.at)}</time><b>${T("lunch")}</b><span>${p ? `<a href="${url("ort", r.k)}">${esc(p[2])}</a>` : T("lunchFree")}</span></div></li>` : `${i ? `<li class="legs">${T("walk").replace("{}", mins(km(D.S[i - 1], r.k)))}</li>` : ""}<li><i>${++i}</i>${pic(r.k, "")}<div><time>${clock(r.at)}</time><a href="${url("ort", r.k)}"><b>${esc(p[2])}</b></a><span>${[dur(p[7]), price(p[8])].filter(Boolean).join(", ")}</span></div></li>`; }).join(""); })()}<li class="legs">${T("backX").replace("{}", clock(D.end))}: ${wayText(D.S.at(-1))}</li></ol></div><p class="note">${T("planNote")}</p>` : `<p class="none">${T("rNone")}</p>`}</section>
   <section class="band soft"><div class="head"><h2>${T(h ? "hToursH" : "hTours")}</h2></div><div class="tours">${tours.map(x => tourCard(x.q)).join("")}</div></section>
-  ${h ? `<section class="band"><div class="head"><h2>${T("hNearH")}</h2></div><div class="near">${[...spots, ...eat].map(([m, x]) => `<a href="${url("ort", x[0])}">${pic(x[0], "")}<b>${esc(x[2])}</b><span>${T("walk").replace("{}", five(m))}</span></a>`).join("")}</div></section>` : ""}`;
+  ${h ? `<section class="band"><div class="head"><h2>${T("hNearH")}</h2></div><div class="near">${[...spots, ...eat].map(([m, x]) => `<a href="${url("ort", x[0])}">${pic(x[0], "", false, KLEIN)}<b>${esc(x[2])}</b><span>${T("walk").replace("{}", five(m))}</span></a>`).join("")}</div></section>` : ""}`;
 };
 AFTER.plan = () => { const D = days_[planDay]; if (D && $("slot")) Karte.show($("slot"), { city, stops: D.S, home: true }); };
 function replan(focus) { // Seite neu aufbauen, ohne nach oben zu springen
@@ -197,6 +197,7 @@ document.addEventListener("submit", e => { if (e.target.id !== "hform") return; 
 document.addEventListener("change", e => { if (e.target.id === "pdate" && e.target.value) { plan.date = e.target.value.replace(/-/g, ""); replan("pdate"); } });
 document.addEventListener("click", e => {
   const b = e.target.closest("button");
+  if (b?.dataset.wohnen) { const k = b.dataset.wohnen, n = C().areas.find(a => a[0] === k)[1]; setHotel({ n: [n, n, n], p: VIERTEL[k].p }); planDay = 0; fresh = true; location.hash = url("plan"); toast(T("hDone")); return; }
   if (!b || route.page !== "plan") return;
   const d = b.dataset;
   if (d.hit) { const x = hits[d.hit]; chosen(x.own ? { n: x.own.n, p: x.p } : { n: x.n, p: x.p }); }

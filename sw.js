@@ -1,8 +1,8 @@
 // Damit die Website auch ohne Internet funktioniert.
 // Seite und Texte: immer zuerst aus dem Netz, sonst die gespeicherte Fassung. Bilder und Karte: zuerst aus dem Speicher.
 // Wenn sich ein vorhandenes Bild oder ein Kartenteil ändert, MEDIA hier und in extras.js hochzählen.
-const SHELL = "reise-seite-5", MEDIA = "reise-bilder-2";
-const FILES = ["./", "style.css", "schrift/schrift.css", "manifest.webmanifest", ...["daten", "neapel", "barcelona", "lage", "wege", "alben", "ausfluege", "ideen", "wissen", "bahn", "aktuell", "bildnachweise", "karte", "quiz", "app", "start", "extras"].map(f => f + ".js"),
+const SHELL = "reise-seite-6", MEDIA = "reise-bilder-3";
+const FILES = ["./", "style.css", "schrift/schrift.css", "manifest.webmanifest", ...["daten", "neapel", "barcelona", "lage", "wege", "viertel", "alben", "ausfluege", "ideen", "wissen", "bahn", "aktuell", "bildnachweise", "karte", "quiz", "app", "start", "extras"].map(f => f + ".js"),
   "schrift/figtree-latin.woff2", "schrift/figtree-latin-ext.woff2", "schrift/youngserif-latin.woff2", "schrift/youngserif-latin-ext.woff2"];
 
 self.addEventListener("install", e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "no-cache" })))).then(() => self.skipWaiting())));
@@ -19,7 +19,11 @@ async function fromNet(req) {
 async function fromStore(req) {
   const store = await caches.open(MEDIA), saved = await store.match(req);
   if (saved) return saved;
-  const r = await fetch(req);
+  const gross = req.url.replace("/klein/", "/bilder/"), klein = req.url.replace("/bilder/", "/klein/");
+  const big = gross !== req.url && await store.match(gross); // Stadt ist gespeichert: das große Foto reicht
+  if (big) return big;
+  let r;
+  try { r = await fetch(req); } catch (e) { const other = await store.match(klein); if (other) return other; throw e; }
   if (r.status === 200) store.put(req, r.clone()).catch(() => {});
   return r;
 }
@@ -27,5 +31,5 @@ self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin || !u.href.startsWith(self.registration.scope) || e.request.headers.has("range")) return;
   if (/\/album-\d+\.json$/.test(u.pathname)) return; // große Fotoalben nicht dauerhaft speichern
-  e.respondWith(/\/(bilder|karte|maplibre|start)\//.test(u.pathname) ? fromStore(e.request) : fromNet(e.request));
+  e.respondWith(/\/(bilder|klein|karte|maplibre|start)\//.test(u.pathname) ? fromStore(e.request) : fromNet(e.request));
 });

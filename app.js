@@ -35,7 +35,10 @@ const ICON = { flag: '<path d="M6 3h12v18l-6-4.500L6 21z"/>', back: '<path d="M1
 // Einträge ohne Foto bekommen eine ruhige Farbfläche mit Symbol
 const LAND = '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#0b5f7d" d="M0 0h400v300H0z"/><circle cx="292" cy="92" r="34" fill="#ffd94a"/><path fill="#07435a" d="M0 206c60-8 92-34 124-74 10-12 20-12 30-4 8 6 14 4 22-4 10-10 22-8 32 6 34 48 82 70 192 78v92H0z"/><path fill="#0e7396" d="M0 218c50-12 90 10 140 0s90-10 140 0 80 8 120-2v84H0z"/><path fill="#1588ae" d="M0 252c50-12 90 10 140 0s90-10 140 0 80 8 120-2v50H0z"/></svg>';
 const DISH = '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#0b5f7d" d="M0 0h400v300H0z"/><circle cx="200" cy="150" r="92" fill="#fff"/><circle cx="200" cy="150" r="62" fill="none" stroke="#d5e3e8" stroke-width="4"/><path fill="none" stroke="#ffd94a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M66 72v52a16 16 0 0 0 32 0V72M82 72v156M334 228V72c-22 12-30 44-30 84h30"/></svg>';
-const pic = (k, alt, eager) => NOPHOTO.includes(k) ? `<span class="nopic"${alt ? ` role="img" aria-label="${esc(alt)}"` : ""}>${C().food.some(f => f[0] === k) || place(k)?.[1].includes("lokal") ? DISH : LAND}</span>` : `<img src="bilder/${k}.jpg" alt="${esc(alt)}"${eager ? "" : ' loading="lazy"'} decoding="async">`;
+// 560w statt 480w: Handys mit feinem Bildschirm nehmen so in Listen das kleine Foto und sparen Daten
+const FOKUS = { sansevero: "12% 60%" }, KLEIN = "(max-width:700px) 45vw, 220px"; // Bildausschnitt, wenn die Mitte nicht passt
+// w: Breite im Layout. Der Browser nimmt damit das kleine oder das große Foto
+const pic = (k, alt, eager, w = "(max-width:700px) 92vw, 420px") => NOPHOTO.includes(k) ? `<span class="nopic"${alt ? ` role="img" aria-label="${esc(alt)}"` : ""}>${C().food.some(f => f[0] === k) || place(k)?.[1].includes("lokal") ? DISH : LAND}</span>` : `<img src="bilder/${k}.jpg" srcset="klein/${k}.jpg 560w, bilder/${k}.jpg 900w" sizes="${eager ? w : "auto, " + w}" alt="${esc(alt)}"${eager ? "" : ' loading="lazy"'} decoding="async"${FOKUS[k] ? ` style="object-position:${FOKUS[k]}"` : ""}>`;
 const dateText = s => new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", year: "numeric" }).format(new Date(s + "T12:00"));
 const notice = k => gilt(AKTUELL[k]) ? `<div class="hinweis${shut(k) ? " zu_" : ""}"><b>${T(shut(k) ? "zu" : "hint")}</b><p>${esc(t(AKTUELL[k].x))}</p><small>${T("stand").replace("{}", dateText(STAND))}</small></div>` : "";
 function notices() { // Übersicht auf der Startseite: gleiche Hinweise nur einmal
@@ -46,7 +49,7 @@ function notices() { // Übersicht auf der Startseite: gleiche Hinweise nur einm
   const a = k => place(k) ? `<a href="${url("ort", k)}">${esc(place(k)[2])}</a>` : `<a href="${url("ausflug", k)}">${t(trip(k)[1])}</a>`;
   return `<details class="jetzt"><summary><b>${T("nNow").replace("{}", G.size)}</b><span>${T("pNow")}</span></summary><ul>${[...G].map(([x, L]) => `<li>${L.length ? `<b>${L.map(a).join(", ")}</b> ` : ""}${esc(t(x))}</li>`).join("")}</ul><small>${T("stand").replace("{}", dateText(STAND))}</small></details>`;
 }
-const thumbs = k => { const n = PHOTOS[k] || 1; return n > 1 ? `<div class="thumbs" role="group" aria-label="${T("hGallery")}">${[...Array(n)].map((_, i) => { const f = i ? k + "-" + (i + 1) : k; return `<button data-pic="${f}" aria-pressed="${!i}" aria-label="${T("photo")} ${i + 1}">${i ? `<img data-alb="${f}" alt="">` : pic(f, "", true)}</button>`; }).join("")}</div>` : ""; };
+const thumbs = k => { const n = PHOTOS[k] || 1; return n > 1 ? `<div class="thumbs" role="group" aria-label="${T("hGallery")}">${[...Array(n)].map((_, i) => { const f = i ? k + "-" + (i + 1) : k; return `<button data-pic="${f}" aria-pressed="${!i}" aria-label="${T("photo")} ${i + 1}">${i ? `<img data-alb="${f}" alt="">` : pic(f, "", true, "84px")}</button>`; }).join("")}</div>` : ""; };
 const transit = n => "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=" + encodeURIComponent(n[0] + (city === "neapel" ? ", Campania" : ", Catalunya"));
 const price = p => p === null ? "" : p === 0 ? T("free") : p === "var" ? T("varies") : T("about").replace("{}", num(p % 1 ? p.toFixed(2) : p));
 const dur = h => T("hours").replace("{}", num(h));
@@ -89,13 +92,13 @@ const routeUrl = L => L.length ? "https://www.google.com/maps/dir/?api=1&travelm
 // Bausteine
 const ext = (href, text, cls = "btn line") => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${text}</a>`;
 const head = (h, p, id = "") => `<div class="head"><h1 ${id}>${h}</h1>${p ? `<p>${p}</p>` : ""}</div>`;
-const card = p => `<article class="card"><figure>${pic(p[0], p[2])}${shut(p[0]) ? `<small class="secret dicht">${T("zu")}</small>` : p[1].includes("streng") ? `<small class="secret">${T("secret")}</small>` : ""}</figure><div class="body"><h3><a href="${url("ort", p[0])}">${esc(p[2])}</a></h3><p>${esc(t(p[10]))}</p><div class="meta">${sort === 5 && here ? `<span><b>${distText(p[0])}</b></span>` : ""}<span>${dur(p[7])}</span><span>${closedToday(p) ? `<em class="zu">${T("today")}</em>` : price(p[8])}</span>${pickBtn(p[0], p[2])}</div></div></article>`;
+const card = p => `<article class="card"><figure>${pic(p[0], p[2], false, "(max-width:700px) 120px, 420px")}${shut(p[0]) ? `<small class="secret dicht">${T("zu")}</small>` : p[1].includes("streng") ? `<small class="secret">${T("secret")}</small>` : ""}</figure><div class="body"><h3><a href="${url("ort", p[0])}">${esc(p[2])}</a></h3><p>${esc(t(p[10]))}</p><div class="meta">${sort === 5 && here ? `<span><b>${distText(p[0])}</b></span>` : ""}<span>${dur(p[7])}</span><span>${closedToday(p) ? `<em class="zu">${T("today")}</em>` : price(p[8])}</span>${pickBtn(p[0], p[2])}</div></div></article>`;
 const tourKm = k => WEGE[k].m.reduce((a, b) => a + b, 0) / 1000;
 const tourStat = k => T("tourStat").replace("{}", num(tourKm(k).toFixed(1))).replace("{}", mins(tourKm(k)));
-const tourCard = ([k, n, x, L]) => { const S = L.split(" "), F = S.filter(s => !NOPHOTO.includes(s)); return `<article class="tour"><figure>${F.slice(0, 3).map(s => pic(s, "")).join("")}</figure><h3><a href="#${city}-tour-${k}">${t(n)}</a></h3><p class="stat">${T("stops").replace("{}", S.length)}, ${tourStat(k)}</p><p>${t(x)}</p></article>`; };
+const tourCard = ([k, n, x, L]) => { const S = L.split(" "), F = S.filter(s => !NOPHOTO.includes(s)); return `<article class="tour"><figure>${F.slice(0, 3).map((s, i) => pic(s, "", false, i ? "120px" : "(max-width:700px) 62vw, 280px")).join("")}</figure><h3><a href="#${city}-tour-${k}">${t(n)}</a></h3><p class="stat">${T("stops").replace("{}", S.length)}, ${tourStat(k)}</p><p>${t(x)}</p></article>`; };
 const offen = L => L.split(" ").filter(k => !shut(k));
-const ideaCard = ([k, n, x, L]) => { const S = offen(L), F = S.filter(s => !NOPHOTO.includes(s)); return `<article class="tour"><figure>${F.slice(0, 3).map(s => pic(s, "")).join("")}</figure><h3><a href="#${city}-idee-${k}">${t(n)}</a></h3><p>${t(x)}</p></article>`; };
-const tile = ([k, n, , x, a, b]) => `<a class="tile" href="${url(k)}">${pic(city === "neapel" ? a : b, "")}<span><b>${t(n)}</b>${t(x)}</span></a>`;
+const ideaCard = ([k, n, x, L]) => { const S = offen(L), F = S.filter(s => !NOPHOTO.includes(s)); return `<article class="tour"><figure>${F.slice(0, 3).map((s, i) => pic(s, "", false, i ? "120px" : "(max-width:700px) 62vw, 280px")).join("")}</figure><h3><a href="#${city}-idee-${k}">${t(n)}</a></h3><p>${t(x)}</p></article>`; };
+const tile = ([k, n, , x, a, b]) => `<a class="tile" href="${url(k)}">${pic(city === "neapel" ? a : b, "", false, "120px")}<span><b>${t(n)}</b>${t(x)}</span></a>`;
 
 // ---------- Seiten ----------
 const under = () => { // Startseite: Katakomben als eigener Abschnitt
@@ -111,7 +114,7 @@ const PAGES = {
     <form class="find" id="find" role="search"><input type="search" id="findq" autocomplete="off" placeholder="${T("findAll")}" aria-label="${T("search")}"><button class="btn">${T("find")}</button></form>
     <section class="facts">${c.facts.map(([a, b]) => `<div><b>${t(a)}</b><span>${t(b)}</span></div>`).join("")}</section>
     <section class="teaser"><div><h2>${hotel() ? T("fromX").replace("{}", esc(baseName())) : T("hStartTeaser")}</h2><p>${T(hotel() ? "pStartSet" : "pStartTeaser")}</p></div><a class="btn" href="${url("plan")}">${T(hotel() ? "bPlanGo" : "bStart")}</a></section>${notices()}
-    <section class="band"><div class="head"><h2>${T("hTop")}</h2><p>${T("pTop")}</p></div><div class="top8">${c.top.map(place).map(p => `<a class="big" href="${url("ort", p[0])}">${pic(p[0], "")}<span><b>${esc(p[2])}</b>${[dur(p[7]), price(p[8])].filter(Boolean).join(", ")}</span></a>`).join("")}</div></section>
+    <section class="band"><div class="head"><h2>${T("hTop")}</h2><p>${T("pTop")}</p></div><div class="top8">${c.top.map(place).map(p => `<a class="big" href="${url("ort", p[0])}">${pic(p[0], "", false, "(max-width:700px) 45vw, 300px")}<span><b>${esc(p[2])}</b>${[dur(p[7]), price(p[8])].filter(Boolean).join(", ")}</span></a>`).join("")}</div></section>
     ${under()}
     <section class="band mood"><div class="head"><h2>${T("hMood")}</h2><p>${T("pIdeen")}</p></div><p class="pills">${IDEEN[city].map(([k, n]) => `<a href="#${city}-idee-${k}">${t(n)}</a>`).join("")}</p></section>
     <section class="band soft"><div class="head"><h2>${T("hMore")}</h2></div><div class="tiles">${NAV.filter(n => n[3] && !["ideen", "plan"].includes(n[0])).map(tile).join("")}</div></section>
@@ -138,26 +141,26 @@ const PAGES = {
     const near = C().places.filter(x => x[0] !== k).sort((a, b) => km(k, a[0]) - km(k, b[0])).slice(0, 6), tours = C().touren.filter(x => x[3].split(" ").includes(k));
     const pn = (j, cls, label) => L[j] ? `<a class="${cls}" href="${url("ort", L[j])}"><small>${T(label)}</small><b>${esc(place(L[j])[2])}</b></a>` : "<span></span>";
     return `<article class="ort"><nav class="crumb"><button id="back">${svg(ICON.back)}${T("back")}</button><a href="${url("sehen")}">${t(r[1])}</a></nav>
-    <div class="ortgrid"><div class="gal"><figure class="gbig">${pic(k, p[2], true)}${SYMBOL.includes(k) ? `<small class="sym">${T("symbol")}</small>` : ""}</figure>${thumbs(k)}</div>
+    <div class="ortgrid"><div class="gal"><figure class="gbig">${pic(k, p[2], true, "(max-width:1020px) 100vw, 700px")}${SYMBOL.includes(k) ? `<small class="sym">${T("symbol")}</small>` : ""}</figure>${thumbs(k)}</div>
     <div class="otext"><h1>${esc(p[2])}</h1><p class="tags">${p[1].split(" ").map(x => CATS.find(c => c[0] === x)).filter(Boolean).map(c => `<a href="${url("sehen")}-${c[0]}">${t(c[1])}</a>`).join("")}</p><p class="lead">${esc(t(p[10]))}</p>${closedToday(p) && !shut(k) ? `<p class="zu">${T("today")}</p>` : ""}${notice(k)}
     <div class="dact"><a class="btn" href="${routeUrl([k])}" target="_blank" rel="noopener">${T("goThere")}</a>${pickBtn(k, p[2])}${shareBtn(url("ort", k), p[2])}${p[9] ? ext(p[9], T("site")) : ""}</div>
     <dl>${rows.filter(r => r[1]).map(([a, b]) => `<div><dt>${T(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
-    <div class="tipbox"><b>${T("tip")}</b><p>${esc(t(p[11]))}</p></div>${WISSEN[k] ? `<div class="know"><b>${T("know")}</b><p>${esc(t(WISSEN[k]))}</p></div>` : ""}</div></div>
+    </div><div class="onote"><div class="tipbox"><b>${T("tip")}</b><p>${esc(t(p[11]))}</p></div>${WISSEN[k] ? `<div class="know"><b>${T("know")}</b><p>${esc(t(WISSEN[k]))}</p></div>` : ""}</div></div>
     <div class="duo">${wayHtml(k, stop(k))}
     <section class="omap"><div class="minimap" id="slot"></div><a class="btn line" href="${url("karte", k)}">${svg(ICON.map)}${T("bigMap")}</a></section></div>
     ${tours.length ? `<section class="osec"><h2>${T("inTour")}</h2><div class="tours">${tours.map(tourCard).join("")}</div></section>` : ""}
-    <section class="osec"><h2>${T("near")}</h2><div class="near">${near.map(x => `<a href="${url("ort", x[0])}">${pic(x[0], "")}<b>${esc(x[2])}</b><span>${T("walk").replace("{}", mins(km(k, x[0])))}</span></a>`).join("")}</div></section>
+    <section class="osec"><h2>${T("near")}</h2><div class="near">${near.map(x => `<a href="${url("ort", x[0])}">${pic(x[0], "", false, KLEIN)}<b>${esc(x[2])}</b><span>${T("walk").replace("{}", mins(km(k, x[0])))}</span></a>`).join("")}</div></section>
     <nav class="pn">${pn(i - 1, "pv", "prev")}${pn(i + 1, "nx", "nextP")}</nav></article>`;
   },
   ausflug(k) {
     const L = C().trips, i = L.findIndex(x => x[0] === k), [, n, g, x] = L[i], [top, tip] = AUSFLUG[k], near = L.filter(y => y[0] !== k).sort((a, b) => km(k, a[0]) - km(k, b[0])).slice(0, 4);
     const pn = (y, cls, label) => y ? `<a class="${cls}" href="${url("ausflug", y[0])}"><small>${T(label)}</small><b>${t(y[1])}</b></a>` : "<span></span>";
     return `<article class="ort"><nav class="crumb"><button id="back">${svg(ICON.back)}${T("back")}</button><a href="${url("ausfluege")}">${T("hTrips")}</a></nav>
-    <div class="ortgrid"><div class="gal"><figure class="gbig">${pic(k, t(n), true)}</figure>${thumbs(k)}</div>
+    <div class="ortgrid"><div class="gal"><figure class="gbig">${pic(k, t(n), true, "(max-width:1020px) 100vw, 700px")}</figure>${thumbs(k)}</div>
     <div class="otext"><h1>${t(n)}</h1><p class="lead">${t(x)}</p>${notice(k)}
     <div class="dact"><a class="btn" href="${esc(transit(n))}" target="_blank" rel="noopener">${T("transit")}</a>${shareBtn(url("ausflug", k), t(n))}</div>
     <dl><div><dt>${T("way")}</dt><dd>${t(g)}</dd></div><div><dt>${T("best")}</dt><dd>${t(top)}</dd></div></dl>
-    <div class="tipbox"><b>${T("tip")}</b><p>${t(tip)}</p></div></div></div>
+    </div><div class="onote"><div class="tipbox"><b>${T("tip")}</b><p>${t(tip)}</p></div></div></div>
     <section class="omap"><div class="minimap" id="slot"></div><a class="btn line" href="${url("karte", "ausfluege")}">${svg(ICON.map)}${T("bigMap")}</a></section>
     <section class="osec"><h2>${T("moreTrips")}</h2><div class="near">${near.map(y => `<a href="${url("ausflug", y[0])}">${pic(y[0], "")}<b>${t(y[1])}</b><span>${t(y[2])}</span></a>`).join("")}</div></section>
     <nav class="pn">${pn(L[i - 1], "pv", "prevT")}${pn(L[i + 1], "nx", "nextT")}</nav></article>`;
@@ -179,13 +182,16 @@ const PAGES = {
     const { q: [, n, x, L], rev } = toursNear().find(z => z.q[0] === k), S = L.split(" "), m = [...WEGE[k].m]; if (rev) { S.reverse(); m.reverse(); } // am näheren Ende beginnen
     return `<section class="band tpage"><nav class="crumb"><button id="back">${svg(ICON.back)}${T("back")}</button><a href="${url("touren")}">${T("hTours")}</a></nav>${head(t(n), t(x))}
     <div class="tact"><p class="stat">${T("stops").replace("{}", S.length)}, ${tourStat(k)}</p><a class="btn" href="${routeUrl(S)}" target="_blank" rel="noopener">${T("route")}</a><button class="btn line" data-saveall="${S.join(" ")}">${T("rSave")}</button><a class="btn line" href="#${city}-karte-tour-${k}">${T("bigMap")}</a>${shareBtn(`#${city}-tour-${k}`, t(n))}</div><p class="tstart">${T("tStart").replace("{}", esc(baseName())).replace("{}", wayText(S[0]))} <a href="${url("plan")}">${T(hotel() ? "wChange" : "wSet")}</a></p>
-    <div class="tgrid"><div class="minimap tall" id="slot"></div><div><h2 class="h3">${T("hStops")}</h2><ol class="stops">${S.map((s, i) => { const p = place(s); return `${i ? `<li class="legs">${T("walk").replace("{}", mins(m[i - 1] / 1000))}</li>` : ""}<li><i>${i + 1}</i>${pic(s, "")}<div><a href="${url("ort", s)}"><b>${esc(p[2])}</b></a><span>${[dur(p[7]), price(p[8])].filter(Boolean).join(", ")}</span></div></li>`; }).join("")}</ol></div></div></section>`;
+    <div class="tgrid"><div class="minimap tall" id="slot"></div><div><h2 class="h3">${T("hStops")}</h2><ol class="stops">${S.map((s, i) => { const p = place(s); return `${i ? `<li class="legs">${T("walk").replace("{}", mins(m[i - 1] / 1000))}</li>` : ""}<li><i>${i + 1}</i>${pic(s, "", false, "80px")}<div><a href="${url("ort", s)}"><b>${esc(p[2])}</b></a><span>${[dur(p[7]), price(p[8])].filter(Boolean).join(", ")}</span></div></li>`; }).join("")}</ol></div></div></section>`;
   },
   ausfluege() {
     return `<section class="band blue"><div class="thead"><div>${head(T("hTrips"), T("pTrips"))}<a class="btn ghost" href="#${city}-karte-ausfluege">${T("bigMap")}</a></div><div class="minimap" id="slot"></div></div><div class="trips">${C().trips.map(([k, n, g, x]) => `<article class="trip"><a class="tfoto" href="${url("ausflug", k)}" tabindex="-1" aria-hidden="true">${pic(k, "")}</a><div><h2 class="h3"><a href="${url("ausflug", k)}">${t(n)}</a></h2><p class="go">${t(g)}</p><p>${t(x)}</p><p><a href="${url("ausflug", k)}">${T("details")}</a> ${ext(transit(n), T("transit"), "")}</p></div></article>`).join("")}</div></section>`;
   },
   quiz() { return `<section class="band soft">${head(T("hIdeas"), T("pIdeas"))}<div class="rnum mode" id="mode" role="group"></div><div id="quizbox"></div></section>`; },
-  viertel() { return `<section class="band">${head(T("hAreas"), T("pAreas"))}<div class="areas">${C().areas.map(([k, n, x]) => `<article class="area">${pic(k, "")}<div><h2 class="h3">${n}</h2><p>${t(x)}</p></div></article>`).join("")}</div></section>`; },
+  viertel(k) {
+    if (k) return viertelSeite(k);
+    return `<section class="band">${head(T("hAreas"), T("pAreas"))}<div class="areas">${C().areas.map(([k, n, x]) => `<article class="area">${pic(k, "")}<div><h2 class="h3"><a href="${url("viertel", k)}">${n}</a></h2><p>${t(x)}</p></div></article>`).join("")}</div></section>`;
+  },
   feste() {
     const now = new Date().getMonth() + 1, F = C().feste.map((f, i) => [f, (f[0] - now + 12) % 12, i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(x => x[0]);
     return `<section class="band">${head(T("hFeste"), T("pFeste"))}<div class="feste">${F.map(([, n, w, x, k], i) => `<article class="${i ? "" : "first"}"><figure>${pic(k, "")}</figure><div>${i ? "" : `<small>${T("next")}</small>`}<p class="when">${t(w)}</p><h2 class="h3">${t(n)}</h2><p>${t(x)}</p>${place(k) ? `<p><a href="${url("ort", k)}">${esc(place(k)[2])}</a></p>` : ""}</div></article>`).join("")}</div></section>`;
@@ -202,7 +208,7 @@ const PAGES = {
     if (!L.length) return `<section class="band">${head(T("hSaved"), T("savedNone"))}<a class="btn" href="${url("sehen")}">${T("ctaA")}</a></section>`;
     const way = length(L);
     return `<section class="band tpage">${head(T("hSaved"), T("pSaved"))}<div class="tact"><p class="stat">${L.length === 1 ? T("one") : T("many").replace("{}", L.length)}${L.length > 1 ? ". " + T("total").replace("{}", num(way.toFixed(1))).replace("{}", mins(way)) : ""}</p>${parts.map((P, i) => `<a class="btn" href="${routeUrl(P)}" target="_blank" rel="noopener">${parts.length > 1 ? T("part").replace("{}", i + 1) : T("route")}</a>`).join("")}${shareBtn(listHash(L), T("listTitle").replace("{}", t(C().name)), T("shareList"))}<button class="btn line" id="clear">${T("clear")}</button></div>${parts.length > 1 ? `<p class="note">${T("partNote")}</p>` : ""}
-    <div class="tgrid"><div class="minimap tall" id="slot"></div><ol class="stops">${L.map((s, i) => { const p = place(s); return `${i ? `<li class="legs">${T("walk").replace("{}", mins(km(L[i - 1], s)))}</li>` : ""}<li><i>${i + 1}</i>${pic(s, "")}<div><a href="${url("ort", s)}"><b>${esc(p[2])}</b></a><span>${[dur(p[7]), price(p[8])].filter(Boolean).join(", ")}</span></div><button class="rm" data-rm="${s}" aria-label="${T("remove")}: ${esc(p[2])}">${svg(ICON.x)}</button></li>`; }).join("")}</ol></div></section>`;
+    <div class="tgrid"><div class="minimap tall" id="slot"></div><ol class="stops">${L.map((s, i) => { const p = place(s); return `${i ? `<li class="legs">${T("walk").replace("{}", mins(km(L[i - 1], s)))}</li>` : ""}<li><i>${i + 1}</i>${pic(s, "", false, "80px")}<div><a href="${url("ort", s)}"><b>${esc(p[2])}</b></a><span>${[dur(p[7]), price(p[8])].filter(Boolean).join(", ")}</span></div><button class="rm" data-rm="${s}" aria-label="${T("remove")}: ${esc(p[2])}">${svg(ICON.x)}</button></li>`; }).join("")}</ol></div></section>`;
   },
   liste(arg) { // von jemandem geteilte Liste
     const S = sharedList(arg), way = length(S);
@@ -225,7 +231,26 @@ function album(k) {
     .catch(e => { delete alben[i]; throw e; });
 }
 const gallery = k => album(k).then(a => { for (const x of document.querySelectorAll("[data-alb]")) if (a[x.dataset.alb]) x.src = a[x.dataset.alb]; }).catch(() => { const g = document.querySelector(".thumbs"); if (g && route.arg === k) g.hidden = true; });
+// Alle Orte eines Viertels: was etwa eine Viertelstunde zu Fuß um die Mitte liegt
+const rund = (k, lokal) => C().places.filter(p => !shut(p[0]) && p[1].includes("lokal") === lokal).map(p => [mins(km(k, p[0])), p]).sort((a, b) => a[0] - b[0]).filter((x, i) => x[0] <= 16 || (i < (lokal ? 2 : 8) && x[0] <= 40));
+function viertelSeite(k) {
+  const L = C().areas, i = L.findIndex(a => a[0] === k), [, n, x] = L[i], V = VIERTEL[k], sehen = rund(k, false), essen = rund(k, true).slice(0, 4);
+  const wichtig = z => z[0] <= 12 && C().top.includes(z[1][0]), top = [...sehen].sort((a, b) => wichtig(b) - wichtig(a)).slice(0, 8), touren = C().touren.map(q => [Math.min(...q[3].split(" ").map(s => mins(km(k, s)))), q]).filter(z => z[0] <= 8).sort((a, b) => a[0] - b[0]).slice(0, 3);
+  const halt = net().N.map(z => [foot(V.p, z.p), z.s]).sort((a, b) => a[0] - b[0])[0];
+  const row = R => `<div class="near vier">${R.map(([m, p]) => `<a href="${url("ort", p[0])}">${pic(p[0], "", false, "(max-width:700px) 45vw, 220px")}<b>${esc(p[2])}</b><span>${T("walk").replace("{}", m)}</span></a>`).join("")}</div>`;
+  const pn = (a, cls, label) => a ? `<a class="${cls}" href="${url("viertel", a[0])}"><small>${T(label)}</small><b>${a[1]}</b></a>` : "<span></span>";
+  return `<article class="ort"><nav class="crumb"><button id="back">${svg(ICON.back)}${T("back")}</button><a href="${url("viertel")}">${T("hAreas")}</a></nav>
+    <div class="ortgrid"><div class="gal"><figure class="gbig">${pic(k, n, true, "(max-width:1020px) 100vw, 700px")}</figure></div>
+    <div class="otext"><h1>${n}</h1><p class="lead">${t(x)}</p><dl class="vdl">${TEXT.vRows.map((r, j) => `<div><dt>${t(r)}</dt><dd>${t(V.x[j])}</dd></div>`).join("")}<div><dt>${T("stop")}</dt><dd>${esc(halt[1])}, ${T("walk").replace("{}", Math.max(5, Math.round(halt[0] / 5) * 5))}</dd></div></dl>
+    <div class="dact"><button class="btn" data-wohnen="${k}">${T("vHere")}</button>${shareBtn(url("viertel", k), n)}</div><p class="note">${T("vHereP")}</p></div></div>
+    <section class="osec"><h2>${T("vSee")}</h2>${row(top)}</section>
+    ${essen.length ? `<section class="osec"><h2>${T("vEat")}</h2>${row(essen)}</section>` : ""}
+    <section class="omap osec"><h2>${T("vMap").replace("{}", sehen.length)}</h2><div class="minimap" id="slot"></div></section>
+    ${touren.length ? `<section class="osec"><h2>${T("vWalks")}</h2><div class="tours">${touren.map(z => tourCard(z[1])).join("")}</div></section>` : ""}
+    <nav class="pn">${pn(L[i - 1], "pv", "vPrev")}${pn(L[i + 1], "nx", "vNext")}</nav></article>`;
+}
 const AFTER = {
+  viertel(k) { if (k) Karte.show($("slot"), { city, points: [...rund(k, false), ...rund(k, true)].map(z => z[1][0]) }); },
   ausflug(k) { gallery(k); Karte.show($("slot"), { city, points: C().trips.map(x => x[0]), sel: k, center: k, zoom: 10 }); },
   sehen: places,
   idee(k) { Karte.show($("slot"), { city, points: offen(IDEEN[city].find(x => x[0] === k)[3]) }); },
@@ -303,7 +328,7 @@ function pick(k) { km_.sel = k; Karte.update({ sel: k }); cardView(); listView()
 const trip = k => C().trips.find(x => x[0] === k);
 function listView() { // Liste neben der Karte (PC)
   if (route.page !== "karte") return;
-  const M = km_.mode, row = (k, i) => { const p = place(k), n = p ? p[2] : t(trip(k)[1]); return `<button class="krow" data-k="${k}" aria-pressed="${k === km_.sel}">${pic(k, "")}<span><b>${i ? i + ". " : ""}${esc(n)}</b><small>${p ? [dur(p[7]), price(p[8])].filter(Boolean).join(", ") : t(trip(k)[2])}</small></span></button>`; };
+  const M = km_.mode, row = (k, i) => { const p = place(k), n = p ? p[2] : t(trip(k)[1]); return `<button class="krow" data-k="${k}" aria-pressed="${k === km_.sel}">${pic(k, "", false, "80px")}<span><b>${i ? i + ". " : ""}${esc(n)}</b><small>${p ? [dur(p[7]), price(p[8])].filter(Boolean).join(", ") : t(trip(k)[2])}</small></span></button>`; };
   let L, text;
   if (M === 0) {
     const c = Karte.center(), d = k => c ? Math.hypot(GEO[k][0] - c[0], (GEO[k][1] - c[1]) * .75) : 0;
@@ -354,6 +379,7 @@ function parse() {
   if (!(c in CITIES)) return { city, page: "start", arg: "" };
   if (p === "ort") { const k = c === "barcelona" ? "b-" + arg : arg; return CITIES[c].places.some(x => x[0] === k) ? { city: c, page: "ort", arg: k } : { city: c, page: "sehen", arg: "" }; }
   if (p === "ausflug") { const k = c === "barcelona" ? "b-" + arg : arg; return CITIES[c].trips.some(x => x[0] === k) ? { city: c, page: "ausflug", arg: k } : { city: c, page: "ausfluege", arg: "" }; }
+  if (p === "viertel" && arg) { const k = c === "barcelona" ? "b-" + arg : arg; return { city: c, page: "viertel", arg: VIERTEL[k] && CITIES[c].areas.some(x => x[0] === k) ? k : "" }; }
   if (p === "tour") return CITIES[c].touren.some(x => x[0] === arg) ? { city: c, page: "tour", arg } : { city: c, page: "touren", arg: "" };
   if (p === "idee") return IDEEN[c].some(x => x[0] === arg) ? { city: c, page: "idee", arg } : { city: c, page: "ideen", arg: "" };
   return { city: c, page: p in PAGES ? p : "start", arg: p in PAGES ? arg : "" };
@@ -366,7 +392,7 @@ function page(stay) {
   document.body.dataset.page = route.page;
   $("page").innerHTML = PAGES[route.page](route.arg);
   AFTER[route.page]?.(route.arg);
-  const n = NAV.find(n => n[0] === route.page), title = { ort: () => place(route.arg)[2], ausflug: () => t(trip(route.arg)[1]), tour: () => t(C().touren.find(q => q[0] === route.arg)[1]), idee: () => t(IDEEN[city].find(q => q[0] === route.arg)[1]), merkliste: () => T("hSaved"), liste: () => T("listTitle").replace("{}", t(C().name)), bilder: () => T("credits"), mehr: () => T("menu") }[route.page]?.() || (route.page === "start" ? "" : t(n[1]));
+  const n = NAV.find(n => n[0] === route.page), title = { ort: () => place(route.arg)[2], viertel: () => route.arg ? C().areas.find(a => a[0] === route.arg)[1] : T("hAreas"), ausflug: () => t(trip(route.arg)[1]), tour: () => t(C().touren.find(q => q[0] === route.arg)[1]), idee: () => t(IDEEN[city].find(q => q[0] === route.arg)[1]), merkliste: () => T("hSaved"), liste: () => T("listTitle").replace("{}", t(C().name)), bilder: () => T("credits"), mehr: () => T("menu") }[route.page]?.() || (route.page === "start" ? "" : t(n[1]));
   document.title = title ? `${title}, ${t(C().name)}` : t(C().title);
   if (stay) scrollTo({ top: y, behavior: "instant" });
   frame();
@@ -415,7 +441,7 @@ document.addEventListener("click", e => {
   else if (d.saveall) setPicked([...new Set([...picked[city], ...d.saveall.split(" ")])]);
   else if (d.rm) setPicked(picked[city].filter(x => x !== d.rm));
   else if (b.id === "clear") setPicked([]);
-  else if (b.id === "back") { if (scrolls.size) history.back(); else { fresh = true; location.hash = url({ tour: "touren", ausflug: "ausfluege" }[route.page] || "sehen"); } }
+  else if (b.id === "back") { if (scrolls.size) history.back(); else { fresh = true; location.hash = url({ tour: "touren", ausflug: "ausfluege", viertel: "viertel" }[route.page] || "sehen"); } }
   else if (d.jump) $(d.jump).scrollIntoView();
   else if (d.more) {
     const k = d.more, was = open_.has(k);
@@ -430,7 +456,7 @@ document.addEventListener("click", e => {
   } else if (d.pic) { // weitere Bilder eines Ortes
     const src = b.querySelector("img").getAttribute("src");
     if (!src) return; // Album lädt noch
-    document.querySelector(".gbig img").src = src;
+    const g = document.querySelector(".gbig img"); g.removeAttribute("srcset"); g.style.objectPosition = ""; g.src = src;
     for (const x of document.querySelectorAll("[data-pic]")) x.setAttribute("aria-pressed", x === b);
   } else if (d.km) { km_ = { ...km_, mode: +d.km, sel: null }; mapView(); }
   else if (d.kc) {

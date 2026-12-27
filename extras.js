@@ -43,7 +43,7 @@ const asApp = () => matchMedia("(display-mode:standalone)").matches || navigator
 const ios = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
 // Eine Stadt mit Bildern und Karte auf dem Gerät speichern
-const MEDIA = "reise-bilder-2"; // gleicher Name wie in sw.js
+const MEDIA = "reise-bilder-3"; // gleicher Name wie in sw.js
 const MB = { neapel: 35, barcelona: 26 };
 const canOffline = "caches" in window && "serviceWorker" in navigator;
 let saving = "";

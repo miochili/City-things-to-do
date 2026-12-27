@@ -74,8 +74,8 @@ function quizHtml() {
   const left = quiz.pools.at(-1), n = left.length, faces = left.filter(k => !NOPHOTO.includes(k)), step = Math.max(1, Math.floor(faces.length / 6));
   if (quiz.duel) return `<div class="qbox duel"><div class="qtop"><span>${T("qDuel")}</span><button id="qback">${T("qBack")}</button></div><h2 id="qtitle" tabindex="-1">${T("qWhich")}</h2><div class="pair">${quiz.duel.slice(0, 2).map(k => `<button data-win="${k}">${pic(k, "", true)}<span><b>${esc(place(k)[2])}</b>${esc(t(place(k)[10]))}</span></button>`).join("")}</div></div>`;
   const i = quiz.ans.length, [q, A] = QUIZ[i];
-  return `<div class="qbox"><div class="qtop"><span>${T("qStep").replace("{}", i + 1).replace("{}", QUIZ.length)}</span>${i ? `<button id="qback">${T("qBack")}</button>` : ""}</div><progress max="${QUIZ.length}" value="${i + 1}" aria-hidden="true"></progress><h2 id="qtitle" tabindex="-1">${t(q)}</h2><div class="qans">${A.map(([k, a, x]) => `<button data-ans="${k}"><b>${t(a)}</b><span>${t(x)}</span></button>`).join("")}</div>
-  <div class="qleft"><p role="status">${T("qLeft").replace("{}", n)}</p><div>${[...Array(Math.min(6, faces.length))].map((_, j) => pic(faces[j * step], "")).join("")}</div></div></div>`;
+  return `<div class="qbox breit"><div class="qtop"><span>${T("qStep").replace("{}", i + 1).replace("{}", QUIZ.length)}</span>${i ? `<button id="qback">${T("qBack")}</button>` : ""}</div><progress max="${QUIZ.length}" value="${i + 1}" aria-hidden="true"></progress><h2 id="qtitle" tabindex="-1">${t(q)}</h2><div class="qans">${A.map(([k, a, x]) => `<button data-ans="${k}"><b>${t(a)}</b><span>${t(x)}</span></button>`).join("")}</div>
+  <div class="qleft"><p role="status">${T("qLeft").replace("{}", n)}</p><div>${[...Array(Math.min(6, faces.length))].map((_, j) => pic(faces[j * step], "", false, "(max-width:700px) 30vw, 220px")).join("")}</div></div></div>`;
 }
 function quizView(focus) {
   quiz ||= newQuiz(0);
