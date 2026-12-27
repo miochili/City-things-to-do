@@ -103,7 +103,7 @@ function findStart(q, L) { // jedes Wort muss vorkommen; sonst ähnlich geschrie
   const top = X => X.sort((a, b) => b[0] - a[0]).slice(0, 8).map(x => x[1]), exakt = A.filter(x => all.every(w => x.f.includes(w)));
   if (exakt.length) return top(exakt.map(x => [score(x), x]));
   const K = all.filter(w => !KLEINWORT.includes(w) && w.length > 2), must = Math.ceil(K.length * .6);
-  return top(A.map(x => { const V = x.f.split(" "), S = K.map(w => Math.max(0, ...V.map(v => aehnlich(w, v)))), n = S.filter(Boolean).length; return [n && n >= must ? S.reduce((a, b) => a + b, 0) - V.length / 40 + (x.h && !/^(via|vico|piazza|corso|carrer|calle|avinguda)/.test(all[0]) ? .1 : 0) : 0, x]; }).filter(x => x[0] > 0));
+  return top(A.map(x => { const V = x.f.split(" "), S = K.map(w => Math.max(0, ...V.map(v => aehnlich(w, v)))), n = S.filter(Boolean).length; return [n && n >= must ? S.reduce((a, b) => a + b, 0) - V.length / 40 + (!x.h === /^(via|vico|piazza|corso|carrer|calle|avinguda)$/.test(words[0]) ? .3 : 0) : 0, x]; }).filter(x => x[0] > 0));
 }
 async function suggest() {
   const q = $("hq")?.value.trim() || "", box = $("hlist");
