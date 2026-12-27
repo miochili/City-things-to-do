@@ -25,6 +25,7 @@ const TEXT = {
   hTips: ["Gut zu wissen","Good to know","Información útil"],
   hClimate: ["Wann ist es am schönsten?","When is the best time?","¿Cuándo es mejor ir?"],
   note: ["Preise und Öffnungszeiten sind Richtwerte (Stand Dezember 2026). Bitte vor dem Besuch auf der offiziellen Website prüfen.","Prices and opening times are a guide (as of December 2026). Please check the official website before you visit.","Los precios y horarios son orientativos (diciembre de 2026). Consulta la web oficial antes de tu visita."],
+  symbol: ["Symbolbild","Illustrative photo","Imagen ilustrativa"],
   credits: ["Bildnachweise","Photo credits","Créditos de las fotos"],
   free: ["Gratis","Free","Gratis"], about: ["ca. {} €","approx. €{}","aprox. {} €"], varies: ["Preis je nach Termin","Price varies by date","Precio según fecha"], hours: ["{} Std.","{} h","{} h"],
   address: ["Adresse","Address","Dirección"], stop: ["Haltestelle","Nearest stop","Parada"], open: ["Zeiten","Opening times","Horario"], time: ["Dauer","Time needed","Duración"], price: ["Eintritt","Entry","Entrada"], tip: ["Tipp","Tip","Consejo"],

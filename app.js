@@ -79,7 +79,7 @@ function detail(k) {
   const n = PHOTOS[k] || 1;
   const open = [p[5] === "immer" ? T("always") : p[5] ? t(p[5]) : p[6] ? "" : T("see"), p[6] ? T("closed").replace("{}", DAYS[LANGS.indexOf(lang)][p[6] - 1]) : ""].filter(Boolean).join(", ");
   const rows = [["address", p[3]], ["stop", p[4] ? t(p[4]) : ""], ["open", open[0].toUpperCase() + open.slice(1)], ["time", dur(p[7])], ["price", price(p[8])]];
-  $("detail").innerHTML = `<div class="dpic">${pic(k, p[2])}<button class="x" id="dclose" aria-label="${T("close")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  $("detail").innerHTML = `<div class="dpic">${pic(k, p[2])}<button class="x" id="dclose" aria-label="${T("close")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>${SYMBOL.includes(k) ? `<small class="sym">${T("symbol")}</small>` : ""}</div>
   ${n > 1 ? `<div class="thumbs" role="group" aria-label="${T("hGallery")}">${[...Array(n)].map((_, i) => { const f = i ? k + "-" + (i + 1) : k; return `<button data-pic="${f}" aria-pressed="${!i}" aria-label="${T("photo")} ${i + 1}">${pic(f, "")}</button>`; }).join("")}</div>` : ""}<div class="dtext"><h2 id="dname">${esc(p[2])}</h2><p>${esc(t(p[10]))}</p>
   <dl>${rows.filter(r => r[1]).map(([a, b]) => `<div><dt>${T(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
   <div class="tipbox"><b>${T("tip")}</b><p>${esc(t(p[11]))}</p></div>
