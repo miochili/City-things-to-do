@@ -13,6 +13,7 @@ const TEXT = {
   rGo: ["Zufällig auswählen","Pick at random","Elegir al azar"], rOne: ["1 Ort","1 place","1 lugar"], rMany: ["{} Orte","{} places","{} lugares"],
   rNone: ["Dafür gibt es hier keinen Ort. Wähle ein anderes Thema oder eine andere Gegend.","No place matches here. Choose another theme or area.","No hay lugares así aquí. Elige otro tema u otra zona."],
   rFew: ["Mehr passende Orte gibt es hier nicht in der Nähe.","There are no more matching places nearby.","No hay más lugares así cerca."],
+  access: ["Zugang","Access","Acceso"], accessY: ["Mit dem Rollstuhl zugänglich (laut OpenStreetMap)","Wheelchair accessible (according to OpenStreetMap)","Accesible en silla de ruedas (según OpenStreetMap)"],
   walk: ["{} Min. zu Fuß","{} min on foot","{} min a pie"], total: ["Insgesamt etwa {} km, {} Min. zu Fuß","About {} km in total, {} min on foot","Unos {} km en total, {} min a pie"],
   rSave: ["Alle merken","Save all","Guardar todos"], rMap: ["Route in Google Maps","Route in Google Maps","Ruta en Google Maps"], goThere: ["Route dorthin","Directions","Cómo llegar"], near: ["In der Nähe","Nearby","Cerca de aquí"],
   sort: ["Sortieren","Sort","Ordenar"], sorts: [["Nach Gegend","By area","Por zona"],["Beliebte zuerst","Popular first","Populares primero"],["Name A bis Z","Name A to Z","Nombre A a Z"],["Günstigste zuerst","Cheapest first","Más baratos primero"],["Kürzester Besuch","Shortest visit","Visita más corta"],["In meiner Nähe","Near me","Cerca de mí"]],
@@ -93,6 +94,8 @@ const NAV = [
   ["essen",["Essen","Food","Comer"],'<path d="M12 21 3.5 6.5C9 3.5 15 3.5 20.5 6.5zM9 9.5h.01M14 9h.01M12 14h.01"/>',["Gerichte und die besten Adressen","Dishes and the best addresses","Platos y las mejores direcciones"],"margherita","b-paella"],
   ["touren",["Touren","Walks","Paseos"],'<circle cx="6" cy="19" r="2.200"/><circle cx="18" cy="5" r="2.200"/><path d="M8.200 19H15a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h6.800"/>',["Spaziergänge mit Weg und Drei-Tage-Plan","Walks with routes and a three-day plan","Paseos con ruta y plan de tres días"],"umberto","b-bisbe"],
   ["regen",["Bei Regen","Rainy days","Con lluvia"],'<path d="M3 13a9 9 0 0 1 18 0zM12 13v5.500a2 2 0 0 0 4 0M12 4V2.500"/>',["Museen, Tunnel, Passagen und Cafés mit Dach","Museums, tunnels, arcades and cafés with a roof","Museos, túneles, galerías y cafés bajo techo"],"gallerie","b-mnac"],
+  ["abend",["Abends","Evenings","De noche"],'<path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500zM17 3v4M15 5h4"/>',["Bars, Livemusik und Sonnenuntergang","Bars, live music and sunset","Bares, música en directo y atardecer"],"plebiscito","b-reial"],
+  ["praktisch",["Praktisch","Practical","Práctico"],'<path d="M4 7h16v13H4zM9 7V4h6v3M4 12h16M12 10.500v3"/>',["Toiletten, Wege ohne Stufen, Kosten, Packliste, Sprache","Toilets, step-free routes, costs, packing, phrases","Baños, rutas sin escalones, gastos, equipaje, frases"],"municipio","b-passeig"],
   ["ausfluege",["Ausflüge","Trips","Excursiones"],'<path d="M3 14h18l-3 6H6zM12 14V3l6 8h-6"/>',["Inseln, Küste, Berge und alte Städte","Islands, coast, mountains and old towns","Islas, costa, montañas y pueblos"],"capri","b-montserrat"],
   ["plan",["Hotel & Plan","Hotel & plan","Hotel y plan"],'<path d="M4 20V9l8-5 8 5v11M4 20h16M9 20v-5h6v5M9 11h.01M15 11h.01"/>',["Hotel eintragen, fertigen Tagesplan bekommen","Enter your hotel, get a ready day plan","Escribe tu hotel y recibe un plan"],"santelmo","b-mila"],
   ["ideen",["Ideen","Ideas","Ideas"],'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.5 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/>',["Listen für Regen, Sonnenuntergang, Kinder und mehr","Lists for rain, sunset, children and more","Listas para lluvia, atardecer, niños y más"],"lungomare","b-bunkers"],
@@ -107,9 +110,9 @@ const HAUPT = ["plan", "sehen", "karte", "essen", "touren", "ausfluege", "quiz"]
 const CATS = [
   ["alle",["Alle","All","Todo"]],["streng",["Kennt fast niemand","Top secret","Casi nadie los conoce"]],["geheim",["Geheimtipps","Hidden gems","Joyas ocultas"]],["kata",["Katakomben und Krypten","Catacombs and crypts","Catacumbas y criptas"]],["gaudi",["Gaudí und Jugendstil","Gaudí and Modernisme","Gaudí y modernismo"]],["kirche",["Kirchen","Churches","Iglesias"]],
   ["kunst",["Museen und Kunst","Museums and art","Museos y arte"]],["burg",["Burgen und Paläste","Castles and palaces","Castillos y palacios"]],
-  ["lokal",["Cafés und Pizzerien","Cafés and pizzerias","Cafés y pizzerías"]],["platz",["Plätze und Märkte","Squares and markets","Plazas y mercados"]],["blick",["Aussicht und Meer","Views and sea","Vistas y mar"]],
+  ["lokal",["Essen und Cafés","Food and cafés","Comida y cafés"]],["veg",["Vegetarisch","Vegetarian","Vegetariano"]],["abend",["Abends","Evenings","De noche"]],["platz",["Plätze und Märkte","Squares and markets","Plazas y mercados"]],["blick",["Aussicht und Meer","Views and sea","Vistas y mar"]],
   ["natur",["Parks und Natur","Parks and nature","Parques y naturaleza"]],["unter",["Unterwelt","Underground","Subterráneo"]],
-  ["familie",["Mit Kindern","With children","Con niños"]],["gratis",["Gratis","Free","Gratis"]],["regen",["Bei Regen","Rainy day","Con lluvia"]]
+  ["familie",["Mit Kindern","With children","Con niños"]],["gratis",["Gratis","Free","Gratis"]],["regen",["Bei Regen","Rainy day","Con lluvia"]],["stufenlos",["Barrierefrei","Accessible","Accesible"]]
 ];
 
 // Alltagswörter für die Suche, je Thema und für einzelne Orte

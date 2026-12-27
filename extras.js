@@ -52,7 +52,7 @@ async function saveCity(c) {
   if (saving) return;
   saving = c;
   const S = CITIES[c], k = c === "neapel" ? "n" : "b", hero = c === "neapel" ? "hero" : "b-hero";
-  const files = [...[...S.places, ...S.food, ...S.trips, ...S.areas].map(x => x[0]).filter(x => !NOPHOTO.includes(x)), hero, hero + "-klein"].map(x => `bilder/${x}.jpg`)
+  const files = [...[...S.places, ...S.food, ...S.trips, ...S.areas].map(x => x[0]).filter(x => !NOPHOTO.includes(x)).map(x => LEIHBILD[x] || x).filter((x, i, L) => L.indexOf(x) === i), hero, hero + "-klein"].map(x => `bilder/${x}.jpg`)
     .concat(KARTENTEILE[k].split(" ").map(x => `karte/${k}-${x}.json`), "maplibre/maplibre-gl.js", "maplibre/maplibre-gl.css", `start/${c}.json`);
   const show = text => { const el = $("offstate"); if (el) el.textContent = text; };
   let done = 0, bad = 0;

@@ -40,7 +40,8 @@ const DISH = '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" ar
 // 560w statt 480w: Handys mit feinem Bildschirm nehmen so in Listen das kleine Foto und sparen Daten
 const FOKUS = { sansevero: "12% 60%", aram: "50% 75%" }, KLEIN = "(max-width:700px) 45vw, 220px"; // Bildausschnitt, wenn die Mitte nicht passt
 // w: Breite im Layout. Der Browser nimmt damit das kleine oder das große Foto
-const pic = (k, alt, eager, w = "(max-width:700px) 92vw, 420px") => NOPHOTO.includes(k) ? `<span class="nopic"${alt ? ` role="img" aria-label="${esc(alt)}"` : ""}>${C().food.some(f => f[0] === k) || place(k)?.[1].includes("lokal") ? DISH : LAND}</span>` : `<img src="bilder/${k}.jpg" srcset="klein/${k}.jpg 560w, bilder/${k}.jpg 900w" sizes="${eager ? w : "auto, " + w}" alt="${esc(alt)}"${eager ? "" : ' loading="lazy"'} decoding="async"${FOKUS[k] ? ` style="object-position:${FOKUS[k]}"` : ""}>`;
+const GLAS = '<svg viewBox="0 0 160 120" aria-hidden="true"><path d="M56 34h48L80 62zM80 62v26M66 88h28M92 34l12-14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/><circle cx="76" cy="44" r="4" fill="currentColor" opacity=".75"/></svg>';
+const pic = (k, alt, eager, w = "(max-width:700px) 92vw, 420px") => NOPHOTO.includes(k) ? `<span class="nopic"${alt ? ` role="img" aria-label="${esc(alt)}"` : ""}>${C().food.some(f => f[0] === k) || place(k)?.[1].includes("lokal") ? DISH : place(k)?.[1].includes("abend") ? GLAS : LAND}</span>` : `<img src="bilder/${LEIHBILD[k] || k}.jpg" srcset="klein/${LEIHBILD[k] || k}.jpg 560w, bilder/${LEIHBILD[k] || k}.jpg 900w" sizes="${eager ? w : "auto, " + w}" alt="${esc(alt)}"${eager ? "" : ' loading="lazy"'} decoding="async"${FOKUS[k] ? ` style="object-position:${FOKUS[k]}"` : ""}>`;
 const dateText = s => new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", year: "numeric" }).format(new Date(s + "T12:00"));
 const notice = k => gilt(AKTUELL[k]) ? `<div class="hinweis${shut(k) ? " zu_" : ""}"><b>${T(shut(k) ? "zu" : "hint")}</b><p>${esc(t(AKTUELL[k].x))}</p><small>${T("stand").replace("{}", dateText(STAND))}</small></div>` : "";
 function notices() { // Übersicht auf der Startseite: gleiche Hinweise nur einmal
@@ -57,7 +58,7 @@ const transit = n => "https://www.google.com/maps/dir/?api=1&travelmode=transit"
 const price = p => p === null ? "" : p === 0 ? T("free") : p === "var" ? T("varies") : T("about").replace("{}", num(p % 1 ? p.toFixed(2) : p));
 const dur = h => T("hours").replace("{}", num(h));
 const maps = p => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p[2] + ", " + p[3] + ", " + C().map);
-const has = (p, c) => c === "alle" || (c === "gratis" ? p[8] === 0 : c === "regen" ? DRINNEN.has(p[0]) : p[1].split(" ").includes(c));
+const has = (p, c) => c === "alle" || (c === "gratis" ? p[8] === 0 : c === "regen" ? DRINNEN.has(p[0]) : c === "stufenlos" ? ZUGANG.has(p[0]) : p[1].split(" ").includes(c));
 const plain = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "");
 const closedToday = p => ruht(p);
 const isPicked = k => picked[city].includes(k);
@@ -123,7 +124,7 @@ const PAGES = {
     return `<section class="hero"><picture><source media="(max-width:700px)" srcset="bilder/${h}-klein.jpg"><img src="bilder/${h}.jpg" alt="${esc(t(c.heroAlt))}" fetchpriority="high"></picture>
     <div class="herotext"><h1>${t(c.title)}</h1><p>${t(c.intro)}</p><div class="cta"><a class="btn" href="${url("sehen")}">${T("ctaA")}</a><a class="btn ghost" href="${url("karte")}">${T("ctaB")}</a></div></div></section>
     <form class="find" id="find" role="search"><input type="search" id="findq" autocomplete="off" placeholder="${T("findAll")}" aria-label="${T("search")}"><button class="btn">${T("find")}</button></form>
-    <section class="facts">${c.facts.map(([a, b]) => `<div><b>${t(a)}</b><span>${t(b)}</span></div>`).join("")}</section>
+    <div data-wetter="start"></div><section class="facts">${c.facts.map(([a, b]) => `<div><b>${t(a)}</b><span>${t(b)}</span></div>`).join("")}</section>
     ${Lauf.leiste() ? `<section class="band lband">${Lauf.leiste()}</section>` : ""}${hotel() ? "" : `<section class="teaser"><div><h2>${T("hStartTeaser")}</h2><p>${T("pStartTeaser")}</p></div><a class="btn" href="${url("plan")}">${T("bStart")}</a></section>`}${notices()}
     <section class="band"><div class="head"><h2>${T("hTop")}</h2><p>${T("pTop")}</p></div><div class="top8">${c.top.map(place).map(p => `<a class="big" href="${url("ort", p[0])}">${pic(p[0], "", false, "(max-width:700px) 45vw, 300px")}<span><b>${esc(p[2])}</b>${[dur(p[7]), price(p[8])].filter(Boolean).join(", ")}</span></a>`).join("")}</div></section>
     ${under()}<section class="teaser rain"><div><h2>${T("hRegen")}</h2><p>${T("regenKurz")}</p></div><a class="btn" href="${url("regen")}">${T("regenB")}</a></section>
@@ -148,7 +149,7 @@ const PAGES = {
   ort(k) {
     const p = place(k), r = regionOf(k), L = r[3].split(" "), i = L.indexOf(k);
     const open = shut(k) ? T("zu") : [p[5] === "immer" ? T("always") : p[5] ? t(p[5]) : p[6] ? "" : T("see"), p[6] ? T("closed").replace("{}", DAYS[LANGS.indexOf(lang)][p[6] - 1]) : ""].filter(Boolean).join(", ");
-    const rows = [["address", p[3]], ["stop", p[4] ? t(p[4]) : ""], ["open", open[0].toUpperCase() + open.slice(1)], ["time", dur(p[7])], ["price", price(p[8])]];
+    const rows = [["address", p[3]], ["stop", p[4] ? t(p[4]) : ""], ["open", open[0].toUpperCase() + open.slice(1)], ["time", dur(p[7])], ["price", price(p[8])], ["access", ZUGANG.has(k) ? T("accessY") : ""]];
     const near = C().places.filter(x => x[0] !== k).sort((a, b) => km(k, a[0]) - km(k, b[0])).slice(0, 6), tours = C().touren.filter(x => x[3].split(" ").includes(k));
     const pn = (j, cls, label) => L[j] ? `<a class="${cls}" href="${url("ort", L[j])}"><small>${T(label)}</small><b>${esc(place(L[j])[2])}</b></a>` : "<span></span>";
     return `<article class="ort"><nav class="crumb"><button id="back">${svg(ICON.back)}${T("back")}</button><a href="${url("sehen")}">${t(r[1])}</a></nav>
@@ -183,7 +184,7 @@ const PAGES = {
   essen() {
     const L = C().regions.find(r => r[0] === "lokal")[3].split(" ").map(place);
     return `<section class="band yellow">${head(T("hFood"), T("pFood"))}<div class="dishes">${C().food.map(([k, n, x, w]) => `<article><figure>${pic(k, t(n))}</figure><h3>${t(n)}</h3><p>${t(x)}</p><p>${esc(Array.isArray(w) ? t(w) : w)}</p></article>`).join("")}</div></section>
-    <section class="band"><div class="head"><h2>${T("hEat")}</h2><p>${t(C().regions.find(r => r[0] === "lokal")[2])}</p></div><div class="cards">${L.map(card).join("")}</div></section>`;
+    <section class="band"><div class="head"><h2>${T("hEat")}</h2><p>${t(C().regions.find(r => r[0] === "lokal")[2])}</p></div><p class="pills"><a href="${url("sehen", "veg")}">${A_("veg")}</a><a href="${url("abend")}">${A_("hBars")}</a></p><div class="cards">${L.map(card).join("")}</div></section>`;
   },
   // touren und tour stehen in tour.js
   ausfluege() {
@@ -202,7 +203,7 @@ const PAGES = {
     const c = C(), mon = new Intl.DateTimeFormat(lang, { month: "narrow" });
     return `<section class="band">${head(T("hTips"))}<div class="tips">${c.tips.map(([a, b]) => `<div><h2 class="h3">${t(a)}</h2><p>${t(b)}</p></div>`).join("")}</div></section><section class="band soft"><div class="two">
     <div><h2 class="h3">${T("hClimate")}</h2><p>${t(c.pClimate)}</p><div class="climate">${c.temps.map((d, m) => `<div class="${c.best.includes(m) ? "best" : ""}"><b>${d}</b><i style="--h:${d / 30 * 100}%"></i><span>${mon.format(new Date(2026, m, 15))}</span></div>`).join("")}</div><h2 class="h3 mt">${T("links")}</h2><p class="links">${c.links.map(([n, u]) => ext(u, n, "")).join("")}</p></div>
-    <div><h2 class="h3">${t(c.hWords)}</h2><dl class="words">${c.words.map(([a, b]) => `<div><dt lang="${c.wordLang}">${a}</dt><dd>${t(b)}</dd></div>`).join("")}</dl></div></div></section>`;
+    <div><h2 class="h3">${t(c.hWords)}</h2><dl class="words">${c.words.map(([a, b]) => `<div><dt lang="${c.wordLang}">${a}</dt><dd>${t(b)}</dd></div>`).join("")}</dl><p class="tact"><a class="btn line" href="${url("praktisch", "wort")}">${A_("mehrW")}</a></p></div></div></section>`;
   },
   merkliste() {
     const L = myOrder(), D = tage(L), G = gesehen[city].filter(isPicked);
@@ -401,7 +402,7 @@ function page(stay) {
   document.title = title ? `${title}, ${t(C().name)}` : t(C().title);
   if (stay) scrollTo({ top: y, behavior: "instant" });
   frame();
-  Lauf.nachSeite(); Blatt.nachSeite();
+  Lauf.nachSeite(); Blatt.nachSeite(); Wetter.nachSeite();
 }
 function go() {
   const r = parse(), key = location.hash || "#";

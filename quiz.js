@@ -3,7 +3,7 @@ let quiz = null; // wird beim ersten Öffnen angelegt
 let rand = { cat: "alle", reg: "", n: 3, list: [] };
 function roll() {
   const reg = C().regions.find(r => r[0] === rand.reg);
-  const pool = C().places.filter(p => !shut(p[0]) && has(p, rand.cat) && (!reg || reg[3].split(" ").includes(p[0]))).map(p => p[0]);
+  const pool = C().places.filter(p => !shut(p[0]) && has(p, rand.cat) && (rand.cat === "abend" || !p[1].split(" ").includes("abend")) && (!reg || reg[3].split(" ").includes(p[0]))).map(p => p[0]);
   const any = L => L[Math.floor(Math.random() * L.length)];
   const around = k => Math.min(rand.n, pool.filter(x => km(k, x) < 1.9).length), most = Math.max(0, ...pool.map(around));
   const good = pool.filter(k => around(k) === most), fresh = good.filter(k => !rand.list.includes(k)), start = any(fresh.length ? fresh : good);
@@ -27,7 +27,7 @@ function result(L, n) {
 }
 // Das Quiz siebt mit jeder Antwort Orte aus, dann entscheiden bis zu drei Bilderpaare. Übrig bleibt genau ein Ort.
 const lokal_ = k => C().regions.find(r => r[0] === "lokal")[3].split(" ").includes(k);
-const newQuiz = mode => ({ mode, ans: {}, order: [], pools: [C().places.filter(p => !shut(p[0]) && !ruht(p)).map(p => p[0])], duel: null, won: [], out: [], best: null });
+const newQuiz = mode => ({ mode, ans: {}, order: [], pools: [C().places.filter(p => !shut(p[0]) && !ruht(p) && !p[1].split(" ").includes("abend")).map(p => p[0])], duel: null, won: [], out: [], best: null });
 const fragen = () => QUIZ.filter(q => !(quiz.ans.lust === "essen" && ["preis", "zeit", "wetter"].includes(q[0]))); // beim Essen zählen Eintritt, Dauer und Wetter nicht
 function fits(p, i, a) { // 0 bis 1: wie gut ein Ort zu Antwort a auf Frage i passt
   const tag = x => p[1].split(" ").includes(x), some = (...x) => x.some(tag), food = lokal_(p[0]);

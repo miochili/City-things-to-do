@@ -14,9 +14,9 @@ const Karte = (() => {
     kunst: ["#7b3fa3", "M3 9l9-5 9 5zM5 20h14M6.5 9v8M12 9v8M17.5 9v8"], gaudi: ["#b0368c", "M12 3l2.6 5.8 6.4.7-4.8 4.2 1.4 6.3L12 16.8 6.4 20l1.4-6.3L3 9.5l6.4-.7z"],
     lokal: ["#c8291a", "M7 3v7a2 2 0 0 0 4 0V3M9 12v9M17 3c-2 2-2.500 5-2.500 8H17v10z"], platz: ["#d2670a", "M4 9l2-5h12l2 5M4 9v11h16V9M4 9h16M10 20v-6h4v6"],
     blick: ["#0a6f9e", "M2 12s4-6.500 10-6.500S22 12 22 12s-4 6.500-10 6.500S2 12 2 12zM12 9.500a2.500 2.500 0 1 0 .01 0z"], natur: ["#2c7a3c", "M12 21v-7M12 14c-5 0-7-3-6-6 0-3 3-5 6-5s6 2 6 5c1 3-1 6-6 6z"],
-    unter: ["#46505c", "M3 21h4v-4h4v-4h4V9h4V5h3"], familie: ["#0d8577", "M12 7.500a2.500 2.500 0 1 0-.01 0zM6 21c0-7 2-10 6-10s6 3 6 10"], ausflug: ["#07506b", "M6 21V4h12l-3 4 3 4H6"]
+    abend: ["#4a3aa7", "M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"], unter: ["#46505c", "M3 21h4v-4h4v-4h4V9h4V5h3"], familie: ["#0d8577", "M12 7.500a2.500 2.500 0 1 0-.01 0zM6 21c0-7 2-10 6-10s6 3 6 10"], ausflug: ["#07506b", "M6 21V4h12l-3 4 3 4H6"]
   };
-  const ORDER = ["lokal", "gaudi", "unter", "burg", "kirche", "kunst", "natur", "blick", "platz", "familie"];
+  const ORDER = ["abend", "lokal", "gaudi", "unter", "burg", "kirche", "kunst", "natur", "blick", "platz", "familie"];
   const kind = p => ORDER.find(k => p[1].split(" ").includes(k)) || "platz";
 
   function icon(k, saved) {
@@ -85,7 +85,7 @@ const Karte = (() => {
       sources: {
         r: { ...src, minzoom: 5, maxzoom: 10, bounds: REG[c], attribution: '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>, <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a>' },
         s: { ...src, minzoom: 11, maxzoom: 14, bounds: BOX[c] },
-        orte: { ...leer, cluster: true, clusterRadius: 38, clusterMaxZoom: 14 }, weg: leer, stopps: leer, wahl: leer, haus: leer
+        orte: { ...leer, cluster: true, clusterRadius: 38, clusterMaxZoom: 14 }, weg: leer, stopps: leer, wahl: leer, haus: leer, alltag: leer
       },
       layers: [
         { id: "bg", type: "background", paint: { "background-color": P.land } },
@@ -107,6 +107,9 @@ const Karte = (() => {
         S("halt", "halt", { type: "symbol", minzoom: 13.500, layout: { "icon-image": "metro", "icon-size": .27, "text-field": ["get", "n"], "text-font": F, "text-size": 12, "text-offset": [0, 1], "text-anchor": "top", "text-optional": true }, paint: { "text-color": D ? "#8ec5e6" : "#12587f", "text-halo-color": P.halo, "text-halo-width": 1.4 } }),
         S("ort", "ort", { type: "symbol", minzoom: 12, maxzoom: 15.500, filter: ["!", ["any", ...["Piazz", "Larg", "Quadriv", "Via ", "Trivio", "Plaça ", "Vico"].map(w => ["in", w, ["get", "n"]])]], layout: { "text-field": ["get", "n"], "text-font": B, "text-size": z(12, 11.500, 15, 15), "text-letter-spacing": .04, "text-max-width": 7, "text-padding": 14 }, paint: { "text-color": P.soft, "text-halo-color": P.halo, "text-halo-width": 1.6 } }),
         { id: "stadt", type: "symbol", source: "r", "source-layer": "stadt", maxzoom: 12, layout: { "text-field": ["get", "n"], "text-font": F, "text-size": ["interpolate", ["linear"], ["coalesce", ["get", "p"], 0], 0, 11, 60000, 13, 900000, 18], "symbol-sort-key": ["-", 0, ["coalesce", ["get", "p"], 0]], "text-padding": 8 }, paint: { "text-color": P.soft, "text-halo-color": P.halo, "text-halo-width": 1.5 } },
+        { id: "wasser_", type: "circle", source: "alltag", minzoom: 13.500, filter: ["==", ["get", "a"], "wasser"], paint: { "circle-radius": z(13, 2.500, 18, 8), "circle-color": "#2f8fd6", "circle-stroke-width": 1.500, "circle-stroke-color": D ? "#000" : "#fff" } },
+        { id: "wc0", type: "circle", source: "alltag", filter: ["==", ["get", "a"], "wc"], paint: { "circle-radius": z(11, 4, 15, 13), "circle-color": D ? "#f5f5f5" : "#14242b", "circle-stroke-width": 2, "circle-stroke-color": D ? "#000" : "#fff" } },
+        { id: "wc1", type: "symbol", source: "alltag", minzoom: 14, filter: ["==", ["get", "a"], "wc"], layout: { "text-field": "WC", "text-font": B, "text-size": z(14, 9, 16, 12), "text-allow-overlap": true, "text-ignore-placement": true }, paint: { "text-color": D ? "#000" : "#fff" } },
         { id: "gruppe", type: "circle", source: "orte", filter: ["has", "point_count"], paint: { "circle-color": D ? "#f5f5f5" : "#14242b", "circle-radius": ["step", ["get", "point_count"], 17, 10, 21, 30, 26], "circle-stroke-width": 3, "circle-stroke-color": D ? "#000" : "#fff" } },
         { id: "gruppez", type: "symbol", source: "orte", filter: ["has", "point_count"], layout: { "text-field": ["get", "point_count"], "text-font": B, "text-size": 15, "text-allow-overlap": true, "icon-allow-overlap": true }, paint: { "text-color": D ? "#000" : "#fff" } },
         { id: "punkt", type: "symbol", source: "orte", filter: ["!", ["has", "point_count"]], layout: { "icon-image": ["get", "i"], "icon-size": z(11, .4, 16, .56), "icon-allow-overlap": true, "text-field": ["step", ["zoom"], ["case", ["has", "t"], ["get", "n"], ""], 15, ["get", "n"]], "text-font": B, "text-size": 13, "text-anchor": "top", "text-offset": [0, 1.35], "text-optional": true, "text-max-width": 9 }, paint: { "text-color": P.text, "text-halo-color": P.halo, "text-halo-width": 1.8 } },
@@ -134,11 +137,14 @@ const Karte = (() => {
     const f = view.sel && feature(view.sel), nr = view.sel && (view.stops || []).indexOf(view.sel);
     if (f && nr >= 0) f.properties.i = "nr" + (nr + 1);
     map.getSource("wahl").setData(fc(f ? [f] : []));
+    const dot = (a, L) => (L || []).map(([y, x]) => ({ type: "Feature", properties: { a }, geometry: { type: "Point", coordinates: [x, y] } }));
+    map.getSource("alltag").setData(fc([...dot("wasser", view.alltag?.wasser), ...dot("wc", view.alltag?.wc)]));
     const h = hotel(); // die eingetragene Unterkunft
     map.getSource("haus").setData(fc(h ? [{ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: [h.p[1], h.p[0]] } }] : []));
   }
   function fit(instant) {
     if (view.center) { map.easeTo({ center: [GEO[view.center][1], GEO[view.center][0]], zoom: view.zoom || 15.500, offset: view.offset || [0, 0], duration: 0 }); return; }
+    if (view.rahmen) { const r = new maplibregl.LngLatBounds(); for (const [y, x] of view.rahmen) r.extend([x, y]); map.fitBounds(r, { padding: 44, maxZoom: 16.500, animate: false }); return; }
     const L = view.fit || (view.stops?.length ? view.stops : view.points) || [];
     if (!L.length) return;
     const b = new maplibregl.LngLatBounds();
