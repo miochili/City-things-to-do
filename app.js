@@ -53,7 +53,7 @@ const dur = h => T("hours").replace("{}", num(h));
 const maps = p => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p[2] + ", " + p[3] + ", " + C().map);
 const has = (p, c) => c === "alle" || (c === "gratis" ? p[8] === 0 : p[1].split(" ").includes(c));
 const plain = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "");
-const closedToday = p => p[6] && (new Date().getDay() || 7) === p[6];
+const closedToday = p => ruht(p);
 const isPicked = k => picked[city].includes(k);
 const pickBtn = (k, n) => `<button class="pick" data-pick="${k}" aria-pressed="${isPicked(k)}" aria-label="${T(isPicked(k) ? "added" : "add")}: ${esc(n)}">${svg(ICON.flag)}<span>${T(isPicked(k) ? "added" : "add")}</span></button>`;
 
@@ -98,6 +98,10 @@ const ideaCard = ([k, n, x, L]) => { const S = offen(L), F = S.filter(s => !NOPH
 const tile = ([k, n, , x, a, b]) => `<a class="tile" href="${url(k)}">${pic(city === "neapel" ? a : b, "")}<span><b>${t(n)}</b>${t(x)}</span></a>`;
 
 // ---------- Seiten ----------
+const under = () => { // Startseite: Katakomben als eigener Abschnitt
+  const [k, n, x, L] = IDEEN[city][0];
+  return `<section class="tief">${pic(offen(L).find(k => !NOPHOTO.includes(k)), "")}<div><h2>${t(n)}</h2><p>${t(x)}</p><a class="btn ghost" href="#${city}-idee-${k}">${T("bUnder")}</a></div></section>`;
+};
 const sharedList = arg => [...new Set(arg.split("-").map(full))].filter(place).slice(0, 60);
 const PAGES = {
   start() {
@@ -108,6 +112,7 @@ const PAGES = {
     <section class="facts">${c.facts.map(([a, b]) => `<div><b>${t(a)}</b><span>${t(b)}</span></div>`).join("")}</section>
     <section class="teaser"><div><h2>${hotel() ? T("fromX").replace("{}", esc(baseName())) : T("hStartTeaser")}</h2><p>${T(hotel() ? "pStartSet" : "pStartTeaser")}</p></div><a class="btn" href="${url("plan")}">${T(hotel() ? "bPlanGo" : "bStart")}</a></section>${notices()}
     <section class="band"><div class="head"><h2>${T("hTop")}</h2><p>${T("pTop")}</p></div><div class="top8">${c.top.map(place).map(p => `<a class="big" href="${url("ort", p[0])}">${pic(p[0], "")}<span><b>${esc(p[2])}</b>${[dur(p[7]), price(p[8])].filter(Boolean).join(", ")}</span></a>`).join("")}</div></section>
+    ${under()}
     <section class="band mood"><div class="head"><h2>${T("hMood")}</h2><p>${T("pIdeen")}</p></div><p class="pills">${IDEEN[city].map(([k, n]) => `<a href="#${city}-idee-${k}">${t(n)}</a>`).join("")}</p></section>
     <section class="band soft"><div class="head"><h2>${T("hMore")}</h2></div><div class="tiles">${NAV.filter(n => n[3] && !["ideen", "plan"].includes(n[0])).map(tile).join("")}</div></section>
     <section class="band"><article class="day1"><figure>${pic(p[0], p[2])}</figure><div><h2>${T("hDay")}</h2><h3>${esc(p[2])}</h3><p>${esc(t(p[10]))}</p><p><b>${T("tip")}:</b> ${esc(t(p[11]))}</p><div class="cta"><a class="btn" href="${url("ort", p[0])}">${T("details")}</a></div></div></article></section>`;
@@ -163,7 +168,7 @@ const PAGES = {
   },
   essen() {
     const L = C().regions.find(r => r[0] === "lokal")[3].split(" ").map(place);
-    return `<section class="band yellow">${head(T("hFood"), T("pFood"))}<div class="dishes">${C().food.map(([k, n, x, w]) => `<article><figure>${pic(k, t(n))}</figure><h3>${t(n)}</h3><p>${t(x)}</p><p>${esc(w)}</p></article>`).join("")}</div></section>
+    return `<section class="band yellow">${head(T("hFood"), T("pFood"))}<div class="dishes">${C().food.map(([k, n, x, w]) => `<article><figure>${pic(k, t(n))}</figure><h3>${t(n)}</h3><p>${t(x)}</p><p>${esc(Array.isArray(w) ? t(w) : w)}</p></article>`).join("")}</div></section>
     <section class="band"><div class="head"><h2>${T("hEat")}</h2><p>${t(C().regions.find(r => r[0] === "lokal")[2])}</p></div><div class="cards">${L.map(card).join("")}</div></section>`;
   },
   touren() {
@@ -241,6 +246,8 @@ function places() {
   const P = C().places;
   $("chips").innerHTML = CATS.map(([k, n]) => [k, n, P.filter(p => has(p, k)).length]).filter(x => x[2])
     .map(([k, n, z]) => `<button id="chip-${k}" data-c="${k}" aria-pressed="${k === cat}">${t(n)}<small>${z}</small></button>`).join("");
+  const on = $("chip-" + cat); // gewähltes Thema auf dem Handy in die Mitte der Leiste
+  if (on) $("chips").scrollLeft = on.offsetLeft - ($("chips").clientWidth - on.offsetWidth) / 2;
   const q = plain(query.trim());
   const words = p => [p[2], p[3], p[4] ? t(p[4]) : "", t(p[10]), ...p[1].split(" ").map(c => SUCHWORTE[c] || ""), ...SUCHWORTE.orte.filter(x => x[1].split(" ").includes(p[0])).map(x => x[0])].join(" ");
   const list = P.filter(p => has(p, cat) && (!q || plain(words(p)).includes(q)));
@@ -250,7 +257,7 @@ function places() {
   if (sort) list.sort([null, (a, b) => order.indexOf(a[0]) - order.indexOf(b[0]), (a, b) => a[2].localeCompare(b[2], lang), (a, b) => cost(a) - cost(b), (a, b) => hours(a) - hours(b), (a, b) => here ? distance(a[0]) - distance(b[0]) : 0][sort]);
   if (cat !== "alle" || q || sort) { // Filter, Suche oder Sortierung: eine einfache Liste
     const hit = (...a) => q.length > 2 && plain(a.join(" ")).includes(q); // auch Gerichte und Ausflüge finden
-    const also = [...C().trips.filter(x => hit(t(x[1]), t(x[3]))).map(x => [url("ausflug", x[0]), x[0], t(x[1]), t(x[2])]), ...C().food.filter(x => hit(t(x[1]), t(x[2]), x[3])).map(x => [url("essen"), x[0], t(x[1]), x[3]])];
+    const also = [...C().trips.filter(x => hit(t(x[1]), t(x[3]))).map(x => [url("ausflug", x[0]), x[0], t(x[1]), t(x[2])]), ...C().food.filter(x => hit(t(x[1]), t(x[2]), x[3])).map(x => [url("essen"), x[0], t(x[1]), Array.isArray(x[3]) ? t(x[3]) : x[3]])];
     $("places").innerHTML = (list.length ? `<div class="cards">${list.map(card).join("")}</div>` : also.length ? "" : `<p class="none">${T("none")}</p>`)
       + (also.length ? `<h2 class="h3 mt">${T("also")}</h2><div class="near">${also.map(([u, k, n, x]) => `<a href="${u}">${pic(k, "")}<b>${n}</b><span>${x}</span></a>`).join("")}</div>` : "");
     return;

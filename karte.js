@@ -6,7 +6,7 @@ const Karte = (() => {
   let map = null, city = "", dark = false, view = null, loading = null, onPick = null, onMove = null;
   const chunks = new Map();
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme:dark)").matches; };
+  const isDark = () => document.documentElement.dataset.theme !== "light";
 
   // Farbe und Zeichen je Art von Ort
   const KIND = {
@@ -73,7 +73,7 @@ const Karte = (() => {
 
   function style() {
     const D = dark, c = c1();
-    const P = D ? { land: "#17242b", water: "#0c3244", park: "#1b3a2e", wood: "#193528", farm: "#1d2f2c", sand: "#3a3625", plaza: "#22323a", inst: "#1d2b33", haus: "#22333c", hausl: "#2c404a", road: "#3a4d57", big: "#58646a", main: "#6e6340", casing: "#111c22", foot: "#4b5f69", rail: "#5a6b74", text: "#c9d6da", soft: "#8fa3ab", halo: "#101a20", wtext: "#7fb2c8" }
+    const P = D ? { land: "#0e0e10", water: "#142a35", park: "#15241a", wood: "#122017", farm: "#161b14", sand: "#2a2618", plaza: "#19191c", inst: "#141416", haus: "#1b1b1e", hausl: "#29292d", road: "#38383d", big: "#66593a", main: "#514a3a", casing: "#08080a", foot: "#4c4c52", rail: "#5c5c63", text: "#ededf0", soft: "#a2a2a9", halo: "#000000", wtext: "#7fa9bb" }
       : { land: "#f4f2ec", water: "#a9d3e4", park: "#cfe6c1", wood: "#c3deb4", farm: "#e6ecd3", sand: "#f5e6b9", plaza: "#ebe5d8", inst: "#ece7e2", haus: "#e3dccf", hausl: "#d3cabb", road: "#ffffff", big: "#fbd27c", main: "#fde7ad", casing: "#d9d2c5", foot: "#c9b79c", rail: "#a9a39b", text: "#33434a", soft: "#6c7b80", halo: "#fffdf8", wtext: "#2f7391" };
     const F = ["Figtree"], B = ["Bold", "Figtree"], z = (...a) => ["interpolate", ["exponential", 1.5], ["zoom"], ...a], k = (...v) => ["in", ["get", "k"], ["literal", v]];
     const src = { tiles: [`karte://${c}/{z}/{x}/{y}`], type: "vector" };
@@ -99,16 +99,16 @@ const Karte = (() => {
         S("haus", "haus", { type: "fill", minzoom: 14, paint: { "fill-color": P.haus, "fill-outline-color": P.hausl, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 14, 0, 14.6, 1] } }),
         road("treppe", k(7), P.foot, z(14, .6, 18, 3), 14.5, { "line-dasharray": [1, 1.2] }),
         road("k5", k(5, 6, 8), P.casing, z(13, .8, 18, 15), 14), road("k3", k(3, 4), P.casing, z(12, 1.4, 18, 21), 12.500), road("k1", k(1, 2), P.casing, z(11, 1.6, 18, 27), 11),
-        road("w5", k(5, 8), P.road, z(13, .5, 18, 12.500), 13), road("w6", k(6), D ? "#46565e" : "#fbf6ec", z(13, .5, 18, 12.500), 13), road("w3", k(3, 4), P.road, z(11, .6, 18, 18), 11), road("w1", k(1, 2), ["match", ["get", "k"], 1, P.big, P.main], z(11, 1, 18, 23), 11),
+        road("w5", k(5, 8), P.road, z(13, .5, 18, 12.500), 13), road("w6", k(6), D ? "#333338" : "#fbf6ec", z(13, .5, 18, 12.500), 13), road("w3", k(3, 4), P.road, z(11, .6, 18, 18), 11), road("w1", k(1, 2), ["match", ["get", "k"], 1, P.big, P.main], z(11, 1, 18, 23), 11),
         S("bahn", "bahn", { type: "line", minzoom: 12, filter: k("t"), paint: { "line-color": P.rail, "line-width": z(12, .6, 17, 2.500), "line-dasharray": [5, 2.500] } }),
-        { id: "weg0", type: "line", source: "weg", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": D ? "#101a20" : "#fff", "line-width": z(11, 5, 17, 12) } },
+        { id: "weg0", type: "line", source: "weg", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": D ? "#000" : "#fff", "line-width": z(11, 5, 17, 12) } },
         { id: "weg1", type: "line", source: "weg", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#d8301f", "line-width": z(11, 3, 17, 7) } },
         S("strn", "strasse", { type: "symbol", minzoom: 14, filter: ["has", "n"], layout: { "symbol-placement": "line", "text-field": ["get", "n"], "text-font": F, "text-size": z(14, 11, 18, 14), "symbol-spacing": 320, "text-padding": 6 }, paint: { "text-color": P.soft, "text-halo-color": P.halo, "text-halo-width": 1.4 } }),
         S("halt", "halt", { type: "symbol", minzoom: 13.500, layout: { "icon-image": "metro", "icon-size": .27, "text-field": ["get", "n"], "text-font": F, "text-size": 12, "text-offset": [0, 1], "text-anchor": "top", "text-optional": true }, paint: { "text-color": D ? "#8ec5e6" : "#12587f", "text-halo-color": P.halo, "text-halo-width": 1.4 } }),
         S("ort", "ort", { type: "symbol", minzoom: 12, maxzoom: 15.500, filter: ["!", ["any", ...["Piazz", "Larg", "Quadriv", "Via ", "Trivio", "Plaça ", "Vico"].map(w => ["in", w, ["get", "n"]])]], layout: { "text-field": ["get", "n"], "text-font": B, "text-size": z(12, 11.500, 15, 15), "text-letter-spacing": .04, "text-max-width": 7, "text-padding": 14 }, paint: { "text-color": P.soft, "text-halo-color": P.halo, "text-halo-width": 1.6 } }),
         { id: "stadt", type: "symbol", source: "r", "source-layer": "stadt", maxzoom: 12, layout: { "text-field": ["get", "n"], "text-font": F, "text-size": ["interpolate", ["linear"], ["coalesce", ["get", "p"], 0], 0, 11, 60000, 13, 900000, 18], "symbol-sort-key": ["-", 0, ["coalesce", ["get", "p"], 0]], "text-padding": 8 }, paint: { "text-color": P.soft, "text-halo-color": P.halo, "text-halo-width": 1.5 } },
-        { id: "gruppe", type: "circle", source: "orte", filter: ["has", "point_count"], paint: { "circle-color": D ? "#eef3f2" : "#14242b", "circle-radius": ["step", ["get", "point_count"], 17, 10, 21, 30, 26], "circle-stroke-width": 3, "circle-stroke-color": D ? "#14242b" : "#fff" } },
-        { id: "gruppez", type: "symbol", source: "orte", filter: ["has", "point_count"], layout: { "text-field": ["get", "point_count"], "text-font": B, "text-size": 15, "text-allow-overlap": true, "icon-allow-overlap": true }, paint: { "text-color": D ? "#14242b" : "#fff" } },
+        { id: "gruppe", type: "circle", source: "orte", filter: ["has", "point_count"], paint: { "circle-color": D ? "#f5f5f5" : "#14242b", "circle-radius": ["step", ["get", "point_count"], 17, 10, 21, 30, 26], "circle-stroke-width": 3, "circle-stroke-color": D ? "#000" : "#fff" } },
+        { id: "gruppez", type: "symbol", source: "orte", filter: ["has", "point_count"], layout: { "text-field": ["get", "point_count"], "text-font": B, "text-size": 15, "text-allow-overlap": true, "icon-allow-overlap": true }, paint: { "text-color": D ? "#000" : "#fff" } },
         { id: "punkt", type: "symbol", source: "orte", filter: ["!", ["has", "point_count"]], layout: { "icon-image": ["get", "i"], "icon-size": z(11, .4, 16, .56), "icon-allow-overlap": true, "text-field": ["step", ["zoom"], ["case", ["has", "t"], ["get", "n"], ""], 15, ["get", "n"]], "text-font": B, "text-size": 13, "text-anchor": "top", "text-offset": [0, 1.35], "text-optional": true, "text-max-width": 9 }, paint: { "text-color": P.text, "text-halo-color": P.halo, "text-halo-width": 1.8 } },
         { id: "stopp", type: "symbol", source: "stopps", layout: { "icon-image": ["get", "i"], "icon-size": z(11, .4, 16, .56), "icon-allow-overlap": true, "text-field": ["step", ["zoom"], "", 14.500, ["get", "n"]], "text-font": B, "text-size": 13, "text-anchor": "top", "text-offset": [0, 1.35], "text-optional": true, "text-max-width": 9 }, paint: { "text-color": P.text, "text-halo-color": P.halo, "text-halo-width": 1.8 } },
         { id: "haus1", type: "symbol", source: "haus", layout: { "icon-image": "haus", "icon-size": .5, "icon-allow-overlap": true, "icon-ignore-placement": true } },
@@ -199,7 +199,6 @@ const Karte = (() => {
         for (const l of ["punkt", "stopp", "gruppe"]) { map.on("mouseenter", l, () => { map.getCanvas().style.cursor = "pointer"; }); map.on("mouseleave", l, () => { map.getCanvas().style.cursor = ""; }); }
         map.on("moveend", () => onMove?.());
         const theme = () => { if (map && isDark() !== dark) { dark = !dark; setup(); } };
-        matchMedia("(prefers-color-scheme:dark)").addEventListener("change", theme);
         new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
         window.addEventListener("resize", () => map.resize());
       } else if (city !== c) { city = c; map.setMaxBounds(null); setup(); }

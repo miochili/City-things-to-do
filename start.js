@@ -99,7 +99,7 @@ async function suggest() {
 }
 
 // ---------- persönlicher Plan ----------
-const WISH = ["kirche", "kunst", "burg", "gaudi", "blick", "natur", "platz", "unter", "familie", "geheim", "gratis"];
+const WISH = ["kirche", "kunst", "burg", "gaudi", "blick", "natur", "platz", "unter", "kata", "familie", "geheim", "gratis"];
 let plan = { d: 2, pace: 1, wish: [], date: "", mix: 0 }, planDay = 0;
 const iso = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
 const asDate = s => new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8), 12);
@@ -121,7 +121,7 @@ function makePlan() {
   const worth = p => (c.top.includes(p[0]) ? 9 - c.top.indexOf(p[0]) * .5 : 0) + Math.min(3, inTours[p[0]] || 0) + (W.length ? (W.some(w => has(p, w)) ? 7 : -3) : 0) + (plan.wish.length === 0 && p[1].includes("geheim") ? -.5 : 0) + noise(p[0]);
   for (let i = 0; i < plan.d; i++) {
     const date = asDate(plan.date); date.setDate(date.getDate() + i);
-    const wd = date.getDay() || 7, open = pool.filter(p => !used.has(p[0]) && !shut(p[0], date) && p[6] !== wd && !(beach.includes(p[0]) && [0, 1, 2, 3, 10, 11].includes(date.getMonth()))); // Strände nur in der warmen Zeit
+    const wd = date.getDay() || 7, open = pool.filter(p => !used.has(p[0]) && !shut(p[0], date) && !ruht(p, date) && !(beach.includes(p[0]) && [0, 1, 2, 3, 10, 11].includes(date.getMonth()))); // Strände nur in der warmen Zeit
     // Tagesmitte: lohnendster Ort, weit entfernte Orte zählen etwas weniger
     const anchor = open.map(p => [worth(p) + (open.filter(x => x !== p && km(p[0], x[0]) < 1).map(worth).sort((a, b) => b - a).slice(0, 4).reduce((a, b) => a + b, 0)) * .2 - Math.min(6, km("start", p[0]) * .7), p]).sort((a, b) => b[0] - a[0])[0]?.[1];
     if (!anchor) break;

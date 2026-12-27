@@ -71,9 +71,19 @@ async function saveCity(c) {
   toast(T(bad ? "offBad" : "offDone"));
 }
 
+// Schwarz ist der Standard, hell nur auf Wunsch
+let hell = load("reise-hell") === "1";
+function setHell(on) {
+  hell = on; save("reise-hell", on ? "1" : "0");
+  document.documentElement.dataset.theme = on ? "light" : "dark"; // die Karte reagiert darauf von selbst
+  $("farbe").content = on ? "#ffffff" : "#000000";
+  for (const b of document.querySelectorAll("[data-hell]")) b.textContent = T(on ? "darkB" : "lightB");
+}
+
 // Abschnitt auf der Seite "Mehr"
 const extrasHtml = () => `<section class="band soft"><div class="head"><h2>${T("hPhone")}</h2></div><div class="tools2">
   <article><h3>${T("bigText")}</h3><p>${T("bigTextP")}</p><button class="btn line" data-gross aria-pressed="${gross}">${T("bigTextB")}</button></article>
+  <article><h3>${T("look")}</h3><p>${T("lookP")}</p><button class="btn line" data-hell>${T(hell ? "darkB" : "lightB")}</button></article>
   ${asApp() ? "" : `<article><h3>${T("app")}</h3><p>${T(ios() ? "appIos" : "appP")}</p><button class="btn" id="install"${installer ? "" : " hidden"}>${T("appB")}</button></article>`}
   ${canOffline ? `<article><h3>${T("off")}</h3><p id="offstate" role="status">${load("reise-offline-" + city) === "1" ? T("offReady").replace("{}", t(C().name)) : T("offP").replace("{}", t(C().name)).replace("{}", MB[city])}</p><button class="btn line" id="offsave"${load("reise-offline-" + city) === "1" ? " hidden" : ""}>${T("offB")}</button></article>` : ""}
   <article><h3>${T("tell")}</h3><p>${T("tellP")}</p>${shareBtn("", t(C().title))}</article></div></section>`;
@@ -83,6 +93,7 @@ document.addEventListener("click", e => {
   if (!b) return;
   if ("share" in b.dataset) share(b.dataset.share, b.dataset.title);
   else if ("gross" in b.dataset) setGross(!gross);
+  else if ("hell" in b.dataset) setHell(!hell);
   else if (b.id === "install" && installer) { installer.prompt(); installer = null; b.hidden = true; }
   else if (b.id === "offsave") { b.hidden = true; saveCity(city); }
   else if (b.dataset.take) { setPicked([...new Set([...picked[city], ...b.dataset.take.split(" ")])]); location.hash = url("merkliste"); }

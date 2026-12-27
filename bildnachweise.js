@@ -1411,10 +1411,22 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:CATACOMBE_DI_S._GENNARO_VESIBOLO_SUPERIORE.jpg"
 },
 {
+"title": "Catacombe di San Gaudioso (Napoli) 02",
+"author": "Fabien Bièvre-Perrin",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Catacombe_di_San_Gaudioso_%28Napoli%29_02.jpg"
+},
+{
 "title": "Catacombe di San Gaudioso (Napoli) 04",
 "author": "Fabien Bièvre-Perrin",
 "license": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Catacombe_di_San_Gaudioso_%28Napoli%29_04.jpg"
+},
+{
+"title": "Catacombe di San Gaudioso (Napoli) 05",
+"author": "Fabien Bièvre-Perrin",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Catacombe_di_San_Gaudioso_%28Napoli%29_05.jpg"
 },
 {
 "title": "Catacombe di San Gennaro 010",
@@ -2071,6 +2083,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Filippo_Giacomo.jpg"
 },
 {
+"title": "Font de Sant Just 2",
+"author": "AndriySadivskyy",
+"license": "CC BY-SA 3.0 es",
+"url": "https://commons.wikimedia.org/wiki/File:Font_de_Sant_Just_2.jpg"
+},
+{
 "title": "Font esedra 7",
 "author": "Baku",
 "license": "CC BY-SA-3.0-2.5-2.0-1.0",
@@ -2321,6 +2339,12 @@ const CREDITS = [
 "author": "Baku",
 "license": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Ingresso_Mare.jpg"
+},
+{
+"title": "Ingresso2 luciella",
+"author": "Baku",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Ingresso2_luciella.jpg"
 },
 {
 "title": "Insalata Caprese",
@@ -4135,6 +4159,12 @@ const CREDITS = [
 "url": "https://commons.wikimedia.org/wiki/File:Pla%C3%A7a_de_la_Barceloneta_amb_Sant_Miquel_del_Port.jpg"
 },
 {
+"title": "Plaça de la Vila de Madrid - Ateneu Barcelonès",
+"author": "Josep Renalias",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Pla%C3%A7a_de_la_Vila_de_Madrid_-_Ateneu_Barcelon%C3%A8s.jpg"
+},
+{
 "title": "Pompeii - Forum (4786639042)",
 "author": "Greg Willis from Denver, CO, usa",
 "license": "CC BY-SA 2.0",
@@ -5209,6 +5239,6 @@ const CREDITS = [
 "url": "https://unsplash.com/license"
 }
 ];
-const PHOTOS = {"mann": 3, "spaccanapoli": 2, "santachiara": 3, "gesu": 3, "duomo": 3, "domenico": 2, "sotterranea": 3, "catacombe": 3, "borbonica": 3, "santelmo": 2, "sanmartino": 2, "nuovo": 2, "ovo": 3, "plebiscito": 2, "reale": 2, "sancarlo": 2, "umberto": 3, "bosco": 2, "botanico": 2, "spagnolo": 2, "gaiola": 3, "angelonilo": 2, "donnaregina": 2, "anticaglia": 2, "filangieri": 3, "scienzenat": 3, "carmine": 2, "eligio": 2, "sanfelice": 2, "borgomarinari": 2, "pignatelli": 2, "mergellina": 2, "donnanna": 2, "pausilypon": 3, "zoo": 2, "incurabili": 3, "girolamini": 2, "palvenezia": 2, "trentaremi": 2, "filippogiacomo": 3, "giorgiomaggiore": 3, "apostoli": 3, "reginacoeli": 2, "pappacoda": 2, "gesuvecchio": 3, "spiritosanto": 3, "fonte": 2, "diomede": 3, "gravina": 3, "doria": 3, "penne": 3, "corigliano": 3, "monteoliveto": 2, "teatrobellini": 2, "annunziata": 2, "egiziaca": 2, "garibaldi": 3, "castelcapuano": 2, "incoronata": 3, "giacomo": 2, "turchini": 3, "carciofo": 2, "bovio": 3, "poste": 2, "biblioteca": 2, "molosiglio": 2, "vanvitelli": 2, "buonconsiglio": 3, "poggio": 2, "cellammare": 2, "serra": 3, "pizzofalcone": 3, "ascensione": 3, "sebeto": 2, "schilizzi": 2, "rosebery": 2, "portici": 3, "campolieto": 3, "flavio": 3, "rioneterra": 3, "mirabilis": 2, "polpo": 2, "gelato": 2, "v-quartieri": 2, "pompeji": 3, "herculaneum": 3, "capri": 3, "procida": 3, "ischia": 3, "sorrent": 2, "amalfi": 2, "caserta": 3, "paestum": 3, "pozzuoli": 2, "baia": 2, "cuma": 2, "averno": 2, "oplontis": 3, "positano": 2, "ravello": 3, "salerno": 2, "anacapri": 3, "minori": 3, "ieranto": 3, "benevento": 3, "b-sagrada": 3, "b-guell": 3, "b-batllo": 3, "b-mila": 3, "b-vicens": 2, "b-palauguell": 2, "b-musica": 2, "b-santpau": 2, "b-catedral": 2, "b-bisbe": 2, "b-rei": 2, "b-reial": 2, "b-rambla": 2, "b-boqueria": 2, "b-caterina": 2, "b-born": 2, "b-macba": 2, "b-mnac": 2, "b-font": 2, "b-miro": 2, "b-mies": 2, "b-castell": 2, "b-teleferic": 2, "b-costa": 2, "b-poble": 2, "b-olimpic": 2, "b-refugi": 2, "b-ciutadella": 2, "b-triomf": 2, "b-barceloneta": 2, "b-colom": 2, "b-maritim": 2, "b-aquarium": 2, "b-glories": 2, "b-bunkers": 2, "b-tibidabo": 3, "b-laberint": 2, "b-pedralbes": 2, "b-campnou": 2, "b-pi": 3, "b-santanna": 2, "b-palaumoja": 2, "b-ajuntament": 3, "b-muralla": 3, "b-biblioteca": 3, "b-cccb": 3, "b-sinagoga": 3, "b-raval": 3, "b-novap": 3, "b-passeig": 3, "b-palaurobert": 3, "b-punxes": 2, "b-disseny": 3, "b-musicam": 2, "b-vila": 3, "b-espanya": 3, "b-arenas": 3, "b-caixaforum": 3, "b-botanic": 3, "b-cementiri": 3, "b-ramblamar": 3, "b-cara": 3, "b-santsebastia": 3, "b-zoo": 2, "b-portolimpic": 3, "b-ramblapoblenou": 3, "b-peto": 3, "b-centrepoblenou": 3, "b-forum": 3, "b-diagonalmar": 3, "b-bellesguard": 3, "b-pavellons": 3, "b-jardins": 3, "b-turopark": 3, "b-collserola": 3, "b-mistos": 3, "b-bravas": 2, "b-jamon": 2, "b-bacalla": 2, "b-montserrat": 2, "b-girona": 2, "b-figueres": 2, "b-sitges": 2, "b-tarragona": 2, "b-colonia": 2, "b-penedes": 2, "b-tossa": 2, "b-cadaques": 2, "b-besalu": 2, "b-begur": 2, "b-pals": 3, "b-peratallada": 3, "b-capcreus": 3, "b-cardona": 3, "b-miniatura": 3, "viatoledo": 3, "hafen": 3, "greci": 3, "brigida": 3, "montesanto": 3, "maddaloni": 2, "pace": 3, "spina": 3, "micheledante": 3, "colonna": 2, "crocelucca": 2, "soriano": 3, "casacalenda": 2, "filomarino": 3, "monteleone": 3, "marigliano": 3, "giovannimare": 3, "antignano": 3, "tolentino": 3, "croci": 3, "vergini": 3, "vittoria": 3, "calabritto": 3, "tazza": 3, "lucia": 3, "siena": 3, "sirena": 2, "nisida": 3, "casina": 3, "capomiseno": 3, "astroni": 3, "esedra": 3, "ginestre": 3, "burgbaia": 3, "serapis": 3, "b-virreina": 3, "b-liceu": 3, "b-passeigborn": 3, "b-puelles": 3, "b-quadros": 3, "b-canaletes": 3, "b-lleomorera": 3, "b-quadras": 3, "b-montaner": 3, "b-calvet": 3, "b-thomas": 3, "b-sayrach": 3, "b-concepcio": 3, "b-llibertat": 3, "b-placagaudi": 3, "b-monumental": 3, "b-cargols": 3, "b-auditori": 3, "b-tresxem": 3, "b-laribal": 3, "b-verdaguer": 3, "b-alcalde": 3, "b-santjordi": 2, "b-albeniz": 3, "b-espanyaind": 3, "b-companys": 3, "b-telefport": 3, "b-rellotge": 3, "b-framis": 2, "b-historia": 2, "b-miquelport": 3, "b-llevant": 3, "b-galvany": 3, "b-guinardo": 3, "b-parcaigues": 3, "b-vallvidrera": 2, "b-oreneta": 3, "b-cervantes": 3, "b-sagratcor": 2, "belvedere": 3, "teresa": 3, "portico": 3, "annapal": 3, "orsola": 3, "poggioreale": 3, "mulini": 3, "formis": 3};
-const NOPHOTO = ["jorit", "albergo", "osservatorio", "pontirossi", "acquario", "gambrinus", "luciella", "figliovelato", "pontano", "aniello", "viviani", "moiariello", "fenestrella", "genovese", "frittatina", "casatiello", "struffoli", "delizia", "b-calcots", "b-cava"];
-const SYMBOL = ["attilio", "kalo", "nennella", "poppella", "professore", "mimi", "intramoenia", "b-4gats", "b-culleretes", "b-xampanyet", "b-calpep", "b-viader", "b-quimet", "b-covafumada", "b-marsella", "b-paixano", "b-opera", "brandi", "mexico", "b-moco", "cartastorie", "pintauro", "starita", "scaturchio", "concettina", "b-aigues", "dimatteo", "michele", "gayodin", "attanasio", "b-fideua", "b-vermut", "vigna", "spiriti", "fosse", "maradona", "municipio", "nitsch", "terracina", "b-bomba"];
+const PHOTOS = {"mann": 3, "spaccanapoli": 2, "santachiara": 3, "gesu": 3, "duomo": 3, "domenico": 2, "sotterranea": 3, "catacombe": 3, "borbonica": 3, "santelmo": 2, "sanmartino": 2, "nuovo": 2, "ovo": 3, "plebiscito": 2, "reale": 2, "sancarlo": 2, "umberto": 3, "bosco": 2, "botanico": 2, "spagnolo": 2, "gaiola": 3, "angelonilo": 2, "donnaregina": 2, "anticaglia": 2, "filangieri": 3, "scienzenat": 3, "carmine": 2, "eligio": 2, "sanfelice": 2, "borgomarinari": 2, "pignatelli": 2, "mergellina": 2, "donnanna": 2, "pausilypon": 3, "zoo": 2, "incurabili": 3, "girolamini": 2, "palvenezia": 2, "trentaremi": 2, "filippogiacomo": 3, "giorgiomaggiore": 3, "apostoli": 3, "reginacoeli": 2, "pappacoda": 2, "gesuvecchio": 3, "spiritosanto": 3, "fonte": 2, "diomede": 3, "gravina": 3, "doria": 3, "penne": 3, "corigliano": 3, "monteoliveto": 2, "teatrobellini": 2, "annunziata": 2, "egiziaca": 2, "garibaldi": 3, "castelcapuano": 2, "incoronata": 3, "giacomo": 2, "turchini": 3, "carciofo": 2, "bovio": 3, "poste": 2, "biblioteca": 2, "molosiglio": 2, "vanvitelli": 2, "buonconsiglio": 3, "poggio": 2, "cellammare": 2, "serra": 3, "pizzofalcone": 3, "ascensione": 3, "sebeto": 2, "schilizzi": 2, "rosebery": 2, "portici": 3, "campolieto": 3, "flavio": 3, "rioneterra": 3, "mirabilis": 2, "polpo": 2, "gelato": 2, "v-quartieri": 2, "pompeji": 3, "herculaneum": 3, "capri": 3, "procida": 3, "ischia": 3, "sorrent": 2, "amalfi": 2, "caserta": 3, "paestum": 3, "pozzuoli": 2, "baia": 2, "cuma": 2, "averno": 2, "oplontis": 3, "positano": 2, "ravello": 3, "salerno": 2, "anacapri": 3, "minori": 3, "ieranto": 3, "benevento": 3, "b-sagrada": 3, "b-guell": 3, "b-batllo": 3, "b-mila": 3, "b-vicens": 2, "b-palauguell": 2, "b-musica": 2, "b-santpau": 2, "b-catedral": 2, "b-bisbe": 2, "b-rei": 2, "b-reial": 2, "b-rambla": 2, "b-boqueria": 2, "b-caterina": 2, "b-born": 2, "b-macba": 2, "b-mnac": 2, "b-font": 2, "b-miro": 2, "b-mies": 2, "b-castell": 2, "b-teleferic": 2, "b-costa": 2, "b-poble": 2, "b-olimpic": 2, "b-refugi": 2, "b-ciutadella": 2, "b-triomf": 2, "b-barceloneta": 2, "b-colom": 2, "b-maritim": 2, "b-aquarium": 2, "b-glories": 2, "b-bunkers": 2, "b-tibidabo": 3, "b-laberint": 2, "b-pedralbes": 2, "b-campnou": 2, "b-pi": 3, "b-santanna": 2, "b-palaumoja": 2, "b-ajuntament": 3, "b-muralla": 3, "b-biblioteca": 3, "b-cccb": 3, "b-sinagoga": 3, "b-raval": 3, "b-novap": 3, "b-passeig": 3, "b-palaurobert": 3, "b-punxes": 2, "b-disseny": 3, "b-musicam": 2, "b-vila": 3, "b-espanya": 3, "b-arenas": 3, "b-caixaforum": 3, "b-botanic": 3, "b-cementiri": 3, "b-ramblamar": 3, "b-cara": 3, "b-santsebastia": 3, "b-zoo": 2, "b-portolimpic": 3, "b-ramblapoblenou": 3, "b-peto": 3, "b-centrepoblenou": 3, "b-forum": 3, "b-diagonalmar": 3, "b-bellesguard": 3, "b-pavellons": 3, "b-jardins": 3, "b-turopark": 3, "b-collserola": 3, "b-mistos": 3, "b-bravas": 2, "b-jamon": 2, "b-bacalla": 2, "b-montserrat": 2, "b-girona": 2, "b-figueres": 2, "b-sitges": 2, "b-tarragona": 2, "b-colonia": 2, "b-penedes": 2, "b-tossa": 2, "b-cadaques": 2, "b-besalu": 2, "b-begur": 2, "b-pals": 3, "b-peratallada": 3, "b-capcreus": 3, "b-cardona": 3, "b-miniatura": 3, "viatoledo": 3, "hafen": 3, "greci": 3, "brigida": 3, "montesanto": 3, "maddaloni": 2, "pace": 3, "spina": 3, "micheledante": 3, "colonna": 2, "crocelucca": 2, "soriano": 3, "casacalenda": 2, "filomarino": 3, "monteleone": 3, "marigliano": 3, "giovannimare": 3, "antignano": 3, "tolentino": 3, "croci": 3, "vergini": 3, "vittoria": 3, "calabritto": 3, "tazza": 3, "lucia": 3, "siena": 3, "sirena": 2, "nisida": 3, "casina": 3, "capomiseno": 3, "astroni": 3, "esedra": 3, "ginestre": 3, "burgbaia": 3, "serapis": 3, "b-virreina": 3, "b-liceu": 3, "b-passeigborn": 3, "b-puelles": 3, "b-quadros": 3, "b-canaletes": 3, "b-lleomorera": 3, "b-quadras": 3, "b-montaner": 3, "b-calvet": 3, "b-thomas": 3, "b-sayrach": 3, "b-concepcio": 3, "b-llibertat": 3, "b-placagaudi": 3, "b-monumental": 3, "b-cargols": 3, "b-auditori": 3, "b-tresxem": 3, "b-laribal": 3, "b-verdaguer": 3, "b-alcalde": 3, "b-santjordi": 2, "b-albeniz": 3, "b-espanyaind": 3, "b-companys": 3, "b-telefport": 3, "b-rellotge": 3, "b-framis": 2, "b-historia": 2, "b-miquelport": 3, "b-llevant": 3, "b-galvany": 3, "b-guinardo": 3, "b-parcaigues": 3, "b-vallvidrera": 2, "b-oreneta": 3, "b-cervantes": 3, "b-sagratcor": 2, "belvedere": 3, "teresa": 3, "portico": 3, "annapal": 3, "orsola": 3, "poggioreale": 3, "mulini": 3, "formis": 3, "gaudioso": 3};
+const NOPHOTO = ["jorit", "albergo", "osservatorio", "pontirossi", "acquario", "gambrinus", "figliovelato", "pontano", "aniello", "viviani", "moiariello", "fenestrella", "genovese", "frittatina", "casatiello", "struffoli", "delizia", "b-calcots", "b-cava", "sanframo", "aram", "b-eulalia"];
+const SYMBOL = ["attilio", "kalo", "nennella", "poppella", "professore", "mimi", "intramoenia", "b-4gats", "b-culleretes", "b-xampanyet", "b-calpep", "b-viader", "b-quimet", "b-covafumada", "b-marsella", "b-paixano", "b-opera", "brandi", "mexico", "b-moco", "cartastorie", "pintauro", "starita", "scaturchio", "concettina", "b-aigues", "dimatteo", "michele", "gayodin", "attanasio", "b-fideua", "b-vermut", "vigna", "spiriti", "fosse", "maradona", "municipio", "nitsch", "terracina", "b-bomba", "succorpo"];

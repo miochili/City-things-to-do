@@ -1,6 +1,6 @@
 # Neapel und Barcelona
 
-Reiseführer als normale Website: 366 Orte, Karte, Spaziergänge, Essen, Ausflüge, Quiz und Merkliste auf Deutsch, Englisch und Spanisch.
+Reiseführer als normale Website: 372 Orte, Karte, Spaziergänge, Essen, Ausflüge, Quiz und Merkliste auf Deutsch, Englisch und Spanisch.
 Reines HTML, CSS und JavaScript, kein Build-Schritt.
 
 **Adresse:** https://miochili.github.io/City-things-to-do/

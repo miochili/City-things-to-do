@@ -1,7 +1,7 @@
 // Damit die Website auch ohne Internet funktioniert.
 // Seite und Texte: immer zuerst aus dem Netz, sonst die gespeicherte Fassung. Bilder und Karte: zuerst aus dem Speicher.
 // Wenn sich ein vorhandenes Bild oder ein Kartenteil ändert, MEDIA hier und in extras.js hochzählen.
-const SHELL = "reise-seite-4", MEDIA = "reise-bilder-2";
+const SHELL = "reise-seite-5", MEDIA = "reise-bilder-2";
 const FILES = ["./", "style.css", "schrift/schrift.css", "manifest.webmanifest", ...["daten", "neapel", "barcelona", "lage", "wege", "alben", "ausfluege", "ideen", "wissen", "bahn", "aktuell", "bildnachweise", "karte", "quiz", "app", "start", "extras"].map(f => f + ".js"),
   "schrift/figtree-latin.woff2", "schrift/figtree-latin-ext.woff2", "schrift/youngserif-latin.woff2", "schrift/youngserif-latin-ext.woff2"];
 
