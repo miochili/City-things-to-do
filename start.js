@@ -68,7 +68,7 @@ function wayHtml(k, dest) { // Abschnitt „So kommst du hin“ auf jeder Ortsse
     w.first >= .7 ? li(svg(WALK), `<b>${W(w.first)}</b> ${T("wTo").replace("{}", esc(w.legs[0].from))}`) : "",
     ...w.legs.map((g, i) => li(pill(g), `<b>${T("wRide").replace("{}", esc(g.from)).replace("{}", esc(g.to))}</b> ${g.stops === 1 ? T("wStop") : T("wStops").replace("{}", g.stops)}`)),
     w.last > 25 ? bus(ride(w.last)) : w.last >= .7 ? li(svg(WALK), `<b>${W(w.last)}</b> ${T("wGoal")}`) : ""].join("");
-  return `<section class="osec hin"><h2>${T("hWay")}</h2><p class="from">${T("wFrom")} <b>${esc(baseName())}</b> <a href="${url("plan")}">${T(hotel() ? "wChange" : "wSet")}</a></p>
+  return `<section class="osec hin"><h2>${T("hWay")}</h2><p class="from">${T("wFrom")} <b>${esc(baseName())}</b>${hotel() ? "" : ` <a href="${url("plan")}">${T("wSet")}</a>`}</p>
   <p class="total">${T("wTotal").replace("{}", five(w.min))}</p><ol class="way">${steps}</ol>${far ? `<p class="note">${T("wFar")}</p>` : ""}
   <div class="dact">${ext(baseUrl(dest, "transit"), T("wTransit"), "btn")}${ext(baseUrl(dest, "walking"), T("wFoot"))}</div><p class="note">${T("wNote")}</p></section>`;
 }
@@ -78,14 +78,32 @@ const WALK = '<circle cx="13" cy="4" r="1.800"/><path d="M12.500 8.500 10 14l3 3
 const CUTLERY = '<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.500 1-4 4-4 8h4"/>';
 
 // ---------- Eingabe ----------
+const suchform = s => plain(s.replace(/[’'`´]/g, " ")).replace(/[^a-z0-9]+/g, " ").trim(); // „dell’Amore“ wird zu „dell amore“
 let places_ = {}, hits = [];
 const startList = () => places_[city] ??= fetch(`start/${city}.json`).then(r => { if (!r.ok) throw Error(r.status); return r.json(); })
-  .then(d => [...d.h.map(x => ({ n: x[0], p: [x[1], x[2]], h: 1 })), ...d.s.map(x => ({ n: x[0], p: [x[1], x[2]] }))].map(x => ({ ...x, f: plain(x.n) }))).catch(e => { delete places_[city]; throw e; });
-function findStart(q, L) { // jedes Wort muss vorkommen; Wortanfänge und Unterkünfte zuerst
-  const W = plain(q).replace(/\d+[a-z]?$/, "").split(/[\s,.]+/).filter(w => w && !["hotel", "b&b", "bb", "in", "neapel", "napoli", "naples", "barcelona"].includes(w)), all = W.length ? W : plain(q).split(/\s+/).filter(Boolean);
-  const own = SCHNELL[city].map(x => ({ n: t(x.n), p: x.p, f: plain(x.n.join(" ")), own: x }));
-  const score = x => all.reduce((s, w) => s + (new RegExp("(^|[^a-z0-9])" + w.replace(/[^a-z0-9]/g, "\\$&")).test(x.f) ? 3 : 1), 0) + (x.f === all.join(" ") ? 5 : 0) + (x.f.startsWith(all[0]) ? 2 : 0) + (x.own ? 3 : 0) + (x.h ? .5 : 0) - x.f.length / 60;
-  return [...own, ...L].filter(x => all.every(w => x.f.includes(w))).map(x => [score(x), x]).sort((a, b) => b[0] - a[0]).slice(0, 8).map(x => x[1]);
+  .then(d => [...d.h.map(x => ({ n: x[0], p: [x[1], x[2]], h: 1 })), ...d.s.map(x => ({ n: x[0], p: [x[1], x[2]] }))].map(x => ({ ...x, f: suchform(x.n) }))).catch(e => { delete places_[city]; throw e; });
+const LEER = "hotel b bb bnb in neapel napoli naples barcelona".split(" "), KLEINWORT = "la il lo le l i de di da del dell della dei degli the and e y el via".split(" ");
+function abstand(a, b) { // Tippfehler zwischen zwei Wörtern, vertauschte Nachbarn zählen einmal
+  const D = [...Array(a.length + 1)].map((_, i) => [i]); for (let j = 1; j <= b.length; j++) D[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+    D[i][j] = Math.min(D[i - 1][j] + 1, D[i][j - 1] + 1, D[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) D[i][j] = Math.min(D[i][j], D[i - 2][j - 2] + 1);
+  }
+  return D[a.length][b.length];
+}
+function aehnlich(w, v) { // 0 bis 1; das getippte Wort darf auch nur der Anfang sein
+  const max = w.length < 4 ? 0 : w.length < 7 ? 1 : 2, d = Math.min(abstand(w, v), v.length > w.length ? abstand(w, v.slice(0, w.length)) + .3 : 9);
+  return d <= max + .3 ? 1 - d / (w.length + 1) : 0;
+}
+function findStart(q, L) { // jedes Wort muss vorkommen; sonst ähnlich geschriebene Namen
+  const words = suchform(q).replace(/ \d+[a-z]?$/, "").split(" ").filter(Boolean), W = words.filter(w => !LEER.includes(w)), all = W.length ? W : words;
+  if (!all.length) return [];
+  const own = SCHNELL[city].map(x => ({ n: t(x.n), p: x.p, f: suchform(x.n.join(" ")), own: x })), A = [...own, ...L];
+  const score = x => all.reduce((s, w) => s + ((" " + x.f).includes(" " + w) ? 3 : 1), 0) + (x.f === all.join(" ") ? 5 : 0) + (x.f.startsWith(all[0]) ? 2 : 0) + (x.own ? 3 : 0) + (x.h ? .5 : 0) - x.f.length / 60;
+  const top = X => X.sort((a, b) => b[0] - a[0]).slice(0, 8).map(x => x[1]), exakt = A.filter(x => all.every(w => x.f.includes(w)));
+  if (exakt.length) return top(exakt.map(x => [score(x), x]));
+  const K = all.filter(w => !KLEINWORT.includes(w) && w.length > 2), must = Math.ceil(K.length * .6);
+  return top(A.map(x => { const V = x.f.split(" "), S = K.map(w => Math.max(0, ...V.map(v => aehnlich(w, v)))), n = S.filter(Boolean).length; return [n && n >= must ? S.reduce((a, b) => a + b, 0) - V.length / 40 + (x.h && !/^(via|vico|piazza|corso|carrer|calle|avinguda)/.test(all[0]) ? .1 : 0) : 0, x]; }).filter(x => x[0] > 0));
 }
 async function suggest() {
   const q = $("hq")?.value.trim() || "", box = $("hlist");
@@ -109,9 +127,9 @@ function readPlan(arg) {
   if (/^[1-7]$/.test(d)) plan = { d: +d, pace: /^[012]$/.test(pace) ? +pace : 1, wish: (wish || "").split(".").filter(w => WISH.includes(w)), date: /^\d{8}$/.test(date) && !isNaN(asDate(date)) ? date : iso(new Date()), mix: Math.min(99, +mix || 0) };
   if (!plan.date) plan.date = iso(new Date());
 }
-const NASCHEN = "gambrinus mexico scaturchio professore intramoenia pintauro attanasio poppella gayodin b-viader b-opera b-marsella".split(" "); // Cafés und Konditoreien, nicht als Mittagessen
+const NASCHEN = "chaletciro carraturo mennella gambrinus mexico scaturchio professore intramoenia pintauro attanasio poppella gayodin b-viader b-opera b-marsella".split(" "); // Cafés und Konditoreien, nicht als Mittagessen
 const hoursOf = p => { const x = p[7].split("–").map(v => parseFloat(v.replace(",", "."))); return (x[0] + x.at(-1)) / 2; };
-const special = p => Array.isArray(p[5]) && /einzelnen Tagen|bestimmten Abenden|einigen Tagen|Anmeldung|Terminen|Konzerten|Veranstaltungen|Nur von außen|^Je nach Saison|Meist Sa/.test(p[5][0]); // nur an einzelnen Tagen offen: nicht fest einplanen
+const special = p => Array.isArray(p[5]) && /einzelnen Tagen|bestimmten Abenden|einigen Tagen|Anmeldung|Terminen|Konzerten|Veranstaltungen|Nur von außen|^Je nach Saison|Meist Sa|Vorstellungen|Badesaison|warmen Zeit/.test(p[5][0]); // nur an einzelnen Tagen offen: nicht fest einplanen
 function noise(k) { let h = plan.mix * 7919 + 17; for (const c of k) h = (h * 31 + c.charCodeAt(0)) % 100003; return plan.mix ? h / 100003 * 5 : 0; }
 function makePlan() {
   const c = C(), lokal = c.regions.find(r => r[0] === "lokal")[3].split(" "), used = new Set(), days = [], beach = SUCHWORTE.orte.find(x => x[0].startsWith("strand"))[1].split(" "), budget = [4.5, 6.5, 8.5][plan.pace], most = [5, 8, 10][plan.pace];
@@ -172,13 +190,13 @@ PAGES.plan = arg => {
   const h = hotel(), day = new Intl.DateTimeFormat(lang, { weekday: "short", day: "numeric", month: "short" }), D = days_[planDay], seg = (id, cur, L, label) => `<div class="field"><span id="l-${id}">${label}</span><div class="rnum" role="group" aria-labelledby="l-${id}">${L.map(([v, n]) => `<button data-pl="${id}:${v}" id="pl-${id}-${v}" aria-pressed="${v === cur}">${n}</button>`).join("")}</div></div>`;
   const near = h ? C().places.filter(p => !shut(p[0])).map(p => [foot(h.p, GEO[p[0]]), p]).sort((a, b) => a[0] - b[0]) : [], spots = near.filter(x => !x[1][1].includes("lokal")).slice(0, 4), eat = near.filter(x => x[1][1].includes("lokal")).slice(0, 2), tours = toursNear().slice(0, 3);
   const st = h && net().N.map(x => [foot(h.p, x.p), x.s]).sort((a, b) => a[0] - b[0])[0];
-  return `<section class="band soft plan">${head(T("hPlan2"), T("pPlan2"))}
-  <div class="hbox"><h2 class="h3">${T("hWhere")}</h2>${h ? `<div class="hset"><p><b>${esc(t(h.n))}</b>${st ? `<span>${T("hStation").replace("{}", esc(st[1])).replace("{}", five(st[0]))}</span>` : ""}</p><button class="btn line" id="hdel">${T("wChange")}</button></div>` : `<form id="hform" autocomplete="off"><input type="search" id="hq" autocomplete="off" placeholder="${T("hAsk")}" aria-label="${T("hAskL")}" aria-controls="hlist"><button class="btn">${T("find")}</button></form><div id="hlist" class="hlist" aria-live="polite"></div>
-  <p class="pills quick"><button id="hme">${T("hMe")}</button>${SCHNELL[city].map((x, i) => `<button data-quick="${i}">${esc(t(x.n))}</button>`).join("")}</p><p class="note">${T("hPrivate")}</p>`}</div>
+  return `<section class="band soft plan${h ? " mit" : ""}">${head(T(h ? "hYour" : "hPlan2"), T(h ? "pPlan3" : "pPlan2"))}
+  ${h ? `<p class="hline">${T("hLine").replace("{}", `<b>${esc(t(h.n))}</b>`)}${st ? ` ${T("hStation").replace("{}", esc(st[1])).replace("{}", five(st[0]))}.` : ""} <button id="hdel">${T("wChange")}</button></p>` : `<div class="hbox"><h2 class="h3">${T("hWhere")}</h2><form id="hform" autocomplete="off"><input type="search" id="hq" autocomplete="off" placeholder="${T("hAsk")}" aria-label="${T("hAskL")}" aria-controls="hlist"><button class="btn">${T("find")}</button></form><div id="hlist" class="hlist" aria-live="polite"></div>
+  <p class="pills quick"><button id="hme">${T("hMe")}</button>${SCHNELL[city].map((x, i) => `<button data-quick="${i}">${esc(t(x.n))}</button>`).join("")}</p><p class="note">${T("hPrivate")}</p></div>`}
   <div class="pbox"><h2 class="h3">${T("hWish")}</h2>${seg("d", plan.d, [1, 2, 3, 4, 5].map(n => [n, n]), T("pDays"))}${seg("pace", plan.pace, TEXT.paces.map((x, i) => [i, t(x)]), T("pPace"))}
   <div class="field"><label for="pdate">${T("pDate")}</label><input type="date" id="pdate" value="${plan.date.replace(/(\d{4})(\d\d)(\d\d)/, "$1-$2-$3")}"></div>
   <div class="field wide"><span id="l-wish">${T("pWish")}</span><div class="chips wrap" role="group" aria-labelledby="l-wish">${WISH.filter(w => C().places.some(p => has(p, w))).map(w => `<button data-wish="${w}" id="w-${w}" aria-pressed="${plan.wish.includes(w)}">${t(CATS.find(x => x[0] === w)[1])}</button>`).join("")}</div></div></div></section>
-  <section class="band tpage" id="planres"><div class="head"><h2>${T("hYour")}</h2><p>${T("fromX").replace("{}", esc(baseName()))}</p></div>${D ? `
+  <section class="band tpage" id="planres"><div class="head"><h2>${T(h ? "hDays" : "hYour")}</h2><p>${T("fromX").replace("{}", esc(baseName()))}</p></div>${D ? `
   <div class="chips wrap days_" role="group" aria-label="${T("pDays")}">${days_.map((x, i) => `<button data-day="${i}" id="day-${i}" aria-pressed="${i === planDay}">${T("dayN").replace("{}", i + 1)}<small>${day.format(x.date)}</small></button>`).join("")}</div>
   <div class="tact"><p class="stat">${T("stops").replace("{}", D.S.length)}, ${T("tourStat").replace("{}", num(length(D.S).toFixed(1))).replace("{}", mins(length(D.S)))}</p>${ext(dayUrl(D.S), T("rMap"), "btn")}<button class="btn line" data-saveall="${D.S.join(" ")}">${T("rSave")}</button>${shareBtn(planHash(), T("hYour"))}<button class="btn line" id="pmix">${T("pMix")}</button></div>
   <div class="tgrid"><div class="minimap tall" id="slot"></div><ol class="stops timed"><li class="legs">${T("fromX").replace("{}", esc(baseName()))}: ${wayText(D.S[0])}</li>${(() => { let i = 0; return D.rows.map(r => { const p = r.k && place(r.k); return r.food ? `<li class="eat"><i>${svg(CUTLERY)}</i>${p ? pic(r.k, "") : ""}<div><time>${clock(r.at)}</time><b>${T("lunch")}</b><span>${p ? `<a href="${url("ort", r.k)}">${esc(p[2])}</a>` : T("lunchFree")}</span></div></li>` : `${i ? `<li class="legs">${T("walk").replace("{}", mins(km(D.S[i - 1], r.k)))}</li>` : ""}<li><i>${++i}</i>${pic(r.k, "")}<div><time>${clock(r.at)}</time><a href="${url("ort", r.k)}"><b>${esc(p[2])}</b></a><span>${[dur(p[7]), price(p[8])].filter(Boolean).join(", ")}</span></div></li>`; }).join(""); })()}<li class="legs">${T("backX").replace("{}", clock(D.end))}: ${wayText(D.S.at(-1))}</li></ol></div><p class="note">${T("planNote")}</p>` : `<p class="none">${T("rNone")}</p>`}</section>

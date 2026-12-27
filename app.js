@@ -113,7 +113,7 @@ const PAGES = {
     <div class="herotext"><h1>${t(c.title)}</h1><p>${t(c.intro)}</p><div class="cta"><a class="btn" href="${url("sehen")}">${T("ctaA")}</a><a class="btn ghost" href="${url("karte")}">${T("ctaB")}</a></div></div></section>
     <form class="find" id="find" role="search"><input type="search" id="findq" autocomplete="off" placeholder="${T("findAll")}" aria-label="${T("search")}"><button class="btn">${T("find")}</button></form>
     <section class="facts">${c.facts.map(([a, b]) => `<div><b>${t(a)}</b><span>${t(b)}</span></div>`).join("")}</section>
-    <section class="teaser"><div><h2>${hotel() ? T("fromX").replace("{}", esc(baseName())) : T("hStartTeaser")}</h2><p>${T(hotel() ? "pStartSet" : "pStartTeaser")}</p></div><a class="btn" href="${url("plan")}">${T(hotel() ? "bPlanGo" : "bStart")}</a></section>${notices()}
+    ${hotel() ? "" : `<section class="teaser"><div><h2>${T("hStartTeaser")}</h2><p>${T("pStartTeaser")}</p></div><a class="btn" href="${url("plan")}">${T("bStart")}</a></section>`}${notices()}
     <section class="band"><div class="head"><h2>${T("hTop")}</h2><p>${T("pTop")}</p></div><div class="top8">${c.top.map(place).map(p => `<a class="big" href="${url("ort", p[0])}">${pic(p[0], "", false, "(max-width:700px) 45vw, 300px")}<span><b>${esc(p[2])}</b>${[dur(p[7]), price(p[8])].filter(Boolean).join(", ")}</span></a>`).join("")}</div></section>
     ${under()}
     <section class="band mood"><div class="head"><h2>${T("hMood")}</h2><p>${T("pIdeen")}</p></div><p class="pills">${IDEEN[city].map(([k, n]) => `<a href="#${city}-idee-${k}">${t(n)}</a>`).join("")}</p></section>
@@ -242,7 +242,7 @@ function viertelSeite(k) {
   return `<article class="ort"><nav class="crumb"><button id="back">${svg(ICON.back)}${T("back")}</button><a href="${url("viertel")}">${T("hAreas")}</a></nav>
     <div class="ortgrid"><div class="gal"><figure class="gbig">${pic(k, n, true, "(max-width:1020px) 100vw, 700px")}</figure></div>
     <div class="otext"><h1>${n}</h1><p class="lead">${t(x)}</p><dl class="vdl">${TEXT.vRows.map((r, j) => `<div><dt>${t(r)}</dt><dd>${t(V.x[j])}</dd></div>`).join("")}<div><dt>${T("stop")}</dt><dd>${esc(halt[1])}, ${T("walk").replace("{}", Math.max(5, Math.round(halt[0] / 5) * 5))}</dd></div></dl>
-    <div class="dact"><button class="btn" data-wohnen="${k}">${T("vHere")}</button>${shareBtn(url("viertel", k), n)}</div><p class="note">${T("vHereP")}</p></div></div>
+    <div class="dact">${hotel() ? "" : `<button class="btn" data-wohnen="${k}">${T("vHere")}</button>`}${shareBtn(url("viertel", k), n)}</div>${hotel() ? "" : `<p class="note">${T("vHereP")}</p>`}</div></div>
     <section class="osec"><h2>${T("vSee")}</h2>${row(top)}</section>
     ${essen.length ? `<section class="osec"><h2>${T("vEat")}</h2>${row(essen)}</section>` : ""}
     <section class="omap osec"><h2>${T("vMap").replace("{}", sehen.length)}</h2><div class="minimap" id="slot"></div></section>

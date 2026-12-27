@@ -7,6 +7,7 @@ const TIBI = ["Der Wald rundherum ist wegen der Afrikanischen Schweinepest gespe
 const BUCHT = ["Die Metro M2 fährt bis zum 10. April 2027 nicht zwischen Campi Flegrei und Pozzuoli. Nimm die Cumana-Bahn ab Montesanto.","Until 10 April 2027 metro M2 does not run between Campi Flegrei and Pozzuoli. Take the Cumana line from Montesanto.","Hasta el 10 de abril de 2027 el metro M2 no circula entre Campi Flegrei y Pozzuoli. Toma la Cumana desde Montesanto."];
 const FEIER = ["Über die Feiertage bis zum 5. Januar 2027 täglich offen, auch mittwochs, außer am 31. Dezember. Nur mit Buchung.","Open daily over the holidays until 5 January 2027, Wednesdays included, except 31 December. Booking required.","Abierto a diario en fiestas hasta el 5 de enero de 2027, también los miércoles, salvo el 31 de diciembre. Solo con reserva."];
 const AKTUELL = {
+  montenuovo: { zu: 1, x: ["Seit dem Erdbeben vom 31. Juli 2026 ist der Weg bis auf Weiteres gesperrt.","The path has been closed until further notice since the earthquake of 31 July 2026.","El sendero está cerrado hasta nuevo aviso desde el terremoto del 31 de julio de 2026."] },
   catacombe: { auf: 1, bis: "2027-01-05", x: FEIER }, gaudioso: { auf: 1, bis: "2027-01-05", x: FEIER }, fontanelle: { auf: 1, bis: "2027-01-05", x: FEIER },
   "b-aigues": { zu: 1, x: PARK },
   "b-vallvidrera": { zu: 1, x: PARK },
@@ -21,7 +22,7 @@ const AKTUELL = {
   capodimonte: { x: ["Teile des Museums werden umgebaut, der dritte Stock und viele Säle im ersten waren zuletzt zu. Die Meisterwerke hängen im zweiten Stock.","Parts of the museum are being rebuilt; the third floor and many first-floor rooms were recently closed. The masterpieces are on the second floor.","Parte del museo está en obras: la tercera planta y muchas salas de la primera estaban cerradas. Las obras maestras están en la segunda."] },
   ovo: { bis: "2027-01-08", x: ["Nach drei Jahren wieder offen: bis zum 8. Januar 2027 gratis, 10–13 und 14–18 Uhr, nicht am 1. Januar. Platz auf ovum.show buchen.","Open again after three years: free until 8 January 2027, 10:00–13:00 and 14:00–18:00, not on 1 January. Book at ovum.show.","Abierto de nuevo tras tres años: gratis hasta el 8 de enero de 2027, 10–13 y 14–18 h, salvo el 1 de enero. Reserva en ovum.show."] },
   rioneterra: { zu: 1, x: ["Seit dem Erdbeben vom 31. Juli 2026 geschlossen, bis alles geprüft ist.","Closed since the earthquake of 31 July 2026 until safety checks are done.","Cerrado desde el terremoto del 31 de julio de 2026, hasta terminar las inspecciones."] },
-  flavio: { bis: "2027-04-10", x: BUCHT }, serapis: { bis: "2027-04-10", x: BUCHT }, pozzuoli: { bis: "2027-04-10", x: BUCHT }
+  flavio: { bis: "2027-04-10", x: BUCHT }, serapis: { bis: "2027-04-10", x: BUCHT }, pozzuoli: { bis: "2027-04-10", x: BUCHT }, antonino: { bis: "2027-04-10", x: BUCHT }
 };
 // Strecken, die gerade nicht fahren: Linie, ab dieser Haltestelle (sonst ganz), Ende
 const GESPERRT = {

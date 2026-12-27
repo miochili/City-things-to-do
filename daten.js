@@ -8,7 +8,7 @@ const TEXT = {
   hIdeas: ["Was passt zu dir?","What suits you?","¿Qué va contigo?"],
   pIdeas: ["Jede Antwort sortiert Orte aus. Am Ende bleibt genau einer übrig: dein Ort für heute.","Every answer rules places out. In the end exactly one is left: your place for today.","Cada respuesta descarta lugares. Al final queda solo uno: tu lugar para hoy."],
   modes: [["Quiz","Quiz","Quiz"],["Zufall","Random","Al azar"]], qStep: ["Frage {} von {}","Question {} of {}","Pregunta {} de {}"], qBack: ["Zurück","Back","Atrás"], qAgain: ["Quiz neu starten","Restart quiz","Repetir quiz"],
-  qResult: ["Dein Programm","Your programme","Tu programa"], qMatch: ["passt zu {} %","{}% match","encaja al {} %"],
+  qResult: ["Dein Programm","Your programme","Tu programa"], qMatch: ["passt zu {} %","{}% match","encaja al {} %"], qWhy: ["Darum passt er zu dir","Why it suits you","Por qué encaja contigo"], qAlso: ["Das könnte dir auch gefallen","You might also like","También te puede gustar"], qRound: ["Gleich in der Nähe","Close by","Muy cerca"], qRoundP: ["Mach daraus eine kleine Runde: etwa {} Minuten zu Fuß.","Turn it into a short walk: about {} minutes on foot.","Conviértelo en un paseo corto: unos {} minutos a pie."], qRoute: ["Runde in Google Maps","Walk in Google Maps","Paseo en Google Maps"], qSkip: ["Egal, nächste Frage","No preference, next","Me da igual, siguiente"], qNone: ["Keinen von beiden","Neither of them","Ninguno de los dos"],
   rWhat: ["Worauf hast du Lust?","What do you feel like?","¿Qué te apetece?"], rWhere: ["Wo?","Where?","¿Dónde?"], rAny: ["Überall","Anywhere","En cualquier sitio"], rAll: ["Überrasch mich","Surprise me","Sorpréndeme"], rNum: ["Wie viele Orte?","How many places?","¿Cuántos lugares?"],
   rGo: ["Zufällig auswählen","Pick at random","Elegir al azar"], rOne: ["1 Ort","1 place","1 lugar"], rMany: ["{} Orte","{} places","{} lugares"],
   rNone: ["Dafür gibt es hier keinen Ort. Wähle ein anderes Thema oder eine andere Gegend.","No place matches here. Choose another theme or area.","No hay lugares así aquí. Elige otro tema u otra zona."],
@@ -39,9 +39,10 @@ const TEXT = {
   hNone: ["Nicht gefunden. Gib die Straße ohne Hausnummer ein oder tippe unten auf eine Gegend.","Not found. Enter the street without a number or tap an area below.","No encontrado. Escribe la calle sin número o toca una zona de abajo."], hNoList: ["Die Liste lädt gerade nicht. Tippe unten auf eine Gegend.","The list is not loading right now. Tap an area below.","La lista no se carga ahora. Toca una zona de abajo."],
   hDone: ["Gemerkt. Alle Wege starten jetzt dort.","Saved. All routes now start there.","Guardado. Todas las rutas empiezan ahí."], hStation: ["Nächste Haltestelle: {}, etwa {} Min. zu Fuß","Nearest stop: {}, about {} min on foot","Parada más cercana: {}, a unos {} min a pie"],
   hWish: ["Was möchtest du?","What would you like?","¿Qué te gustaría?"], pDays: ["Tage","Days","Días"], pPace: ["Tempo","Pace","Ritmo"], paces: [["Gemütlich","Relaxed","Tranquilo"],["Normal","Normal","Normal"],["Viel sehen","See a lot","Ver mucho"]], pDate: ["Erster Tag","First day","Primer día"], pWish: ["Interessen (nichts gewählt: von allem etwas)","Interests (none chosen: a bit of everything)","Intereses (sin elegir: un poco de todo)"],
+  hLine: ["Du startest bei {}.","You start at {}.","Empiezas en {}."], pPlan3: ["Wähle, wie viele Tage du bleibst und was du magst. Jeder Tag beginnt und endet an deiner Unterkunft.","Choose how many days you are staying and what you like. Every day starts and ends where you are staying.","Elige cuántos días te quedas y qué te gusta. Cada día empieza y acaba en tu alojamiento."], hDays: ["Deine Tage","Your days","Tus días"],
   hYour: ["Dein Plan","Your plan","Tu plan"], fromX: ["Ab {}","From {}","Desde {}"], backX: ["Zurück gegen {}","Back around {}","Vuelta hacia las {}"], dayN: ["Tag {}","Day {}","Día {}"], pMix: ["Andere Orte vorschlagen","Suggest other places","Proponer otros lugares"], lunch: ["Pause zum Essen","Lunch break","Pausa para comer"], lunchFree: ["Such dir etwas in der Nähe","Pick something nearby","Elige algo cerca"],
   planNote: ["Uhrzeiten sind Vorschläge. Orte, die an diesem Wochentag geschlossen sind, kommen nicht vor. Feiertage und Öffnungszeiten bitte vorher prüfen.","Times are suggestions. Places closed on that weekday are left out. Please check public holidays and opening times first.","Las horas son orientativas. No aparecen lugares que cierran ese día. Consulta antes festivos y horarios."],
-  hToursH: ["Spaziergänge nahe deiner Unterkunft","Walks near where you are staying","Paseos cerca de tu alojamiento"], hNearH: ["Gleich um die Ecke","Just round the corner","A la vuelta de la esquina"], hStartTeaser: ["Wo ist dein Hotel?","Where is your hotel?","¿Dónde está tu hotel?"], pStartTeaser: ["Trag es ein, und alle Touren, Wege und dein Tagesplan starten dort.","Enter it, and all walks, directions and your day plan will start there.","Escríbelo y todos los paseos, trayectos y tu plan empezarán allí."], pStartSet: ["Alle Touren, Wege und dein Tagesplan starten hier.","All walks, directions and your day plan start here.","Todos los paseos, trayectos y tu plan empiezan aquí."], bStart: ["Hotel eingeben und planen","Enter hotel and plan","Escribir hotel y planificar"], bPlanGo: ["Plan ansehen","View plan","Ver plan"],
+  hToursH: ["Spaziergänge nahe deiner Unterkunft","Walks near where you are staying","Paseos cerca de tu alojamiento"], hNearH: ["Gleich um die Ecke","Just round the corner","A la vuelta de la esquina"], hStartTeaser: ["Wo ist dein Hotel?","Where is your hotel?","¿Dónde está tu hotel?"], pStartTeaser: ["Trag es ein, und alle Touren, Wege und dein Tagesplan starten dort.","Enter it, and all walks, directions and your day plan will start there.","Escríbelo y todos los paseos, trayectos y tu plan empezarán allí."], bStart: ["Hotel eingeben und planen","Enter hotel and plan","Escribir hotel y planificar"],
   hWay: ["So kommst du hin","How to get there","Cómo llegar"], wFrom: ["Ab","From","Desde"], wChange: ["Ändern","Change","Cambiar"], wSet: ["Dein Hotel eintragen","Enter your hotel","Escribir tu hotel"], wTotal: ["Etwa {} Minuten","About {} minutes","Unos {} minutos"], ca: ["ca. {} Min.","about {} min","unos {} min"], withX: ["mit {}","by {}","en {}"], wWalk: ["{} Min. zu Fuß","{} min walk","{} min a pie"], wTo: ["zur Haltestelle {}","to {} station","hasta la parada {}"], wGoal: ["bis zum Ziel","to your destination","hasta el destino"], wRide: ["{} bis {}","{} to {}","{} hasta {}"], wStop: ["1 Halt","1 stop","1 parada"], wStops: ["{} Halte","{} stops","{} paradas"],
   wBus: ["Bus oder Taxi","Bus or taxi","Autobús o taxi"], wFar: ["Welcher Bus gerade fährt, zeigt dir Google Maps mit dem Knopf unten.","Tap the button below and Google Maps shows which bus is running.","Con el botón de abajo, Google Maps te muestra qué autobús pasa."], wTransit: ["Mit Bus und Bahn","By public transport","En transporte público"], wFoot: ["Zu Fuß","On foot","A pie"], wNote: ["Geschätzte Zeiten. Google Maps zeigt aktuelle Abfahrten und Störungen.","Estimated times. Google Maps shows live departures and disruptions.","Tiempos estimados. Google Maps muestra salidas e incidencias actuales."], tStart: ["Von {} zum Start: {}","From {} to the start: {}","De {} al inicio: {}"],
   zu: ["Zurzeit gesperrt","Closed for now","Cerrado por ahora"], hint: ["Gerade wichtig","Good to know right now","Importante ahora"], stand: ["Geprüft am {}","Checked on {}","Comprobado el {}"],
@@ -109,41 +110,48 @@ const SUCHWORTE = {
   streng: "geheimtipp geheim hidden secret secreto",
   blick: "aussicht ausblick view vista mirador", geheim: "geheimtipp hidden gem joya",
   orte: [
-    ["pizza pizzeria", "michele sorbillo starita dimatteo concettina brandi attilio kalo"],
-    ["kaffee cafe coffee", "gambrinus mexico scaturchio professore intramoenia b-4gats b-viader b-opera"],
-    ["strand baden schwimmen beach swim playa nadar", "gaiola marechiaro donnanna capomiseno b-barceloneta b-santsebastia b-forum b-portolimpic"],
-    ["markt market mercado", "pignasecca nolana vergini antignano b-boqueria b-caterina b-santantoni b-encants"],
+    ["pizza pizzeria", "michele sorbillo starita dimatteo concettina brandi attilio kalo trianon masardona pellone umbertorist"],
+    ["kaffee cafe coffee", "gambrinus chaletciro carraturo mexico scaturchio professore intramoenia b-4gats b-viader b-opera"],
+    ["strand baden schwimmen beach swim playa nadar", "gaiola diaz elena marechiaro donnanna capomiseno b-barceloneta b-santsebastia b-forum b-portolimpic"],
+    ["markt market mercado", "pignasecca nolana vergini antignano mercatino mercato b-boqueria b-caterina b-santantoni b-encants"],
     ["einkaufen shoppen shopping laden shops compras tiendas", "viatoledo scarlatti calabritto pontechiaia armeno umberto b-passeig b-arenas b-rambla"],
-    ["faehre fahre schiff ferry boat barco", "hafen mergellina"], ["fussball fußball football soccer futbol", "stadio maradona b-campnou"], ["vesuv blick vesuvius vesubio", "santelmo echia lungomare sanmartino"]
+    ["faehre fahre schiff ferry boat barco", "hafen mergellina"], ["fussball fußball football soccer futbol", "stadio maradona barnilo b-campnou"], ["eis gelato icecream helado", "mennella chaletciro"], ["ubahn u-bahn metrostation kunststation subway station estacion", "toledo universita materdei stduomo municipio metrodante metrochiaia metrorosa kapoor vanvitelli"], ["streetart graffiti", "banksy jorit maradona quartieri"], ["vesuv blick vesuvius vesubio", "santelmo echia lungomare sanmartino"]
   ]
 };
 
-// Quiz: Frage, dann Antworten [Kürzel, Titel, Erklärung]. Die Bewertung steht in app.js (quizScore).
+// Quiz: Kürzel, Frage, dann Antworten [Kürzel, Titel, Erklärung, Kurzform fürs Ergebnis]. Die Bewertung steht in quiz.js (fits).
 const QUIZ = [
-  [["Worauf hast du am meisten Lust?","What are you most in the mood for?","¿Qué te apetece más?"],[
-    ["alt",["Geschichte","History","Historia"],["Kirchen, Burgen und Unterwelt","Churches, castles, underground","Iglesias, castillos y subsuelo"]],
-    ["kunst",["Kunst","Art","Arte"],["Museen, Meisterwerke, Street-Art","Museums, masterpieces, street art","Museos, obras maestras, arte urbano"]],
-    ["blick",["Aussicht und Natur","Views and nature","Vistas y naturaleza"],["Meer, Parks und weite Blicke","Sea, parks and wide views","Mar, parques y panorámicas"]],
-    ["leben",["Straßenleben","Street life","Vida en la calle"],["Plätze, Märkte, Cafés","Squares, markets, cafés","Plazas, mercados, cafés"]]]],
-  [["Berühmt oder versteckt?","Famous or hidden?","¿Famoso o escondido?"],[
+  ["lust",["Worauf hast du am meisten Lust?","What are you most in the mood for?","¿Qué te apetece más?"],[
+    ["alt",["Geschichte","History","Historia"],["Kirchen, Burgen, Paläste","Churches, castles, palaces","Iglesias, castillos, palacios"]],
+    ["unter",["Unterwelt","Underground","Subsuelo"],["Katakomben, Tunnel, Krypten","Catacombs, tunnels, crypts","Catacumbas, túneles, criptas"]],
+    ["kunst",["Kunst","Art","Arte"],["Museen und Meisterwerke","Museums and masterpieces","Museos y obras maestras"]],
+    ["blick",["Aussicht und Natur","Views and nature","Vistas y naturaleza"],["Meer, Parks, weite Blicke","Sea, parks, wide views","Mar, parques, panorámicas"]],
+    ["leben",["Straßenleben","Street life","Vida en la calle"],["Plätze, Gassen, Märkte","Squares, lanes, markets","Plazas, callejuelas, mercados"]],
+    ["essen",["Essen und Kaffee","Food and coffee","Comida y café"],["Pizza, Süßes, Espresso","Pizza, sweets, espresso","Tapas, dulces, café"]]]],
+  ["art",["Berühmt oder versteckt?","Famous or hidden?","¿Famoso o escondido?"],[
     ["top",["Die Klassiker","The classics","Los clásicos"],["Was man gesehen haben muss","What everyone should see","Lo imprescindible"]],
-    ["geheim",["Versteckte Orte","Hidden places","Lugares escondidos"],["Wo kaum jemand hingeht","Where few people go","Donde casi nadie va"]],
-    ["mix",["Eine Mischung","A mix","Una mezcla"],["Von beidem etwas","A bit of both","Un poco de todo"]]]],
-  [["Mit wem bist du unterwegs?","Who are you travelling with?","¿Con quién viajas?"],[
+    ["geheim",["Versteckte Orte","Hidden places","Lugares escondidos"],["Wo kaum jemand hingeht","Where few people go","Donde casi nadie va"]]]],
+  ["wetter",["Wie ist das Wetter?","What is the weather like?","¿Qué tiempo hace?"],[
+    ["sonne",["Sonnig","Sunny","Sol"],["Am liebsten draußen","Outdoors, please","Mejor al aire libre"]],
+    ["regen",["Regen","Raining","Lluvia"],["Bitte ein Dach über dem Kopf","A roof overhead, please","Mejor bajo techo"]],
+    ["heiss",["Sehr heiß","Very hot","Mucho calor"],["Kühl, schattig oder am Wasser","Cool, shady or by the water","Fresco, a la sombra o junto al agua"]]]],
+  ["mit",["Mit wem bist du unterwegs?","Who are you travelling with?","¿Con quién viajas?"],[
     ["familie",["Mit Kindern","With children","Con niños"],["Spannend und nicht zu lang","Fun and not too long","Divertido y no muy largo"]],
     ["paar",["Zu zweit","As a couple","En pareja"],["Romantisch und ruhig","Romantic and calm","Romántico y tranquilo"]],
-    ["freunde",["Mit Freunden","With friends","Con amigos"],["Lebendig, mit gutem Essen","Lively, with good food","Animado y con buena comida"]],
-    ["allein",["Allein","On my own","Solo o sola"],["In Ruhe entdecken","Discover at your own pace","Descubrir a mi ritmo"]]]],
-  [["Was darf der Eintritt kosten?","How much may tickets cost?","¿Cuánto puede costar la entrada?"],[
-    ["0",["Nichts","Nothing","Nada"],["Nur Orte ohne Eintritt","Free places only","Solo lugares gratis"]],
-    ["12",["Bis etwa 12 €","Up to about €12","Hasta unos 12 €"],["Pro Ort","Per place","Por lugar"]],
-    ["egal",["Egal","I don’t mind","Me da igual"],["Hauptsache gut","As long as it is good","Lo importante es que sea bueno"]]]],
-  [["Wie lange willst du dort bleiben?","How long do you want to stay there?","¿Cuánto tiempo quieres estar allí?"],[
-    ["kurz",["Nur kurz","Just briefly","Solo un rato"],["Bis zu einer halben Stunde","Up to half an hour","Hasta media hora"]],
+    ["freunde",["Mit Freunden","With friends","Con amigos"],["Lebendig und gesellig","Lively and sociable","Animado y sociable"]],
+    ["allein",["Allein","On my own","Por mi cuenta"],["In Ruhe entdecken","Discover at your own pace","Descubrir a mi ritmo"]]]],
+  ["zeit",["Wie viel Zeit hast du?","How much time do you have?","¿Cuánto tiempo tienes?"],[
+    ["kurz",["Nur kurz","Just a little","Solo un rato"],["Bis zu einer halben Stunde","Up to half an hour","Hasta media hora"]],
     ["mittel",["Etwa eine Stunde","About an hour","Una hora más o menos"],["In Ruhe ansehen","Take it in calmly","Verlo con calma"]],
-    ["lang",["Länger","Longer","Más tiempo"],["Richtig eintauchen","Really dive in","Sumergirse de verdad"]]]],
-  [["Wie weit darf es sein?","How far may it be?","¿A qué distancia?"],[
+    ["lang",["Mehr Zeit","More time","Más tiempo"],["Richtig eintauchen","Really dive in","Sumergirse de verdad"]]]],
+  ["preis",["Was darf der Eintritt kosten?","How much may tickets cost?","¿Cuánto puede costar la entrada?"],[
+    ["0",["Nichts","Nothing","Nada"],["Nur Orte ohne Eintritt","Free places only","Solo lugares gratis"]],
+    ["12",["Bis etwa 12 €","Up to about €12","Hasta unos 12 €"],["Pro Person","Per person","Por persona"]]]],
+  ["weit",["Wie weit darf es sein?","How far may it be?","¿A qué distancia?"],[
     ["nah",["Gleich um die Ecke","Just round the corner","A la vuelta de la esquina"],["Höchstens etwa 25 Minuten","25 minutes at most","Unos 25 minutos como máximo"]],
-    ["mittel",["Ein Stück fahren ist okay","A short ride is fine","Un trayecto corto está bien"],["Bis etwa 40 Minuten","Up to about 40 minutes","Hasta unos 40 minutos"]],
-    ["egal",["Egal","I don’t mind","Me da igual"],["Auch an den Stadtrand","Even to the edge of town","También a las afueras"]]]]
+    ["mittel",["Ein Stück fahren ist okay","A short ride is fine","Un trayecto corto está bien"],["Bis etwa 40 Minuten","Up to about 40 minutes","Hasta unos 40 minutos"]]]]
 ];
+const QUIZBILD = { // Bilder zur ersten Frage
+  neapel: { alt: "nuovo", unter: "catacombe", kunst: "mann", blick: "santelmo", leben: "spaccanapoli", essen: "sorbillo" },
+  barcelona: { alt: "b-catedral", unter: "b-refugi", kunst: "b-picasso", blick: "b-bunkers", leben: "b-rambla", essen: "b-boqueria" }
+};
