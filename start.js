@@ -23,7 +23,7 @@ const nets = {};
 function net() {
   if (nets[city]) return nets[city];
   const B = BAHN[city], N = [], at = {};
-  B.l.forEach((l, i) => l[4].forEach((s, j) => { (at[s] ??= []).push(N.length); N.push({ s, l: i, j, p: B.s[s], e: [] }); }));
+  B.l.forEach((l, i) => served(city, l).forEach((s, j) => { (at[s] ??= []).push(N.length); N.push({ s, l: i, j, p: B.s[s], e: [] }); }));
   N.forEach((a, i) => N.forEach((b, k) => {
     if (i === k) return;
     if (a.l === b.l) { if (Math.abs(a.j - b.j) === 1) a.e.push([k, B.l[a.l][3], 0]); }
@@ -31,7 +31,7 @@ function net() {
   }));
   return nets[city] = { N, B };
 }
-function way(from, to) { // { min, walk } oder { min, legs: [{ line, col, from, to, stops }], first, last }
+function way(from, to, k) { // { min, walk } oder { min, legs: [{ line, col, from, to, stops }], first, last }
   const direct = foot(from, to), { N, B } = net(), D = N.map(() => 1e9), prev = N.map(() => -1), todo = new Set();
   N.forEach((n, i) => { const w = foot(from, n.p); if (w <= 25) { D[i] = w + B.l[n.l][2]; todo.add(i); } });
   while (todo.size) {
@@ -40,10 +40,12 @@ function way(from, to) { // { min, walk } oder { min, legs: [{ line, col, from, 
     todo.delete(i);
     for (const [k, w] of N[i].e) if (D[i] + w < D[k] - 1e-9) { D[k] = D[i] + w; prev[k] = i; todo.add(k); }
   }
-  let best = -1, min = 1e9;
-  N.forEach((n, i) => { const x = D[i] + ride(foot(n.p, to)); if (x < min) { min = x; best = i; } });
+  // die beim Ort genannte Haltestelle bekommt Vorrang: Berge und Treppen kennt die Rechnung nicht
+  const own = place(k)?.[4] ? t(place(k)[4]) : "", name = own.replace(/ \(.*/, "");
+  let best = -1, min = 1e9, score = 1e9;
+  N.forEach((n, i) => { const x = D[i] + ride(foot(n.p, to)), y = x - (own && (own.includes(n.s) || n.s.includes(name)) ? 22 : 0); if (y < score) { score = y; min = x; best = i; } });
   if (direct <= 18 || direct <= min + 4) return { min: direct, walk: true };
-  if (best < 0 || ride(direct) + 10 < min) return { min: ride(direct), bus: true, legs: [] };
+  if (best < 0 || ride(direct) + 10 < score) return { min: ride(direct), bus: true, legs: [] };
   const path = [];
   for (let i = best; i >= 0; i = prev[i]) path.unshift(N[i]);
   const legs = [];
@@ -52,16 +54,16 @@ function way(from, to) { // { min, walk } oder { min, legs: [{ line, col, from, 
   if (!L.length) return direct <= 25 ? { min: direct, walk: true } : { min: ride(direct), bus: true, legs: [] };
   return { min, legs: L, first: foot(from, B.s[L[0].from]), last: foot(B.s[L.at(-1).to], to) };
 }
-const ride = m => m <= 25 ? m : 10 + m / 4; // längere Stücke mit Bus oder Taxi: warten, dann etwa 18 km/h
+const ride = m => m <= 25 ? m : 15 + m / 4; // längere Stücke mit Bus oder Taxi: warten, dann etwa 18 km/h
 const five = m => m < 12 ? Math.max(1, Math.round(m)) : Math.round(m / 5) * 5;
 const pill = g => `<b class="lpill" style="--c:${g.col}">${esc(g.line)}</b>`;
 const baseUrl = (dest, mode) => `https://www.google.com/maps/dir/?api=1&travelmode=${mode}&origin=${base().p.join(",")}&destination=${dest}`;
 function wayText(k) { // eine Zeile für Listen
-  const w = way(base().p, GEO[k]);
+  const w = way(base().p, GEO[k], k);
   return w.walk ? T("walk").replace("{}", five(w.min)) : `${T("ca").replace("{}", five(w.min))} ${T("withX").replace("{}", [...w.legs.map(g => g.line), ...(w.bus || w.last > 25 ? [T("wBus")] : [])].join(" + "))}`;
 }
 function wayHtml(k, dest) { // Abschnitt „So kommst du hin“ auf jeder Ortsseite
-  const w = way(base().p, GEO[k]), far = w.bus || w.last > 25, bus = m => li(svg(BUS), `<b>${T("wBus")}</b> ${T("ca").replace("{}", five(m))}`), li = (a, b) => `<li><span>${a}</span><div>${b}</div></li>`, W = m => T("wWalk").replace("{}", five(m));
+  const w = way(base().p, GEO[k], k), far = w.bus || w.last > 25, bus = m => li(svg(BUS), `<b>${T("wBus")}</b> ${T("ca").replace("{}", five(m))}`), li = (a, b) => `<li><span>${a}</span><div>${b}</div></li>`, W = m => T("wWalk").replace("{}", five(m));
   const steps = w.walk ? li(svg(WALK), `<b>${W(w.min)}</b>`) : w.bus ? bus(w.min) : [
     w.first >= .7 ? li(svg(WALK), `<b>${W(w.first)}</b> ${T("wTo").replace("{}", esc(w.legs[0].from))}`) : "",
     ...w.legs.map((g, i) => li(pill(g), `<b>${T("wRide").replace("{}", esc(g.from)).replace("{}", esc(g.to))}</b> ${g.stops === 1 ? T("wStop") : T("wStops").replace("{}", g.stops)}`)),
@@ -119,7 +121,7 @@ function makePlan() {
   const worth = p => (c.top.includes(p[0]) ? 9 - c.top.indexOf(p[0]) * .5 : 0) + Math.min(3, inTours[p[0]] || 0) + (W.length ? (W.some(w => has(p, w)) ? 7 : -3) : 0) + (plan.wish.length === 0 && p[1].includes("geheim") ? -.5 : 0) + noise(p[0]);
   for (let i = 0; i < plan.d; i++) {
     const date = asDate(plan.date); date.setDate(date.getDate() + i);
-    const wd = date.getDay() || 7, open = pool.filter(p => !used.has(p[0]) && p[6] !== wd && !(beach.includes(p[0]) && [0, 1, 2, 3, 10, 11].includes(date.getMonth()))); // Strände nur in der warmen Zeit
+    const wd = date.getDay() || 7, open = pool.filter(p => !used.has(p[0]) && !shut(p[0], date) && p[6] !== wd && !(beach.includes(p[0]) && [0, 1, 2, 3, 10, 11].includes(date.getMonth()))); // Strände nur in der warmen Zeit
     // Tagesmitte: lohnendster Ort, weit entfernte Orte zählen etwas weniger
     const anchor = open.map(p => [worth(p) + (open.filter(x => x !== p && km(p[0], x[0]) < 1).map(worth).sort((a, b) => b - a).slice(0, 4).reduce((a, b) => a + b, 0)) * .2 - Math.min(6, km("start", p[0]) * .7), p]).sort((a, b) => b[0] - a[0])[0]?.[1];
     if (!anchor) break;
@@ -133,7 +135,7 @@ function makePlan() {
     const S = fromStart(L);
     S.forEach(k => used.add(k));
     // Uhrzeiten: los um 9:30, Pause gegen 13 Uhr
-    let now = 9.5 + Math.min(60, way(base().p, GEO[S[0]]).min) / 60, food = null;
+    let now = 9.5 + Math.min(60, way(base().p, GEO[S[0]], S[0]).min) / 60, food = null;
     const rows = [];
     S.forEach((k, n) => {
       if (n) now += Math.max(1, mins(km(S[n - 1], k))) / 60;
@@ -168,8 +170,8 @@ PAGES.plan = arg => {
   readPlan(arg || "");
   days_ = makePlan(); planDay = Math.min(planDay, days_.length - 1);
   const h = hotel(), day = new Intl.DateTimeFormat(lang, { weekday: "short", day: "numeric", month: "short" }), D = days_[planDay], seg = (id, cur, L, label) => `<div class="field"><span id="l-${id}">${label}</span><div class="rnum" role="group" aria-labelledby="l-${id}">${L.map(([v, n]) => `<button data-pl="${id}:${v}" id="pl-${id}-${v}" aria-pressed="${v === cur}">${n}</button>`).join("")}</div></div>`;
-  const near = h ? C().places.map(p => [foot(h.p, GEO[p[0]]), p]).sort((a, b) => a[0] - b[0]) : [], spots = near.filter(x => !x[1][1].includes("lokal")).slice(0, 4), eat = near.filter(x => x[1][1].includes("lokal")).slice(0, 2), tours = toursNear().slice(0, 3);
-  const st = h && Object.entries(BAHN[city].s).map(([n, p]) => [foot(h.p, p), n]).sort((a, b) => a[0] - b[0])[0];
+  const near = h ? C().places.filter(p => !shut(p[0])).map(p => [foot(h.p, GEO[p[0]]), p]).sort((a, b) => a[0] - b[0]) : [], spots = near.filter(x => !x[1][1].includes("lokal")).slice(0, 4), eat = near.filter(x => x[1][1].includes("lokal")).slice(0, 2), tours = toursNear().slice(0, 3);
+  const st = h && net().N.map(x => [foot(h.p, x.p), x.s]).sort((a, b) => a[0] - b[0])[0];
   return `<section class="band soft plan">${head(T("hPlan2"), T("pPlan2"))}
   <div class="hbox"><h2 class="h3">${T("hWhere")}</h2>${h ? `<div class="hset"><p><b>${esc(t(h.n))}</b>${st ? `<span>${T("hStation").replace("{}", esc(st[1])).replace("{}", five(st[0]))}</span>` : ""}</p><button class="btn line" id="hdel">${T("wChange")}</button></div>` : `<form id="hform" autocomplete="off"><input type="search" id="hq" autocomplete="off" placeholder="${T("hAsk")}" aria-label="${T("hAskL")}" aria-controls="hlist"><button class="btn">${T("find")}</button></form><div id="hlist" class="hlist" aria-live="polite"></div>
   <p class="pills quick"><button id="hme">${T("hMe")}</button>${SCHNELL[city].map((x, i) => `<button data-quick="${i}">${esc(t(x.n))}</button>`).join("")}</p><p class="note">${T("hPrivate")}</p>`}</div>

@@ -24,6 +24,7 @@ Nach ein bis zwei Minuten ist die Website erreichbar. Jeder weitere Push aktuali
 | `app.js`, `quiz.js`, `karte.js`, `extras.js` | Seiten, Quiz, Karte sowie Teilen, Standort, große Schrift, Offline |
 | `start.js`, `start/`, `bahn.js` | Unterkunft als Startpunkt (Liste der Hotels und Straßen), Anreise mit Metro und zu Fuß, Tagesplan |
 | `wissen.js` | „Schon gewusst?“ zu jedem Ort |
+| `aktuell.js` | Aktuelle Sperrungen und Hinweise mit Prüfdatum; Einträge mit `bis` verschwinden von selbst, die anderen von Hand löschen |
 | `sw.js` | Offline-Speicher; bei geänderten Bildern `MEDIA` hier und in `extras.js` hochzählen |
 | `bilder/`, `karte/` | Fotos und Kartendaten |
 

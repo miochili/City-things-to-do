@@ -3,7 +3,7 @@ let quiz = null; // wird beim ersten Öffnen angelegt
 let rand = { cat: "alle", reg: "", n: 3, list: [] };
 function roll() {
   const reg = C().regions.find(r => r[0] === rand.reg);
-  const pool = C().places.filter(p => has(p, rand.cat) && (!reg || reg[3].split(" ").includes(p[0]))).map(p => p[0]);
+  const pool = C().places.filter(p => !shut(p[0]) && has(p, rand.cat) && (!reg || reg[3].split(" ").includes(p[0]))).map(p => p[0]);
   const any = L => L[Math.floor(Math.random() * L.length)];
   const around = k => Math.min(rand.n, pool.filter(x => km(k, x) < 1.9).length), most = Math.max(0, ...pool.map(around));
   const good = pool.filter(k => around(k) === most), fresh = good.filter(k => !rand.list.includes(k)), start = any(fresh.length ? fresh : good);
@@ -26,7 +26,7 @@ function result(L, n) {
   <div class="rfoot"><p>${L.length > 1 ? T("total").replace("{}", num(way.toFixed(1))).replace("{}", mins(way)) : ""}${L.length < n ? " " + T("rFew") : ""}</p><button class="btn line" data-saveall="${L.join(" ")}">${T("rSave")}</button><a class="btn" href="${routeUrl(L)}" target="_blank" rel="noopener">${T(L.length > 1 ? "rMap" : "goThere")}</a></div><div class="minimap" id="qmap"></div>`;
 }
 // Das Quiz siebt mit jeder Antwort Orte aus, dann entscheiden bis zu drei Bilderpaare. Übrig bleibt genau ein Ort.
-const newQuiz = mode => ({ mode, ans: [], pools: [C().places.map(p => p[0])], duel: null, won: [], best: null });
+const newQuiz = mode => ({ mode, ans: [], pools: [C().places.map(p => p[0]).filter(k => !shut(k))], duel: null, won: [], best: null });
 function fits(p, i, a) { // 0 bis 1: wie gut ein Ort zu Antwort a auf Frage i passt
   const tag = x => p[1].split(" ").includes(x), some = (...x) => x.some(tag);
   if (i === 0) return ({ alt: some("kirche", "burg", "unter"), kunst: some("kunst", "gaudi"), blick: some("blick", "natur"), leben: some("platz", "lokal") }[a]) ? 1 : 0;
@@ -34,14 +34,14 @@ function fits(p, i, a) { // 0 bis 1: wie gut ein Ort zu Antwort a auf Frage i pa
   if (i === 2) return { familie: tag("familie") ? 1 : some("unter", "natur", "platz") ? .7 : .2, paar: some("blick", "natur") ? 1 : some("geheim", "burg", "gaudi") ? .7 : .4, freunde: some("lokal", "platz") ? 1 : some("unter", "blick") ? .8 : .4, allein: some("kunst", "kirche") ? 1 : some("geheim", "natur") ? .8 : .5 }[a];
   if (i === 3) return a === "0" ? +(p[8] === 0) : a === "12" ? +(p[8] !== "var" && p[8] <= 12) : 1;
   if (i === 4) { const h = hoursOf(p); return a === "kurz" ? +(h <= .5) : a === "mittel" ? (h >= .5 && h <= 1.25 ? 1 : 0) : +(h >= 1); }
-  const m = way(base().p, GEO[p[0]]).min; return a === "nah" ? (m <= 15 ? 1 : m <= 25 ? .6 : 0) : a === "mittel" ? +(m <= 40) : 1;
+  const m = way(base().p, GEO[p[0]], p[0]).min; return a === "nah" ? (m <= 15 ? 1 : m <= 25 ? .6 : 0) : a === "mittel" ? +(m <= 40) : 1;
 }
 const total_ = k => { const p = place(k); return quiz.ans.reduce((s, a, i) => s + fits(p, i, a), 0) / Math.max(1, quiz.ans.length) + (NOPHOTO.includes(k) ? -.2 : 0) + (C().top.includes(k) && quiz.ans[1] !== "geheim" ? .05 : 0); };
 function answer(a) {
   const i = quiz.ans.length, pool = quiz.pools.at(-1);
   quiz.ans.push(a);
   let next = pool.filter(k => fits(place(k), i, a) >= .5);
-  if (i === 3 && !next.length) next = C().places.filter(p => fits(p, 3, a)).map(p => p[0]).sort((x, y) => total_(y) - total_(x)).slice(0, 4); // der Preis gilt streng
+  if (i === 3 && !next.length) next = C().places.filter(p => !shut(p[0]) && fits(p, 3, a)).map(p => p[0]).sort((x, y) => total_(y) - total_(x)).slice(0, 4); // der Preis gilt streng
   else if (next.length < 3 && i !== 3) next = [...pool].sort((x, y) => total_(y) - total_(x)).slice(0, 4); // nichts passt ganz: die besten behalten
   quiz.pools.push(next);
   if (next.length <= 4 || quiz.ans.length === QUIZ.length) duels();
