@@ -157,10 +157,15 @@ const Karte = (() => {
       const c = v.city, first = !map;
       if (first) {
         city = c; dark = isDark();
-        map = new maplibregl.Map({ container: box, style: style(), attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, maxZoom: 18.500, minZoom: 6, center: [GEO[c === "neapel" ? "duomo" : "b-catedral"][1], GEO[c === "neapel" ? "duomo" : "b-catedral"][0]], zoom: 12, fadeDuration: 150, renderWorldCopies: false });
+        map = new maplibregl.Map({ container: box, style: style(), attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, maxZoom: 18.500, minZoom: 6, locale: { "GeolocateControl.FindMyLocation": T("here"), "GeolocateControl.LocationNotAvailable": T("noPlace") }, center: [GEO[c === "neapel" ? "duomo" : "b-catedral"][1], GEO[c === "neapel" ? "duomo" : "b-catedral"][0]], zoom: 12, fadeDuration: 150, renderWorldCopies: false });
         map.touchZoomRotate.disableRotation();
         map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-left");
         map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+        const me = new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, fitBoundsOptions: { maxZoom: 16 }, trackUserLocation: true });
+        map.addControl(me, "bottom-right");
+        box.querySelector(".maplibregl-ctrl-geolocate")?.setAttribute("aria-label", T("here"));
+        me.on("error", () => toast(T("noPlace")));
+        me.on("outofmaxbounds", () => toast(T("farAway").replace("{}", t(CITIES[city].name))));
         const image = id => {
           if (map.hasImage(id)) return;
           if (id === "metro") map.addImage(id, metro());
@@ -187,7 +192,7 @@ const Karte = (() => {
       const R = REG[c1()];
       map.setMaxBounds([[R[0], R[1]], [R[2], R[3]]]);
       map.getCanvas().setAttribute("aria-label", T("hMap"));
-      for (const [cl, x] of [["zoom-in", "zoomIn"], ["zoom-out", "zoomOut"]]) box.querySelector(`.maplibregl-ctrl-${cl}`)?.setAttribute("aria-label", T(x));
+      for (const [cl, x] of [["zoom-in", "zoomIn"], ["zoom-out", "zoomOut"], ["geolocate", "here"]]) box.querySelector(`.maplibregl-ctrl-${cl}`)?.setAttribute("aria-label", T(x));
       for (const h of ["dragPan", "scrollZoom", "touchZoomRotate", "doubleClickZoom", "keyboard"]) map[h][v.live ? "enable" : "disable"]();
       if (v.live) map.touchZoomRotate.disableRotation();
       box.querySelector("canvas").tabIndex = v.live ? 0 : -1;
